@@ -7,9 +7,9 @@ export async function getAllTags() {
     const posts = await getCollection('posts');
     const teaching = await getCollection('teaching');
     const datasets = await getCollection('datasets');
-    const kitchen = await getCollection('kitchen');
+    const misc = await getCollection('misc');
 
-    const allEntries = [...publications, ...talks, ...projects, ...posts, ...teaching, ...datasets, ...kitchen];
+    const allEntries = [...publications, ...talks, ...projects, ...posts, ...teaching, ...datasets, ...misc];
     const tags: Record<string, number> = {};
 
     allEntries.forEach(entry => {
@@ -36,7 +36,7 @@ export async function getContentByTag(tag: string) {
     const posts = await getCollection('posts');
     const teaching = await getCollection('teaching');
     const datasets = await getCollection('datasets');
-    const kitchen = await getCollection('kitchen');
+    const misc = await getCollection('misc');
 
     const filterFn = (entry: any) => {
         const entryTags = (entry.data as any).tags || [];
@@ -50,7 +50,7 @@ export async function getContentByTag(tag: string) {
         ...posts.filter(filterFn).map(e => ({ ...e, collection: 'posts' })),
         ...teaching.filter(filterFn).map(e => ({ ...e, collection: 'teaching' })),
         ...datasets.filter(filterFn).map(e => ({ ...e, collection: 'datasets' })),
-        ...kitchen.filter(filterFn).map(e => ({ ...e, collection: 'kitchen' })),
+        ...misc.filter(filterFn).map(e => ({ ...e, collection: 'misc' })),
     ].sort((a, b) => {
         const dateA = new Date((a.data as any).date || 0);
         const dateB = new Date((b.data as any).date || 0);

@@ -3,13 +3,13 @@ import { getCollection } from "astro:content";
 import BaseDetail from "../../layouts/BaseDetail.astro";
 import { PAGES } from "../../config";
 
-if (PAGES.kitchen.isActive === false) {
+if (PAGES.misc.isActive === false) {
     return Astro.redirect("/404");
 }
 
 export async function getStaticPaths() {
-    if (PAGES.kitchen.isActive === false) return [];
-    const entries = await getCollection("kitchen");
+    if (PAGES.misc.isActive === false) return [];
+    const entries = await getCollection("misc");
     return entries.map((entry: any) => ({
         params: { id: entry.id },
         props: { entry },
@@ -19,4 +19,4 @@ export async function getStaticPaths() {
 const { id } = Astro.params;
 ---
 
-<BaseDetail collection="kitchen" id={id} />
+<BaseDetail collection="misc" id={id} />

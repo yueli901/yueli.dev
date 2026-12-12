@@ -1,6 +1,6 @@
 # yueli.dev
 
-Personal academic website of Yue Li, University of Cambridge: publications, code and demos, datasets, talks, teaching, CV, and a kitchen section.
+Personal academic website of Yue Li, University of Cambridge: publications, code and demos, datasets, talks, teaching, CV, and a miscellany of interests outside research.
 
 Built with [Astro](https://astro.build/) from the [Academic Portfolio Astro](https://github.com/rubzip/academic-portfolio-astro) template (MIT) and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
@@ -17,7 +17,7 @@ All content is Markdown with YAML front matter under `src/content/`:
 | `datasets/` | Datasets |
 | `talks/` | Talks & Posters |
 | `teaching/` | Teaching |
-| `kitchen/` | Kitchen |
+| `misc/` | Misc (personal interests: cooking and anything else outside research) |
 | `posts/` | Blog (switched off in `src/config/pages.ts` and `src/config/navigation.ts` until the first post) |
 
 Front-matter fields for each folder are defined in `src/content.config.ts`. Site metadata, navigation, social links and page subtitles are in `src/config/`. Images go in `public/images/` and are referenced as `/images/<file>`.
