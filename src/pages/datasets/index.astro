@@ -1,0 +1,14 @@
+---
+import BaseListing from "../../layouts/BaseListing.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.datasets.isActive === false) {
+    return Astro.redirect("/404");
+}
+---
+
+<BaseListing
+    title={PAGES.datasets.title}
+    subtitle={PAGES.datasets.subtitle}
+    collection="datasets"
+/>

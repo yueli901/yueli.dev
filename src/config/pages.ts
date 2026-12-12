@@ -8,27 +8,37 @@ export const PAGES: PagesConfig = {
     },
     blog: {
         title: "Blog",
-        subtitle: "Thoughts on physics, philosophy, and music.",
-        isActive: true,
+        subtitle: "Notes on modelling, data and research software.",
+        isActive: false,
     },
     publications: {
         title: "Publications",
-        subtitle: "A collection of research papers and scientific articles.",
+        subtitle: "Peer-reviewed papers and preprints. Full list on Google Scholar.",
         isActive: true,
     },
     talks: {
-        title: "Talks & Presentations",
-        subtitle: "Public lectures, colloquia, and conference presentations.",
+        title: "Talks & Posters",
+        subtitle: "Presentations, posters and browser-based slide decks.",
         isActive: true,
     },
     projects: {
-        title: "Code & Projects",
-        subtitle: "Open source contributions and technological experiments.",
+        title: "Code & Demos",
+        subtitle: "Open-source models, solvers and tools, most of them with a paper behind them.",
+        isActive: true,
+    },
+    datasets: {
+        title: "Datasets",
+        subtitle: "UK data I work with: what each one holds, how to get it, and what I used it for.",
         isActive: true,
     },
     teaching: {
         title: "Teaching",
-        subtitle: "Academic courses and educational materials.",
+        subtitle: "Mentoring and teaching in data science.",
+        isActive: true,
+    },
+    kitchen: {
+        title: "Kitchen",
+        subtitle: "What we cook at home.",
         isActive: true,
     },
     tags: {
@@ -38,7 +48,7 @@ export const PAGES: PagesConfig = {
     },
     cv: {
         title: "Curriculum Vitae",
-        subtitle: "Academic and professional history.",
+        subtitle: "Education, experience and outputs. A PDF copy is available on request.",
         isActive: true,
     },
 };

@@ -1,28 +1,28 @@
 ---
-name: "Claude Shannon"
-avatar: "shannon.jpg"
-shortBio: "Mathematician and electrical engineer known as the 'Father of Information Theory'. Pioneer in digital computing and cryptography."
-institution: "MIT, Cambridge MA"
+name: "Yue Li"
+avatar: "yueli.jpg"
+shortBio: "PhD candidate in urban data science and AI at the University of Cambridge. I build interpretable and certified models of how people travel on national road networks."
+institution: "University of Cambridge"
 ---
 
-I am a mathematician and electrical engineer best known for founding **Information Theory**. My work in the late 1940s established the theoretical foundations of modern digital communications and computing.
+I am a PhD candidate at the Martin Centre for Architectural and Urban Studies, Department of Architecture, University of Cambridge, supervised by Prof. Ying Jin. My thesis, *Bridging Classical and Data-Driven Transport Modelling: New Approaches to Traffic Prediction on the UK Road Network*, was submitted in September 2026.
 
-## My Life
+I like building things that work. Most of my research puts transport theory inside models that can be trained, checked and released as software:
 
-Born in Petoskey, Michigan on April 30, 1916, I showed an early aptitude for engineering and mathematics. After studying at the University of Michigan, I completed my PhD at MIT where I famously applied Boolean algebra to electrical circuits. My master's thesis on relay switching circuits is considered one of the most important master's theses ever written.
+- **Theory-informed deep learning for traffic.** [Mukara](/publications/mukara-plos-one-2026) and [DeepDemand](/publications/deepdemand-trc-2026) predict long-term traffic on the national road network from census, employment, land-use and OpenStreetMap data. DeepDemand builds travel-demand theory into the network, so its origin-destination interactions and travel-time deterrence can be read off the trained model.
+- **Equilibrium solvers with guarantees.** [DiLLSUE](/projects/dillsue) solves logit stochastic user equilibrium on a GPU with no route enumeration. [CertiFlow](/projects/certiflow) returns intervals that are guaranteed to contain the equilibrium cost and the benefit of a scheme, so an appraisal can say how accurate its numbers are.
+- **Population-scale health data.** With Shujuan Chen, I work on linked census and mortality records in the ONS Secure Research Service and on UK Biobank, using causal machine learning to ask who benefits from healthier places and travel, and where.
 
-During World War, I worked at Bell Labs on fire control systems and cryptography, which led to my seminal work in information theory.
+The thread through all of it is trustworthy AI for mobility: models whose structure can be interpreted, whose numerical error is certified, and whose outputs are validated against ground truth.
 
-## Current Work
+## Before Cambridge
 
-I continue to work on various problems at the intersection of mathematics, engineering, and computer science. My interests include artificial intelligence, pattern recognition, game theory, and the fundamental limits of computation.
+I studied Environmental Engineering and Management at Tsinghua University and Environmental Health at the Harvard T.H. Chan School of Public Health. Before the PhD I worked on health data and machine learning in Tokyo and Shenzhen, including a telephone-speech screening model for dementia risk built with Hachioji City and Kyoto University.
 
-I also enjoy juggling, unicycling, and playing the clarinet - I even built a juggling machine!
+## Affiliations
 
-## Research Interests
+CHAI PhD Scholar (EPSRC Causality in Healthcare AI Hub) · Member of Cambridge Public Health and of the Cambridge Centre for Data-Driven Discovery (C2D3) · Researcher listed by ai@cam · ONS Accredited Researcher · Fitzwilliam College
 
-My research focus includes: **Information Theory**, **Cryptography**, **Digital Computing**, **Artificial Intelligence**, **Game Theory**, and **Switching Circuits**.
+## Outside research
 
----
-
-*"I am a mathematician. I am interested in the fundamental limits on the rate at which information can be transmitted."*
+I tutor high-school students in data science, cook a lot (see the [kitchen](/kitchen)), and travel for mountains, sea and ceramics. I speak English, Mandarin and Japanese.
