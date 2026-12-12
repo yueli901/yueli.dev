@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
+import { PAGES } from '../config';
 
 export async function getAllTags() {
     const publications = await getCollection('publications');
     const talks = await getCollection('talks');
     const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
+    const posts = PAGES.blog.isActive ? await getCollection('posts') : [];
     const teaching = await getCollection('teaching');
     const datasets = await getCollection('datasets');
     const misc = await getCollection('misc');
@@ -33,7 +34,7 @@ export async function getContentByTag(tag: string) {
     const publications = await getCollection('publications');
     const talks = await getCollection('talks');
     const projects = await getCollection('projects');
-    const posts = await getCollection('posts');
+    const posts = PAGES.blog.isActive ? await getCollection('posts') : [];
     const teaching = await getCollection('teaching');
     const datasets = await getCollection('datasets');
     const misc = await getCollection('misc');
