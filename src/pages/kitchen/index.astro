@@ -1,0 +1,14 @@
+---
+import BaseListing from "../../layouts/BaseListing.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.kitchen.isActive === false) {
+    return Astro.redirect("/404");
+}
+---
+
+<BaseListing
+    title={PAGES.kitchen.title}
+    subtitle={PAGES.kitchen.subtitle}
+    collection="kitchen"
+/>
