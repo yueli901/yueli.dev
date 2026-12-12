@@ -4,6 +4,7 @@ date: "2023-10-12"
 description: "A pre-agent-era web app for data analysis and visualisation. Upload a spreadsheet, ask a question, and an LLM writes the pandas and matplotlib code, which StatsChat runs to return the result."
 tags: ["LLM", "data analysis", "python package", "app"]
 external_url: "https://github.com/yueli901/StatsChat"
+image: "/images/covers/proj-statschat.webp"
 ---
 
 Built in 2023, before agent frameworks, for analysing a spreadsheet through conversation. StatsChat profiles the uploaded file column by column (numerical, categorical or unknown) and sends that profile to a language model together with the user's question. It then runs the analysis code the model writes and returns the printed output and the saved charts.

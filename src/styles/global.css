@@ -288,6 +288,53 @@ a:hover,
     text-decoration: underline;
 }
 
+.card.has-thumb {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.card.has-thumb .card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-thumb {
+    flex: 0 0 200px;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background: #ffffff;
+    margin-top: 0.2rem;
+}
+
+.card-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s ease;
+}
+
+.card-thumb:hover img {
+    opacity: 0.85;
+}
+
+[data-theme="dark"] .card-thumb img {
+    filter: brightness(0.9);
+}
+
+@media (max-width: 640px) {
+    .card.has-thumb {
+        gap: 0.875rem;
+    }
+
+    .card-thumb {
+        flex-basis: 112px;
+    }
+}
+
 
 /* Tags/Badges */
 .tag {

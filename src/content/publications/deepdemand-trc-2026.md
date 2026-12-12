@@ -4,7 +4,7 @@ author: "Yue Li, Shujuan Chen, Akihiro Shimoda, Ying Jin"
 date: "2026-10-15"
 journal: "Transportation Research Part C: Emerging Technologies, 194, 106102"
 external_url: "https://doi.org/10.1016/j.trc.2026.106102"
-image: "/images/deepdemand-framework.webp"
+image: "/images/covers/deepdemand-trc-2026.webp"
 description: "DeepDemand embeds travel-demand theory in a deep network to predict long-term traffic on 5,088 segments of the UK strategic road network, with interpretable origin-destination interactions."
 tags: ["traffic modelling", "deep learning", "interpretability", "first author"]
 ---

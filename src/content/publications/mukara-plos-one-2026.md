@@ -4,7 +4,7 @@ author: "Yue Li, Shujuan Chen, Ying Jin"
 date: "2026-04-16"
 journal: "PLOS One, 21(4), e0345576"
 external_url: "https://doi.org/10.1371/journal.pone.0345576"
-image: "/images/mukara-framework.webp"
+image: "/images/covers/mukara-plos-one-2026.webp"
 description: "Mukara learns the mapping from population, employment, land use, points of interest and road network features directly to observed traffic volumes on trunk roads in England and Wales."
 tags: ["traffic modelling", "deep learning", "graph neural networks", "first author"]
 ---

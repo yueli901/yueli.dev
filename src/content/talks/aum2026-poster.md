@@ -5,7 +5,7 @@ event: "Applied Urban Modelling Symposium (AUM2026), Cambridge"
 description: "Poster on DeepDemand at the eleventh AUM symposium, organised by the University of Cambridge and MIT."
 tags: ["poster", "traffic modelling", "deep learning"]
 external_url: "/files/Poster_AUM2026_Yue_Li.pdf"
-image: "/images/aum2026-poster.webp"
+image: "/images/covers/talk-aum2026.webp"
 ---
 Poster with Shujuan Chen, Akihiro Shimoda and Ying Jin at AUM2026 (29 June to 1 July 2026, Cambridge), presented to planners, modellers and government analysts.
 

@@ -4,7 +4,7 @@ date: "2024-09-10"
 description: "TensorFlow and DGL implementation of Mukara (PLOS One, 2026), with full-model and ablation variants and an inference notebook."
 tags: ["traffic modelling", "deep learning", "graph neural networks"]
 external_url: "https://github.com/yueli901/mukara"
-image: "/images/mukara-framework.webp"
+image: "/images/covers/proj-mukara.webp"
 ---
 ![Mukara framework](/images/mukara-framework.webp)
 
