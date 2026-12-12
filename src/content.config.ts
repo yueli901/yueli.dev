@@ -87,8 +87,8 @@ const datasets = defineCollection({
     }),
 });
 
-const kitchen = defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/kitchen" }),
+const misc = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/misc" }),
     schema: z.object({
         title: z.string(),
         date: z.string().optional(),
@@ -129,5 +129,5 @@ export const collections = {
     'cv': cv,
     'teaching': teaching,
     'datasets': datasets,
-    'kitchen': kitchen,
+    'misc': misc,
 };

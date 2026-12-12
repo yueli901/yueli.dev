@@ -23,6 +23,6 @@ I studied Environmental Engineering and Management at Tsinghua University and En
 
 CHAI PhD Scholar (EPSRC Causality in Healthcare AI Hub) · Member of Cambridge Public Health and of the Cambridge Centre for Data-Driven Discovery (C2D3) · Researcher listed by ai@cam · ONS Accredited Researcher · Fitzwilliam College
 
-## Outside research
+## Teaching and languages
 
-I tutor high-school students in data science, cook a lot (see the [kitchen](/kitchen)), and travel for mountains, sea and ceramics. I speak English, Mandarin and Japanese.
+I tutor high-school students in statistics and data science through the Yuanpei Young Scholars Program ([teaching](/teaching)). I work in English, Mandarin and Japanese.

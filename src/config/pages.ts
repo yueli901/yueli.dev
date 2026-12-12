@@ -36,9 +36,9 @@ export const PAGES: PagesConfig = {
         subtitle: "Mentoring and teaching in data science.",
         isActive: true,
     },
-    kitchen: {
-        title: "Kitchen",
-        subtitle: "What we cook at home.",
+    misc: {
+        title: "Miscellany",
+        subtitle: "Things outside research.",
         isActive: true,
     },
     tags: {
