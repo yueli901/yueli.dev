@@ -6,6 +6,7 @@ journal: "Sleep and Biological Rhythms, 19(2), 127-136"
 external_url: "https://doi.org/10.1007/s41105-020-00297-3"
 description: "Cross-sectional analysis of lifestyle factors associated with jet lag among Japanese and US business class travellers."
 tags: ["sleep", "travel health"]
+image: "/images/covers/jet-lag-sleep-2020.webp"
 ---
 
 A preliminary cross-sectional analysis of how lifestyle factors relate to jet lag among Japanese and US business class travellers.

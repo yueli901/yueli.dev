@@ -4,6 +4,7 @@ date: "2026-07-21"
 description: "Link-based logit SUE on a GPU, with no route enumeration, no training data and no network-specific tuning. Five benchmark networks are bundled."
 tags: ["python package", "traffic assignment", "GPU", "PyTorch"]
 external_url: "https://github.com/yueli901/DiLLSUE"
+image: "/images/covers/proj-dillsue.webp"
 ---
 ```python
 import dillsue

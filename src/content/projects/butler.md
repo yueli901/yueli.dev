@@ -4,6 +4,7 @@ date: "2026-04-01"
 description: "An iOS app and agent server. Say what you bought or used, and an LLM agent plans the change, writes and runs the code in a sandbox, and updates the inventory."
 tags: ["LLM agents", "iOS", "FastAPI", "app"]
 external_url: "https://github.com/yueli901/Butler_server"
+image: "/images/covers/proj-butler.webp"
 ---
 
 Butler keeps track of what is in the house. Hold the mic button and speak naturally ("four bottles of oat milk"), and an agent updates the inventory and the shopping list. Everything can also be edited by hand, offline.

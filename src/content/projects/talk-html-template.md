@@ -4,6 +4,7 @@ date: "2026-07-02"
 description: "A self-contained reveal.js template for giving talks from a URL: speaker view, pen, offline maths, PDF handout, QR code, narration playback. Hosted free on GitHub Pages."
 tags: ["web", "template", "presentations"]
 external_url: "https://yueli901.github.io/talk-html-template/"
+image: "/images/covers/proj-talk-html-template.webp"
 ---
 I wanted talks that open from any laptop with a link and still work offline. The template is plain HTML, CSS and JavaScript with no build step and no CDN:
 
