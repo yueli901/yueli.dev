@@ -14,3 +14,5 @@ A term runs for about nine weeks:
 - **Week 8:** written paper and final defence
 
 Groups meet in office-hour checkpoints and present at a mid-term and a final defence. For students who arrive without a question, I keep a bank of open-data research topics, each checked for novelty and feasibility before it is offered.
+
+**Slides (winter 2026):** [Section 1: What can we do with statistics and data science?](/yuanpei2026winter/section1/) · [Choose your research topic](/yuanpei2026winter/topics/)

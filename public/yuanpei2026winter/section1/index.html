@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Section 1 · What can we do with statistics and data science?</title>
+  <meta name="theme-color" content="#8C0028">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="dist/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/theme-cambridge.css">
+  <link rel="stylesheet" href="css/course.css">
+
+  <!-- talk metadata: shown in the footline -->
+  <script>
+    window.TALK = {author:"Yue Li", institution:"Yuanpei Young Scholars", title:"Statistics and Data Science · Section 1", date:"13 Dec 2026"};
+  </script>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+<!-- ===== TITLE ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/yp-cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>What can we do with <br>statistics and data science?</h1></span>
+    <p class="subtitle">Section 1 · Introduction to Statistics and Data Science</p>
+    <p class="byline"><strong>Yue Li</strong><br><span class="affil">Group 5 · Yuanpei Young Scholars, Winter 2026</span><br><span class="affil">Sunday 13 December 2026 · 19:30 Beijing time</span></p>
+    <img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars">
+    <aside class="notes">Rough timing for 90 minutes: welcome and introductions 20, what data can do 10, good research 10, how the course works 15, your direction 10, toolkit and live setup check 25.</aside>
+  </section>
+</section>
+
+<!-- ===== PART 1: WELCOME ===== -->
+<section data-section="Welcome">
+  <section class="section-divider" data-background-image="assets/yp-cover.jpg" data-background-color="#520517"><div class="kicker">Part 1</div><h2>Welcome</h2><img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></section>
+
+  <section>
+    <h2>Today</h2>
+    <ul class="agenda">
+      <li><span class="num">1</span><span class="t">Welcome</span><span class="d">Who I am, and who you are</span></li>
+      <li><span class="num">2</span><span class="t">What data can do</span><span class="d">Statistics and data science in the real world</span></li>
+      <li><span class="num">3</span><span class="t">Good research</span><span class="d">What makes a project worth doing, and how to work</span></li>
+      <li><span class="num">4</span><span class="t">How this course works</span><span class="d">Rules, communication, grading and the timeline</span></li>
+      <li><span class="num">5</span><span class="t">Your direction</span><span class="d">Choose a topic, then the Research Topic Application Form</span></li>
+      <li><span class="num">6</span><span class="t">Your toolkit</span><span class="d">Python, Anaconda, R and RStudio, checked together</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <img class="photo" src="assets/yueli.jpg" alt="Yue Li">
+        <p class="name">Yue Li</p>
+        <p class="role">PhD candidate in urban data science and AI<br>University of Cambridge</p>
+      </div>
+      <div>
+        <ul class="edu">
+          <li><span class="yr">2022 – now</span><span><span class="deg">PhD, University of Cambridge</span><br><span class="inst">Martin Centre for Architectural and Urban Studies<br>Thesis submitted September 2026</span></span></li>
+          <li><span class="yr">2018 – 2020</span><span><span class="deg">M.S. in Environmental Health, Harvard University</span><br><span class="inst">Harvard T.H. Chan School of Public Health</span></span></li>
+          <li><span class="yr">2014 – 2018</span><span><span class="deg">B.E. in Environmental Engineering, Tsinghua University</span><br><span class="inst">with a second degree in Management (BBA)</span></span></li>
+        </ul>
+        <div class="facts">
+          <div class="fact c-blue"><b>Research</b>AI and statistics for transport and health, built so that people can understand and check them</div>
+          <div class="fact c-green"><b>Teaching</b>Yuanpei tutor since 2022. This is my seventh term</div>
+          <div class="fact c-gold"><b>Languages</b>Chinese, English and Japanese</div>
+          <div class="fact c-mag"><b>Outside work</b>Cooking. I wrote a Python script that plans our weekly home menu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>My path: many fields, one thread</h2>
+    <div class="path">
+      <div class="stop c-mag"><div class="dot"></div><div class="yr">2014 – 2018</div><div class="pl">Tsinghua University</div><div class="fd">Environmental engineering and management</div><div class="ds">Water, energy and nutrient flows in eco-towns</div></div>
+      <div class="stop c-green"><div class="dot"></div><div class="yr">2018 – 2020</div><div class="pl">Harvard University</div><div class="fd">Environmental health</div><div class="ds">Biostatistics and epidemiology. Do green office buildings help people sleep and move more?</div></div>
+      <div class="stop c-gold"><div class="dot"></div><div class="yr">2019 – 2021</div><div class="pl">Tokyo and Shenzhen</div><div class="fd">Health data and machine learning</div><div class="ds">Dementia risk from phone calls. Efficiency of primary care during COVID-19</div></div>
+      <div class="stop c-mid"><div class="dot"></div><div class="yr">2022 – now</div><div class="pl">University of Cambridge</div><div class="fd">AI for transport</div><div class="ds">Deep learning that predicts traffic on the UK's major roads</div></div>
+      <div class="stop c-blue"><div class="dot"></div><div class="yr">2026</div><div class="pl">Thesis submitted</div><div class="fd">Trustworthy AI</div><div class="ds">Models of transport and health that people can understand and check</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>About you</h2>
+    <p class="lead">One minute each. Tell us:</p>
+    <div class="grid g3 big">
+      <div class="tile c-blue"><h4><span class="num">1</span>Who you are</h4><p>Your name, school and grade</p></div>
+      <div class="tile c-green"><h4><span class="num">2</span>Outside school</h4><p>Something you love doing</p></div>
+      <div class="tile c-mag"><h4><span class="num">3</span>A question</h4><p>One thing about the world you wish data could answer</p></div>
+      <div class="tile c-blue"><h4><span class="num">4</span>Your starting point</h4><p>Any statistics or coding so far. "None" is a fine answer</p></div>
+      <div class="tile c-green"><h4><span class="num">5</span>Your goal</h4><p>What you want from this programme</p></div>
+      <div class="tile c-mag"><h4><span class="num">6</span>Anything else</h4><p>A dream, a favourite book or a fun fact</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 2: WHAT DATA CAN DO ===== -->
+<section data-section="What data can do">
+  <section class="section-divider" data-background-image="assets/yp-cover.jpg" data-background-color="#520517"><div class="kicker">Part 2</div><h2>What data can do</h2><img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></section>
+
+  <section>
+    <h2>Statistics and data science are everywhere</h2>
+    <svg viewBox="0 0 960 458" width="100%" role="img" aria-label="Fields that use statistics and data science" font-family="LM Sans, sans-serif"><path d="M392,229 C330,229 330,55 270,55" fill="none" stroke="#003E74" stroke-width="3" stroke-linecap="round"/><path d="M392,229 C330,229 330,171 270,171" fill="none" stroke="#006E5A" stroke-width="3" stroke-linecap="round"/><path d="M392,229 C330,229 330,287 270,287" fill="none" stroke="#B48C3C" stroke-width="3" stroke-linecap="round"/><path d="M392,229 C330,229 330,403 270,403" fill="none" stroke="#4682B4" stroke-width="3" stroke-linecap="round"/><path d="M568,229 C630,229 630,55 690,55" fill="none" stroke="#8C0028" stroke-width="3" stroke-linecap="round"/><path d="M568,229 C630,229 630,171 690,171" fill="none" stroke="#B48C3C" stroke-width="3" stroke-linecap="round"/><path d="M568,229 C630,229 630,287 690,287" fill="none" stroke="#006E5A" stroke-width="3" stroke-linecap="round"/><path d="M568,229 C630,229 630,403 690,403" fill="none" stroke="#003E74" stroke-width="3" stroke-linecap="round"/><rect x="12" y="6" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#003E74" stroke-width="2"/><circle cx="270" cy="55" r="6" fill="#003E74" stroke="#fff" stroke-width="2"/><text x="28" y="37" font-size="19" font-weight="700" fill="#8C0028">Health &amp; medicine</text><text x="28" y="64" font-size="16" fill="#1e2b38">Epidemiology · Clinical trials</text><text x="28" y="87" font-size="16" fill="#1e2b38">Genetics · Mental health</text><rect x="12" y="122" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#006E5A" stroke-width="2"/><circle cx="270" cy="171" r="6" fill="#006E5A" stroke="#fff" stroke-width="2"/><text x="28" y="153" font-size="19" font-weight="700" fill="#8C0028">Environment &amp; climate</text><text x="28" y="180" font-size="16" fill="#1e2b38">Extreme heat · Air pollution</text><text x="28" y="203" font-size="16" fill="#1e2b38">Water quality · Ecology</text><rect x="12" y="238" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#B48C3C" stroke-width="2"/><circle cx="270" cy="287" r="6" fill="#B48C3C" stroke="#fff" stroke-width="2"/><text x="28" y="269" font-size="19" font-weight="700" fill="#8C0028">Economics &amp; finance</text><text x="28" y="296" font-size="16" fill="#1e2b38">Econometrics · Markets</text><text x="28" y="319" font-size="16" fill="#1e2b38">Insurance · Public policy</text><rect x="12" y="354" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#4682B4" stroke-width="2"/><circle cx="270" cy="403" r="6" fill="#4682B4" stroke="#fff" stroke-width="2"/><text x="28" y="385" font-size="19" font-weight="700" fill="#8C0028">Society &amp; education</text><text x="28" y="412" font-size="16" fill="#1e2b38">Surveys and polls · Inequality</text><text x="28" y="435" font-size="16" fill="#1e2b38">Education · Social media</text><rect x="690" y="6" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#8C0028" stroke-width="2"/><circle cx="690" cy="55" r="6" fill="#8C0028" stroke="#fff" stroke-width="2"/><text x="706" y="37" font-size="19" font-weight="700" fill="#8C0028">AI &amp; machine learning</text><text x="706" y="64" font-size="16" fill="#1e2b38">Prediction · Classification</text><text x="706" y="87" font-size="16" fill="#1e2b38">Clustering · Image recognition</text><rect x="690" y="122" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#B48C3C" stroke-width="2"/><circle cx="690" cy="171" r="6" fill="#B48C3C" stroke="#fff" stroke-width="2"/><text x="706" y="153" font-size="19" font-weight="700" fill="#8C0028">Cities &amp; transport</text><text x="706" y="180" font-size="16" fill="#1e2b38">Traffic · Housing</text><text x="706" y="203" font-size="16" fill="#1e2b38">Energy use · Public services</text><rect x="690" y="238" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#006E5A" stroke-width="2"/><circle cx="690" cy="287" r="6" fill="#006E5A" stroke="#fff" stroke-width="2"/><text x="706" y="269" font-size="19" font-weight="700" fill="#8C0028">Earth &amp; space</text><text x="706" y="296" font-size="16" fill="#1e2b38">Weather forecasts · Earthquakes</text><text x="706" y="319" font-size="16" fill="#1e2b38">Satellite images · Oceans</text><rect x="690" y="354" width="258" height="98" rx="12" fill="#f3f6f9" stroke="#003E74" stroke-width="2"/><circle cx="690" cy="403" r="6" fill="#003E74" stroke="#fff" stroke-width="2"/><text x="706" y="385" font-size="19" font-weight="700" fill="#8C0028">Sport &amp; culture</text><text x="706" y="412" font-size="16" fill="#1e2b38">Sports analytics · Music</text><text x="706" y="435" font-size="16" fill="#1e2b38">Games · Film and books</text><rect x="392" y="187" width="176" height="84" rx="42" fill="#8C0028"/><text x="480" y="224" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Statistics &amp;</text><text x="480" y="250" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">data science</text></svg>
+    <p class="xs muted center" style="margin:.35em 0 0">Each branch is a field where statisticians and data scientists work, and a subject you can study at university.</p>
+  </section>
+
+  <section>
+    <h2>Three kinds of questions data can answer</h2>
+    <div class="grid g3">
+      <div class="tile c-blue"><span class="tag">Describe</span><h4>What is happening?</h4><p class="ex">How many teenagers sleep less than eight hours a night?</p><p>Tables, charts, averages and rates</p><p class="foot">In this course: Section 2</p></div>
+      <div class="tile c-green"><span class="tag">Predict</span><h4>What will happen?</h4><p class="ex">Which days next week will be dangerously hot?</p><p>Regression and machine learning</p><p class="foot">In this course: Sections 4 to 8</p></div>
+      <div class="tile c-mag"><span class="tag">Explain</span><h4>What would change if we acted?</h4><p class="ex">Would a later school start give teenagers more sleep?</p><p>Experiments, hypothesis tests, regression and causal inference</p><p class="foot">In this course: Sections 3, 4 and 8</p></div>
+    </div>
+    <p class="alert small mt"><strong>Predicting is not explaining.</strong> Ice-cream sales predict drownings well, because both rise in hot weather. Banning ice cream would not save anyone.</p>
+  </section>
+
+  <section>
+    <h2>Examples from my own research</h2>
+    <div class="grid g3">
+      <div class="tile c-blue"><span class="tag">Describe</span><h4>Do dementia deaths differ between cities and the countryside?</h4><p>Death records linked to the census for 32,844 neighbourhoods in England, 2011 to 2023</p><p class="foot">JAMA Network Open, 2026 · reported by the New York Post</p></div>
+      <div class="tile c-green"><span class="tag">Predict</span><h4>How much traffic will each road carry?</h4><p>Deep learning on census, jobs and map data for 5,088 stretches of the UK's major roads</p><p class="foot">PLOS One and Transportation Research Part C, 2026</p></div>
+      <div class="tile c-mag"><span class="tag">Explain</span><h4>Who gains most in mental health from walking or cycling to work?</h4><p>Causal machine learning on 145,547 UK Biobank participants</p><p class="foot">Transportation Research Part A, 2025</p></div>
+    </div>
+    <p class="note small mt">Before my PhD: can a one-minute phone call reveal dementia risk? A machine learning model built from 1,616 recordings in Japan (PLOS One, 2021).</p>
+  </section>
+</section>
+
+<!-- ===== PART 3: GOOD RESEARCH ===== -->
+<section data-section="Good research">
+  <section class="section-divider" data-background-image="assets/yp-cover.jpg" data-background-color="#520517"><div class="kicker">Part 3</div><h2>Good research</h2><img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></section>
+
+  <section>
+    <h2>What makes research good?</h2>
+    <div class="rows">
+      <div class="row c-mag"><span class="lab">Impact</span><span class="txt"><b>Does the answer matter, and to whom?</b> The value of a project starts with the question it tries to answer.</span></div>
+      <div class="row c-gold"><span class="lab">Scope</span><span class="txt"><b>Can you finish it?</b> Fix the place, the time period and the population. Start small, grow later.</span></div>
+      <div class="row c-green"><span class="lab">Data</span><span class="txt"><b>Can you really get it?</b> Check its quality, reliability and size before you commit.</span></div>
+      <div class="row c-mid"><span class="lab">Method</span><span class="txt"><b>Does it fit the question?</b> Appropriate first, then robust. Something new is a bonus.</span></div>
+      <div class="row c-blue"><span class="lab">Generalisability</span><span class="txt"><b>Would it hold elsewhere?</b> Would the result, or the method, work for another city, year or group?</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where to find problems that matter</h2>
+    <p class="lead">The UN Sustainable Development Goals list the world's biggest problems. Link your question to one, and its impact is easy to explain.</p>
+    <div class="sdg"><div style="--c:#E5243B"><b>1</b>No poverty</div><div class="dk" style="--c:#DDA63A"><b>2</b>Zero hunger</div><div style="--c:#4C9F38"><b>3</b>Good health and well-being</div><div style="--c:#C5192D"><b>4</b>Quality education</div><div style="--c:#FF3A21"><b>5</b>Gender equality</div><div class="dk" style="--c:#26BDE2"><b>6</b>Clean water and sanitation</div><div class="dk" style="--c:#FCC30B"><b>7</b>Affordable and clean energy</div><div style="--c:#A21942"><b>8</b>Decent work and economic growth</div><div class="dk" style="--c:#FD6925"><b>9</b>Industry, innovation and infrastructure</div><div style="--c:#DD1367"><b>10</b>Reduced inequalities</div><div class="dk" style="--c:#FD9D24"><b>11</b>Sustainable cities and communities</div><div style="--c:#BF8B2E"><b>12</b>Responsible consumption and production</div><div style="--c:#3F7E44"><b>13</b>Climate action</div><div style="--c:#0A97D9"><b>14</b>Life below water</div><div class="dk" style="--c:#56C02B"><b>15</b>Life on land</div><div style="--c:#00689D"><b>16</b>Peace, justice and strong institutions</div><div style="--c:#19486A"><b>17</b>Partnerships for the goals</div><div class="sdg-key"><b>17</b>goals for 2030, agreed by the United Nations in 2015</div></div>
+  </section>
+
+  <section>
+    <h2>How to think like a researcher</h2>
+    <div class="grid g2 big">
+      <div class="tile c-blue"><h4><span class="num">1</span>Think actively</h4><p>How you think matters more than what you memorise. Good thinking transfers to any field.</p></div>
+      <div class="tile c-green"><h4><span class="num">2</span>Read before you assume</h4><p>Reading shows you what is known and where the gap is. I cannot answer every question, but the literature often can.</p></div>
+      <div class="tile c-mag"><h4><span class="num">3</span>Problem before method</h4><p>The problem you solve matters more than the method you use. A fancy model cannot rescue a weak question.</p></div>
+      <div class="tile c-gold"><h4><span class="num">4</span>Be original</h4><p>Your own question, your own work. I will guide you, but I will not do any part of your project for you, and nobody else should either.</p></div>
+    </div>
+    <aside class="notes">Point 3: your example of the AI artist, peanut butter and the rotation of the Earth.</aside>
+  </section>
+
+  <section>
+    <h2>How to work well in this group</h2>
+    <div class="grid g2 big">
+      <div class="tile c-mid"><h4><span class="num">5</span>Ask questions</h4><p>Ask early. When nobody can answer, try to answer it yourself. Reading helps.</p></div>
+      <div class="tile c-green"><h4><span class="num">6</span>Explore widely</h4><p>At this stage, breadth beats depth. Try everything and stay open. Mistakes are fine.</p></div>
+      <div class="tile c-mag"><h4><span class="num">7</span>Learn from each other</h4><p>Follow what your classmates are doing in their projects. You will review each other's work.</p></div>
+      <div class="tile c-blue"><h4><span class="num">8</span>The project comes first</h4><p>A complete project is our top priority, ahead of covering every topic in the syllabus.</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 4: HOW THIS COURSE WORKS ===== -->
+<section data-section="How this course works">
+  <section class="section-divider" data-background-image="assets/yp-cover.jpg" data-background-color="#520517"><div class="kicker">Part 4</div><h2>How this course works</h2><img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></section>
+
+  <section>
+    <h2>What you get, and what I expect</h2>
+    <div class="grid g2 big">
+      <div class="tile c-green"><h4>What this programme gives you</h4><ul><li>An undergraduate-level course, pitched for high-school students</li><li>The basic methods of academic research</li><li>One complete research project, from first question to written paper</li><li>And, I hope, a real taste for research</li></ul></div>
+      <div class="tile c-blue"><h4>What I expect from you</h4><ul><li>Full effort in every class, and steady work between classes</li><li>You lead your topic and your research. I support you</li><li>Push your limits with the time you have</li><li>Aim to publish in the YSA Journal</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Realistic expectations</h2>
+    <div class="rows">
+      <div class="row c-grey"><span class="lab">Be realistic</span><span class="txt">One term will not make you a professional researcher, and admissions officers know it. Nobody expects a paper an adult researcher would publish.</span></div>
+      <div class="row c-blue"><span class="lab">What counts</span><span class="txt">Top universities look for research potential and a researcher's way of thinking. A finished project is the best evidence of both, and I add an academic evaluation report for each of you.</span></div>
+      <div class="row c-green"><span class="lab">A first result</span><span class="txt">Your paper is a first result that you can keep improving. Doing it well already puts you ahead of most people your age.</span></div>
+      <div class="row c-mid"><span class="lab">Own your question</span><span class="txt">You learn far more from leading your own project than from routine tasks on someone else's.</span></div>
+      <div class="row c-mag"><span class="lab">Doors open</span><span class="txt">Outstanding students have gone on to real research with their mentors. That door is open, and it is up to you.</span></div>
+    </div>
+    <p class="xs muted mt">Alumni explain how the programme helped their applications on the Yuanpei Young Scholars WeChat account.</p>
+  </section>
+
+  <section>
+    <h2>Aim for the YSA Journal</h2>
+    <div class="cols">
+      <div class="col-40">
+        <p class="small" style="margin-top:0"><strong>Young Scholars Academic Journal</strong> publishes English-language research by secondary-school students.</p>
+        <ul class="small">
+          <li>Mentors recommend the best papers from the programme</li>
+          <li>Authors revise them, then experts from Peking University and Harvard review them together</li>
+          <li>About 13% are published</li>
+        </ul>
+      </div>
+      <div class="col-60">
+        <p class="kick">What the journal looks for</p>
+        <div class="rows">
+          <div class="row c-blue"><span class="lab">Originality</span><span class="txt">You propose it and you lead it. No adult does the work for you.</span></div>
+          <div class="row c-green"><span class="lab">Rigour</span><span class="txt">Sound methods and academic integrity, to the standard of an undergraduate course paper.</span></div>
+          <div class="row c-mag"><span class="lab">Impact</span><span class="txt">A new angle, observation or idea that matters to the people it concerns.</span></div>
+        </div>
+        <p class="note xs mt">Even the strongest students needed the whole programme plus about a month of intensive revision.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before, during and after class</h2>
+    <div class="grid g3">
+      <div class="tile c-mid"><h4>Before class</h4><ul><li>Finish the pre-class tasks and keep reading notes</li><li>Have the software and materials ready</li><li>Check that last week's homework is submitted</li><li>Stuck on a task? Ask in the ClassIn group chat or at office hours</li></ul></div>
+      <div class="tile c-blue"><h4>During class</h4><ul><li>Be on time. Do not miss class without a reason</li><li>Camera on for the whole class, unless there is a special reason</li><li>Phone and unrelated apps away</li><li>Speak up, ask good questions and join the group tasks</li><li>Respect others and let them finish speaking</li></ul></div>
+      <div class="tile c-green"><h4>After class</h4><ul><li>Homework moves your project forward. Expect reading notes more than exam questions</li><li>Do your own work. Copying, or having someone else write it, is treated seriously</li><li>Need more time? Agree it with me before the deadline</li><li>Believe in yourself. Give your best, and we will get there together</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How we stay in touch</h2>
+    <div class="grid g2 big">
+      <div class="tile c-blue"><h4>In class</h4>
+        <p><strong>Sections.</strong> I teach methods, then we work through each project. Share your questions with the group so everyone learns.</p>
+        <p><strong>Office hours, Wednesdays 19:30–21:00.</strong> A short one-to-one check-in of 15 to 20 minutes on your progress and what blocks you. Collect your questions during the week and bring them.</p></div>
+      <div class="tile c-green"><h4>Between classes, on ClassIn</h4>
+        <p><strong>Group chat.</strong> Questions about the course. Others probably have the same question, so ask it here.</p>
+        <p><strong>Your individual chat.</strong> Already set up for each of you. Use it for your own project, your plans and anything you would rather not share with the group.</p></div>
+    </div>
+    <p class="note small mt">I reply as soon as I can. Time zones and my work schedule can delay a reply, so please be patient.</p>
+  </section>
+
+  <section>
+    <h2>AI tools</h2>
+    <div class="grid g2">
+      <div class="tile c-green"><h4>Encouraged</h4><p>AI chatbots such as ChatGPT and Gemini</p></div>
+      <div class="tile c-mag"><h4>Not allowed without my approval</h4><p>AI agents that write and run code for you, such as Codex and Claude Code</p></div>
+      <div class="tile c-gold"><h4>Optional</h4><p>All tools are encouraged, never required. Their cost is not covered by me or by the programme</p></div>
+      <div class="tile c-blue"><h4>Graded on thinking</h4><p>Your grade reflects your intellectual engagement, not the tools you use</p></div>
+    </div>
+    <p class="kick mt">Use chatbots well</p>
+    <ul class="small" style="margin-top:0">
+      <li>Ask it to explain, then do the work yourself</li>
+      <li>Check every reference. Chatbots sometimes invent papers that do not exist</li>
+      <li>You must be able to explain every line of code and every sentence you submit</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How you are graded</h2>
+    <div class="cols" style="align-items:center">
+      <div class="col-60">
+        <div class="bars">
+          <div class="bar-row" title="Class participation or quiz: 20%"><span class="lab">Class participation or quiz</span><span class="bar-track"><span class="bar" style="--v:20"></span><span class="val">20%</span></span></div>
+          <div class="bar-row" title="Weekly homework: 20%"><span class="lab">Weekly homework</span><span class="bar-track"><span class="bar" style="--v:20"></span><span class="val">20%</span></span></div>
+          <div class="bar-row" title="Final paper: 20%"><span class="lab">Final paper</span><span class="bar-track"><span class="bar" style="--v:20"></span><span class="val">20%</span></span></div>
+          <div class="bar-row" title="Final slides and presentation: 20%"><span class="lab">Final slides and presentation</span><span class="bar-track"><span class="bar" style="--v:20"></span><span class="val">20%</span></span></div>
+          <div class="bar-row" title="Class attendance: 15%"><span class="lab">Class attendance<small>lectures, sections and office hours</small></span><span class="bar-track"><span class="bar" style="--v:15"></span><span class="val">15%</span></span></div>
+          <div class="bar-row" title="Mid-term presentation: 5%"><span class="lab">Mid-term presentation</span><span class="bar-track"><span class="bar" style="--v:5"></span><span class="val">5%</span></span></div>
+        </div>
+      </div>
+      <div class="col-40">
+        <div class="fact c-green" style="font-size:.74em"><b>Week by week</b>55% comes from attendance, participation and homework. Steady work pays.</div>
+        <div class="fact c-blue" style="font-size:.74em;margin-top:.5em"><b>Presentations and paper</b>45% comes from the mid-term presentation, the final paper and the final presentation.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three levels of project</h2>
+    <div class="grid g3">
+      <div class="tile c-mid"><h4>Basic<span class="stars">★★★</span></h4><p>Replicate a published study, or review the literature on a chosen topic.</p><p class="ex">Suits you if you love statistics or data science, are willing to learn coding and read papers well.</p><p class="foot">Paper: 3,500 to 4,500 words</p></div>
+      <div class="tile c-green"><h4>Intermediate<span class="stars">★★★★</span></h4><p>Analyse a cleaned open dataset with suitable models.</p><p class="ex">Suits you if you have good maths, some programming and a curious mind.</p><p class="foot">Paper: 3,500 to 4,500 words</p></div>
+      <div class="tile c-mag"><h4>Advanced<span class="stars">★★★★★</span></h4><p>Design and run a full project: collect the data, analyse it and interpret the results.</p><p class="ex">Suits you if you learn fast, have solid maths, code well and keep going after setbacks.</p><p class="foot">Paper: 4,000 to 5,000 words</p></div>
+    </div>
+    <p class="note small mt">Every level: written in English, at least 20 references in APA style, 4 to 6 figures or tables. You choose your level together with your topic.</p>
+  </section>
+
+  <section>
+    <h2>Your term at a glance</h2>
+    <div class="miles">
+      <div class="mile c-mid"><div class="dot"></div><div class="dt">Tue 15 Dec</div><div class="it">Research Topic Application Form</div></div>
+      <div class="mile c-mid"><div class="dot"></div><div class="dt">Tue 22 Dec</div><div class="it">Literature list</div></div>
+      <div class="mile c-mid"><div class="dot"></div><div class="dt">Tue 29 Dec</div><div class="it">Literature review, first draft</div></div>
+      <div class="mile c-gold"><div class="dot"></div><div class="dt">Sun 3 Jan</div><div class="it">Mid-term presentation</div></div>
+      <div class="mile c-green"><div class="dot"></div><div class="dt">Fri 22 Jan</div><div class="it">Paper, first draft</div></div>
+      <div class="mile c-gold"><div class="dot"></div><div class="dt">23–24 Jan</div><div class="it">Mock presentation and mock defence</div></div>
+      <div class="mile c-mag"><div class="dot"></div><div class="dt">Tue 16 Feb, 12:00</div><div class="it">Final paper and slides</div></div>
+      <div class="mile c-blue"><div class="dot"></div><div class="dt">19–21 Feb</div><div class="it">In-person forum, final defence and closing ceremony</div></div>
+    </div>
+    <table class="tbl">
+      <tbody>
+        <tr><td>Sections</td><td>Weekends at 19:30</td></tr>
+        <tr><td>Office hours</td><td>Wednesdays at 19:30, one-to-one, 20 minutes each</td></tr>
+        <tr><td>Assignments</td><td>Due on Saturdays at 19:30, before the next week's sections begin</td></tr>
+      </tbody>
+    </table>
+    <p class="xs muted">All times are Beijing time.</p>
+  </section>
+
+  <section>
+    <h2>What you will hand in</h2>
+    <div class="grid g3">
+      <div class="tile c-green"><span class="tag">Sun 3 Jan</span><h4>Mid-term presentation</h4><p>7 minutes, then 3 minutes of questions</p><ul><li>Research question and hypothesis</li><li>Literature review: what past studies missed, and what is new in yours</li><li>Research design: methods, expected challenges and your solutions</li></ul></div>
+      <div class="tile c-mag"><span class="tag">Tue 16 Feb, 12:00</span><h4>Final paper</h4><p>In English, 3,500 to 4,500 words (Advanced: 4,000 to 5,000)</p><ul><li>At least 20 references in APA style</li><li>4 to 6 figures or tables</li><li>Title, Abstract, Introduction, Methods, Results, Discussion, References</li></ul></div>
+      <div class="tile c-blue"><span class="tag">19–21 Feb</span><h4>Final presentation</h4><p>10 minutes, then 5 minutes of questions</p><ul><li>Fewer than 20 slides. Backup slides are allowed</li><li>Research question, data, methods, results and conclusion</li></ul></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 5: YOUR DIRECTION ===== -->
+<section data-section="Your direction">
+  <section class="section-divider" data-background-image="assets/yp-cover.jpg" data-background-color="#520517"><div class="kicker">Part 5</div><h2>Your direction</h2><img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></section>
+
+  <section>
+    <h2>This term's topic list</h2>
+    <div class="cols" style="align-items:center">
+      <div style="flex:0 0 64%">
+        <div class="tl">
+          <div class="tg c-mag"><p class="gn">Testing AI weather forecasts</p><ul>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-21" target="_blank"><span class="tn">21</span>AI weather forecasts and humid heat in China</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-40" target="_blank"><span class="tn">40</span>AI weather forecasts and wildfire danger</a></li></ul></div>
+          <div class="tg c-green"><p class="gn">Forecasting the energy system</p><ul>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-25" target="_blank"><span class="tn">25</span>Forecasting Britain's electricity demand</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-28" target="_blank"><span class="tn">28</span>Forecasting wasted wind power in Scotland</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-33" target="_blank"><span class="tn">33</span>Forecasting electric car uptake in England</a></li></ul></div>
+          <div class="tg c-mid"><p class="gn">Finding things from space</p><ul>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-23" target="_blank"><span class="tn">23</span>Spotting grid batteries in satellite images</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-27" target="_blank"><span class="tn">27</span>Spotting data centres in aerial photos</a></li></ul></div>
+          <div class="tg c-gold"><p class="gn">Health and public services</p><ul>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-24" target="_blank"><span class="tn">24</span>Sewage data and hospital forecasts</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-35" target="_blank"><span class="tn">35</span>Predicting pharmacy closures in England</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-15" target="_blank"><span class="tn">15</span>Bus service cuts across England</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-22" target="_blank"><span class="tn">22</span>Detecting sewage spills on dry days</a></li></ul></div>
+          <div class="tg c-blue" style="grid-column:span 2"><p class="gn">Sport, streets and music</p><ul class="tl-inline">
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-50" target="_blank"><span class="tn">50</span>Runners' heart rate and the weather</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-55" target="_blank"><span class="tn">55</span>French streetlight switch-offs and road crashes</a></li>
+            <li><a class="tlink" href="http://67.230.175.24:8080/#/topic-56" target="_blank"><span class="tn">56</span>Chord progressions and music copyright</a></li></ul></div>
+        </div>
+      </div>
+      <div class="center" style="flex:1">
+        <span class="qr"><img src="assets/qr-topics.svg" alt="QR code for the topic list"><span>67.230.175.24:8080</span></span>
+        <p class="small" style="margin-top:.6em">Choose your <strong>top three</strong>, ranked 1, 2 and 3, or bring your own idea that passes the same five checks.</p>
+        <p class="xs"><strong>Due Wed&nbsp;16&nbsp;Dec, 16:00 Beijing time.</strong> Send your three in your individual chat, in order, with a few sentences on each in your own words.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research Topic Application Form</h2>
+    <div class="cols">
+      <div style="flex:0 0 46%">
+        <div class="layers form">
+          <div class="layer c-blue"><b>Research question</b><span>One question your data can answer, in Chinese and English</span></div>
+          <div class="layer c-green"><b>Significance</b><span>Why it matters, and to whom</span></div>
+          <div class="layer c-mag"><b>Planned method</b><span>How you will answer it</span></div>
+          <div class="layer c-gold"><b>Data source</b><span>Where the data come from (optional)</span></div>
+        </div>
+        <p class="ok xs mt"><strong>Due Tue 15 Dec, 23:59.</strong> Graded on completion. I reply with feedback on ClassIn, and at the office hour on Wed 16 Dec we approve or revise your topic.</p>
+      </div>
+      <div style="flex:1">
+        <div class="tile c-mag example"><span class="tag">Example · Topic 21</span>
+          <p><strong>Research question.</strong> For Chinese cities in summer, which model warns better about dangerous humid-heat days, the AI weather model or the traditional physics model?</p>
+          <p><strong>Significance.</strong> Heat warnings protect older people and outdoor workers. A missed warning costs lives.</p>
+          <p><strong>Planned method.</strong> Compare each model's forecasts with what weather stations recorded, and count hits, misses and false alarms.</p>
+          <p><strong>Data source.</strong> Open-Meteo forecast archive and weather-station records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 6: YOUR TOOLKIT ===== -->
+<section data-section="Your toolkit">
+  <section class="section-divider" data-background-image="assets/yp-cover.jpg" data-background-color="#520517"><div class="kicker">Part 6</div><h2>Your toolkit</h2><img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></section>
+
+  <section>
+    <h2>Your toolkit this term</h2>
+    <table class="tbl">
+      <thead><tr><th>Tool</th><th>What you use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Anaconda</td><td>Python and Jupyter Lab: cleaning data, collecting data from the web, machine learning</td></tr>
+        <tr><td>VS Code <span class="muted">(optional)</span></td><td>Another place to write Python, if you prefer it to Jupyter Lab</td></tr>
+        <tr><td>R and RStudio</td><td>Statistics, hypothesis tests, regression and plots</td></tr>
+        <tr><td>ChatGPT or Gemini <span class="muted">(recommended)</span></td><td>Explaining ideas, finding bugs, polishing your English</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">Python comes first: in Section 2 we clean data and collect it from the web. From Section 3 we use R for probability, tests and regression.</p>
+  </section>
+
+  <section>
+    <h2>How the Python pieces fit together</h2>
+    <div class="cols" style="align-items:center">
+      <div class="col-60">
+        <div class="bundle">
+          <div class="layers">
+            <div class="layer c-mag"><b>Jupyter Lab</b><span>Where you write and run code, in your browser</span></div>
+            <div class="layer c-gold"><b>conda</b><span>Installs packages and keeps separate environments</span></div>
+            <div class="layer c-green"><b>Packages</b><span><span class="pk">pandas</span><span class="pk">NumPy</span><span class="pk">Matplotlib</span><span class="pk">scikit-learn</span><span class="pk">…</span></span></div>
+            <div class="layer c-blue"><b>Python</b><span>The programming language itself</span></div>
+          </div>
+          <p class="bundle-lab">Anaconda Distribution installs all four at once</p>
+        </div>
+      </div>
+      <div class="col-40">
+        <ul class="small" style="margin-top:0">
+          <li><strong>pandas</strong> works with tables, like Excel in code</li>
+          <li><strong>NumPy</strong> does fast maths on numbers</li>
+          <li><strong>Matplotlib</strong> draws charts</li>
+          <li><strong>scikit-learn</strong> does machine learning</li>
+        </ul>
+        <p class="xs muted">VS Code is a separate, optional editor that runs the same Python.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check that it works</h2>
+    <div class="cols">
+      <div>
+        <p class="cmd-lab">1 · In Anaconda Prompt (Windows) or Terminal (macOS)</p>
+        <pre><code class="language-bash" data-trim>
+conda --version
+python --version
+jupyter lab
+        </code></pre>
+        <p class="xs muted">The last line opens Jupyter Lab in your browser.</p>
+      </div>
+      <div>
+        <p class="cmd-lab">2 · In a new notebook, run this cell with Shift + Enter</p>
+        <pre><code class="language-python" data-trim>
+import pandas as pd
+import matplotlib.pyplot as plt
+
+print("Hello, Yuanpei!")
+print(pd.__version__)
+        </code></pre>
+      </div>
+    </div>
+    <p class="ok small mt">Version numbers and no red error message? You are ready for Section 2.</p>
+  </section>
+
+  <section>
+    <h2>Jupyter Lab in one minute</h2>
+    <div class="cols" style="align-items:center">
+      <div class="col-60">
+        <div class="nb">
+          <div class="nb-top">my_first_notebook.ipynb</div>
+          <div class="nbc md"><span class="pr"></span><span class="src">My first notebook</span></div>
+          <div class="nbc sel"><span class="pr">[1]:</span><span class="src">heights = [160, 172, 168, 181]
+sum(heights) / len(heights)</span></div>
+          <div class="nbc out"><span class="pr">[1]:</span><span class="src">170.25</span></div>
+          <div class="nbc"><span class="pr">[ ]:</span><span class="src">import pandas as pd</span></div>
+        </div>
+        <p class="nb-note">A Markdown cell, a code cell with its output, and a cell not yet run</p>
+      </div>
+      <div class="col-40">
+        <ul class="small" style="margin-top:0">
+          <li>A notebook (<code>.ipynb</code>) is a list of <strong>cells</strong></li>
+          <li><strong>Code cells</strong> run Python. <strong>Markdown cells</strong> hold your notes</li>
+          <li><kbd>Shift</kbd> + <kbd>Enter</kbd> runs a cell and moves on</li>
+          <li>The number in <code>[1]</code> shows the order cells ran, which can differ from the order on screen</li>
+          <li>Things look strange? <strong>Kernel → Restart</strong>, then run from the top</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Environments: one project, one toolbox</h2>
+    <div class="cols">
+      <div class="col-40">
+        <p class="small" style="margin-top:0">An <strong>environment</strong> is a separate copy of Python with its own packages. Installing something for one project cannot break another.</p>
+        <div class="envs">
+          <div class="fact c-blue"><b>base</b>Comes with Anaconda. Enough for this term</div>
+          <div class="fact c-green"><b>yuanpei</b>Python 3.12, pandas, Matplotlib and Jupyter Lab</div>
+          <div class="fact c-grey"><b>another-project</b>Its own versions, kept apart</div>
+        </div>
+      </div>
+      <div class="col-60">
+        <pre><code class="language-bash" data-trim>
+# list your environments
+conda env list
+
+# make one, switch to it, add packages
+conda create -n yuanpei python=3.12
+conda activate yuanpei
+conda install pandas matplotlib jupyterlab
+pip install some-package  # if conda cannot find it
+
+# back to base
+conda deactivate
+        </code></pre>
+        <p class="note xs">Make a new environment only when a package refuses to install, or a project needs a different version.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>R and RStudio</h2>
+    <div class="cols">
+      <div class="col-40">
+        <p class="small" style="margin-top:0"><strong>R</strong> is the engine. <strong>RStudio</strong> is the dashboard you drive it from.</p>
+        <p class="cmd-lab">In the RStudio Console</p>
+        <pre><code class="language-r" data-trim>
+R.version.string
+install.packages("tidyverse")
+library(tidyverse)
+        </code></pre>
+      </div>
+      <div class="col-60">
+        <div class="panes">
+          <div class="pane c-blue"><b>Source</b><span class="pos">top left</span><br>Your scripts. Write code here and save it. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs the current line</div>
+          <div class="pane c-green"><b>Environment</b><span class="pos">top right</span><br>Your data and variables</div>
+          <div class="pane c-mag"><b>Console</b><span class="pos">bottom left</span><br>Runs commands and shows the results</div>
+          <div class="pane c-gold"><b>Files, Plots, Packages, Help</b><span class="pos">bottom right</span><br>Your folders, your charts and the manual</div>
+        </div>
+        <p class="nb-note">The four panes of RStudio. On macOS, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>If something goes wrong</h2>
+    <table class="tbl">
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Windows installer fails</td><td>Install to a folder without Chinese characters or spaces, such as <code>C:\anaconda3</code></td></tr>
+        <tr><td><code>'conda' is not recognized</code></td><td>Use <strong>Anaconda Prompt</strong>, not the plain Command Prompt. On macOS, open a new Terminal window</td></tr>
+        <tr><td>conda asks about its Terms of Service</td><td>Type <code>a</code> to accept, then press Enter</td></tr>
+        <tr><td><code>pip install</code> is slow</td><td><code>pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple</code></td></tr>
+        <tr><td>R packages download slowly</td><td><code>options(repos = c(CRAN = "https://mirrors.tuna.tsinghua.edu.cn/CRAN/"))</code></td></tr>
+        <tr><td>Jupyter Lab does not open</td><td>Copy the link starting with <code>http://localhost</code> from the terminal into your browser</td></tr>
+        <tr><td>Anything else</td><td>Read the last line of the error first. Then post a screenshot of the whole error in the ClassIn group chat</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<!-- ===== NEXT STEPS ===== -->
+<section data-section="Next steps">
+  <section>
+    <h2>Before next time</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">This week</span><span class="txt"><b>Choose your direction.</b> Your top three topics from the list, or your own idea. Send them in your individual chat.</span></div>
+      <div class="row c-mag"><span class="lab">Tue 15 Dec, 23:59</span><span class="txt"><b>Submit the Research Topic Application Form.</b></span></div>
+      <div class="row c-green"><span class="lab">Wed 16 Dec, 19:30</span><span class="txt"><b>Office hour.</b> One-to-one: we approve or revise your topic and check your data.</span></div>
+    </div>
+    <p class="xs muted mt">All times are Beijing time. Course questions go to the ClassIn group chat. Questions about your own project go to your individual chat.</p>
+  </section>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/yp-cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Questions?</h1></span>
+    <p class="subtitle">Ask now, or any time on ClassIn</p>
+    <div class="chans">
+      <div class="fact c-green"><b>Group chat</b>Questions about the course</div>
+      <div class="fact c-blue"><b>Your individual chat</b>Your own project and plans</div>
+    </div>
+    <img class="yp-mark" src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars">
+  </section>
+</section>
+
+  </div>
+</div>
+
+<!-- Beamer chrome (populated by talk.js) -->
+<div id="headline"><div class="sec"></div><div class="prog"></div><div class="logo"><img src="assets/yp-logo-white.png" alt="元培少年学者 Yuanpei Young Scholars"></div></div>
+<div id="footline"><div class="cell a"></div><div class="cell t"></div><div class="cell d"></div></div>
+
+<!-- floating controls -->
+<a id="dlPdf" class="floating-btn" href="slides.pdf" download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Download PDF
+</a>
+
+<!-- map view (grid of all slides, pan/zoom) -->
+<button id="mapBtn" aria-label="Map view (Esc)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+<div id="mapOverlay" class="reveal"><div id="mapCanvas"></div></div>
+<button id="mapClose">&#10005;&nbsp; Close</button>
+<div id="mapZoom"><button id="mapZoomIn" aria-label="Zoom in">+</button><button id="mapZoomOut" aria-label="Zoom out">&minus;</button></div>
+<div id="mapHint">drag to pan &nbsp;·&nbsp; scroll / pinch to zoom &nbsp;·&nbsp; click a slide</div>
+
+<script src="dist/reveal.js"></script>
+<script src="dist/plugin/notes.js"></script>
+<script src="dist/plugin/highlight.js"></script>
+<script src="dist/plugin/zoom.js"></script>
+<script src="plugin/chalkboard/plugin.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/talk.js"></script>
+</body>
+</html>

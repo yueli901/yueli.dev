@@ -1,7 +1,7 @@
 scripts/gen-favicon/favicons/
 
-# build output
-dist/
+# build output (root only: the slide decks under public/ ship their own dist/)
+/dist/
 # generated types
 .astro/
 
