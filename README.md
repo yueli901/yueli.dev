@@ -22,7 +22,7 @@ All content is Markdown with YAML front matter under `src/content/`:
 
 Front-matter fields for each folder are defined in `src/content.config.ts`. Site metadata, navigation, social links and page subtitles are in `src/config/`. Images go in `public/images/` and are referenced as `/images/<file>`.
 
-Course slides live in `public/yuanpei2026winter/` as self-contained reveal.js decks, served at `/yuanpei2026winter/<deck>/`. They are copies: edit each deck in its source folder outside this repo, then copy it here again.
+Course slides live in `public/yuanpei2026winter/` as self-contained reveal.js decks, served at `/yuanpei2026winter/<deck>/`. `section1/` is edited here, and `make-pdf-cdp.py` in its folder rebuilds its `slides.pdf`. `topics/` is a copy of a deck generated outside this repo: edit it at its source, then copy it here again.
 
 ## Local preview
 
