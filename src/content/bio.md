@@ -1,28 +1,38 @@
 ---
 name: "Yue Li"
 avatar: "yueli.jpg"
-shortBio: "PhD candidate in urban data science and AI at the University of Cambridge. I build interpretable and certified models of how people travel on national road networks."
+shortBio: "PhD candidate in urban data science and AI at the University of Cambridge. I build models and evidence for healthier lives, better planning and a more sustainable society."
 institution: "University of Cambridge"
 ---
 
-I am a PhD candidate at the Martin Centre for Architectural and Urban Studies, Department of Architecture, University of Cambridge, supervised by Prof. Ying Jin. My thesis, *Bridging Classical and Data-Driven Transport Modelling: New Approaches to Traffic Prediction on the UK Road Network*, was submitted in September 2026.
+The way a place is built shapes the people who live in it: how they travel, how active they are, what they are exposed to, and in the end how long and how well they live. I want the decisions behind those places to rest on evidence that people can trust.
 
-I like building things that work. Most of my research puts transport theory inside models that can be trained, checked and released as software:
+I am a PhD candidate in urban data science and AI at the University of Cambridge, based at the Martin Centre for Architectural and Urban Studies and supervised by Prof. Ying Jin. I work across transport, health and the built environment, and what I enjoy most is building: models, software and analyses that work on real data at national scale and that other people can use.
 
-- **Theory-informed deep learning for traffic.** [Mukara](/publications/mukara-plos-one-2026) and [DeepDemand](/publications/deepdemand-trc-2026) predict long-term traffic on the national road network from census, employment, land-use and OpenStreetMap data. DeepDemand builds travel-demand theory into the network, so its origin-destination interactions and travel-time deterrence can be read off the trained model.
-- **Equilibrium solvers with guarantees.** [DiLLSUE](/projects/dillsue) solves logit stochastic user equilibrium on a GPU with no route enumeration. [CertiFlow](/projects/certiflow) returns intervals that are guaranteed to contain the equilibrium cost and the benefit of a scheme, so an appraisal can say how accurate its numbers are.
-- **Population-scale health data.** With Shujuan Chen, I work on linked census and mortality records in the ONS Secure Research Service and on UK Biobank, using causal machine learning to ask who benefits from healthier places and travel, and where.
+## What I work on
 
-The thread through all of it is trustworthy AI for mobility: models whose structure can be interpreted, whose numerical error is certified, and whose outputs are validated against ground truth.
+- **Transport.** I develop models of how people and traffic move across national road networks. They combine established transport theory with modern AI, so a planner can see why the model gives the answer it does and how far to rely on it.
+- **Health.** With Shujuan Chen, I study how neighbourhoods, travel and the environment relate to mental health, dementia and mortality, using national census, mortality and cohort data.
+- **Modelling.** Across both, I care about models that earn trust: open in their structure, honest about their uncertainty, tested against ground truth and released as software.
 
-## Before Cambridge
+The aim behind all of it is the same: healthier lives, better planning and policy, and a more sustainable society. The [publications](/publications) and [projects](/projects) pages have the detail.
 
-I studied Environmental Engineering and Management at Tsinghua University and Environmental Health at the Harvard T.H. Chan School of Public Health. Before the PhD I worked on health data and machine learning in Tokyo and Shenzhen, including a telephone-speech screening model for dementia risk built with Hachioji City and Kyoto University.
+## My path
+
+I trained as an environmental engineer at Tsinghua University, with a second degree in management, and then in environmental health at the Harvard T.H. Chan School of Public Health. Before Cambridge I worked in Tokyo and Shenzhen, in health consultancy, software development and public health policy. My doctoral thesis is *Bridging Classical and Data-Driven Transport Modelling: New Approaches to Traffic Prediction on the UK Road Network*.
+
+Engineering, public health, industry and government, across four countries and three languages: each move meant starting again in a new field, and each one taught me something I still use.
+
+## How I work
+
+I do not believe there is a single right path. Every project and every move has been an experience worth having. What matters to me is learning fast, staying open as the world changes, going deep, and giving everything to the work in front of me. I would rather enjoy the problem I am solving today than wait for a perfect one.
+
+## Teaching
+
+Teaching is the other thing I love. I teach statistics and data science at first-year university level, and I guide small groups through a complete research project, from a first question to a written paper and its defence. Few things are as rewarding as watching someone realise they can answer a real question with data.
 
 ## Affiliations
 
 CHAI PhD Scholar (EPSRC Causality in Healthcare AI Hub) · Member of Cambridge Public Health and of the Cambridge Centre for Data-Driven Discovery (C2D3) · Researcher listed by ai@cam · ONS Accredited Researcher · Fitzwilliam College
 
-## Teaching and languages
-
-I tutor high-school students in statistics and data science through the Yuanpei Young Scholars Program ([teaching](/teaching)). I work in English, Mandarin and Japanese.
+I work in English, Mandarin and Japanese.
