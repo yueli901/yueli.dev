@@ -2,6 +2,7 @@
 title: "Certified benefit intervals for network changes under user equilibrium"
 author: "Yue Li, Shujuan Chen, Ying Jin"
 date: "2026-11-26"
+status: "preprint"
 journal: "arXiv preprint arXiv:2611.36458"
 external_url: "https://arxiv.org/abs/2611.36458"
 description: "Computable two-sided bounds on equilibrium total travel cost give guaranteed intervals for scheme benefits, and certify their signs and rankings."

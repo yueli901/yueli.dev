@@ -2,10 +2,10 @@
 import { getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Timeline from "../../components/ui/Timeline.astro";
-import { PAGES } from "../../config";
+import { PAGES, SOCIALS, SITE } from "../../config";
 
 if (PAGES.cv.isActive === false) {
-    return Astro.redirect("/404");
+    return Astro.redirect("/404.html");
 }
 
 const cvEntry = await getEntry("cv", "cv");
@@ -17,51 +17,65 @@ if (!cvEntry) {
 
 const { Content } = await render(cvEntry);
 const { name, title, experience = [], education = [] } = cvEntry.data;
+const contact = SOCIALS.find((social) => social.name === "Mail" && social.isActive);
 ---
 
-<BaseLayout title={PAGES.cv.title}>
-    <header class="page-header">
-        <h1 class="page-title">{PAGES.cv.title}</h1>
-        <p class="page-subtitle">{PAGES.cv.subtitle}</p>
-    </header>
+<BaseLayout title={PAGES.cv.title} description={`${name}, ${title}. Education, research, professional experience and teaching.`}>
+    <div class="cv-page">
+        <header class="page-header">
+            <h1 class="page-title">{PAGES.cv.title}</h1>
+            <p class="page-subtitle">{PAGES.cv.subtitle}</p>
+            <button type="button" class="btn cv-print" id="print-cv">Print / save PDF</button>
+            <div class="cv-identity">
+                <h2>{name}</h2>
+                <p>{title}</p>
+                <p>{contact && <a href={contact.href}>{contact.href.replace("mailto:", "")}</a>} · <a href={SITE.website}>yueli.dev</a></p>
+            </div>
+        </header>
 
-    <div class="container-narrow">
-        {
-            experience.length > 0 && (
-                <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
-                        Professional Experience
-                    </h2>
-                    <Timeline items={experience.map(exp => ({
-                        title: exp.role,
-                        subtitle: exp.institution,
-                        period: exp.period,
-                        description: exp.description
-                    }))} />
-                </section>
-            )
-        }
+        <div class="container-narrow">
+            {
+                education.length > 0 && (
+                    <section class="section">
+                        <h2 class="section-title border-b border-border pb-2">
+                            Education
+                        </h2>
+                        <Timeline items={education.map(edu => ({
+                            title: edu.degree,
+                            subtitle: edu.institution,
+                            period: edu.period,
+                            description: edu.description,
+                            thesis: edu.thesis
+                        }))} />
+                    </section>
+                )
+            }
 
-        {
-            education.length > 0 && (
-                <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
-                        Education
-                    </h2>
-                    <Timeline items={education.map(edu => ({
-                        title: edu.degree,
-                        subtitle: edu.institution,
-                        period: edu.period,
-                        description: edu.description,
-                        thesis: edu.thesis
-                    }))} />
-                </section>
-            )
-        }
+            {
+                experience.length > 0 && (
+                    <section class="section">
+                        <h2 class="section-title border-b border-border pb-2">
+                            Professional Experience
+                        </h2>
+                        <Timeline items={experience.map(exp => ({
+                            title: exp.role,
+                            subtitle: exp.institution,
+                            period: exp.period,
+                            description: exp.description
+                        }))} />
+                    </section>
+                )
+            }
 
-        <div class="prose max-w-none">
-            <Content />
+            <div class="prose max-w-none">
+                <Content />
+            </div>
         </div>
     </div>
-</BaseLayout>
 
+    <script>
+    document.addEventListener("astro:page-load", () => {
+        document.getElementById("print-cv")?.addEventListener("click", () => window.print());
+    });
+    </script>
+</BaseLayout>

@@ -15,7 +15,7 @@ interface Props {
 const { collection, id } = Astro.props;
 const entry = (await getEntry(collection, id)) as any;
 
-if (!entry) return Astro.redirect("/404");
+if (!entry) return Astro.redirect("/404.html");
 
 const { Content } = await render(entry);
 const detail = getDetailItem(entry, collection);
@@ -38,7 +38,7 @@ const ogImage = entry.data.image || SITE.ogImage;
         <BackLink href={detail.backHref} label={collection} />
         {detail.externalUrl && (
             <a href={detail.externalUrl} target="_blank" rel="noopener noreferrer" class="link">
-                View external
+                {detail.externalLabel}
             </a>
         )}
     </div>

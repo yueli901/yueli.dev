@@ -44,6 +44,7 @@ export interface Project extends BasePage {
 }
 
 export interface Publication extends BasePage {
+  status: "published" | "preprint";
   date: string;
   author?: string;
   journal?: string;

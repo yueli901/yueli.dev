@@ -1,14 +1,41 @@
 ---
-import BaseListing from "../../layouts/BaseListing.astro";
-import { PAGES } from "../../config";
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BaseItemCard from "../../components/ui/BaseItemCard.astro";
+import { getListingItem } from "../../utils/adapters";
+import { PAGES, SOCIALS } from "../../config";
 
 if (PAGES.publications.isActive === false) {
-    return Astro.redirect("/404");
+    return Astro.redirect("/404.html");
 }
+
+const publications = (await getCollection("publications"))
+    .sort((a, b) => (b.data.date || "").localeCompare(a.data.date || ""));
+const groups = [
+    { id: "published", title: "Published papers", description: "Peer-reviewed journal articles.", entries: publications.filter((entry) => entry.data.status === "published") },
+    { id: "preprints", title: "Preprints", description: "Work shared before journal publication. Findings and methods may change during review.", entries: publications.filter((entry) => entry.data.status === "preprint") },
+];
+const scholar = SOCIALS.find((social) => social.name === "Google Scholar" && social.isActive);
 ---
 
-<BaseListing
-    collection="publications"
-    title={PAGES.publications.title}
-    subtitle={PAGES.publications.subtitle}
-/>
+<BaseLayout title={PAGES.publications.title} description={PAGES.publications.subtitle}>
+    <header class="page-header">
+        <h1 class="page-title">{PAGES.publications.title}</h1>
+        <p class="page-subtitle">{PAGES.publications.subtitle}</p>
+        <nav class="section-links" aria-label="Publication sections">
+            {groups.map((group) => <a href={`#${group.id}`}>{group.title} <span class="item-count">{group.entries.length}</span></a>)}
+            {scholar && <a href={scholar.href}>Google Scholar</a>}
+        </nav>
+    </header>
+    {groups.map((group) => (
+        <section class="publication-section" aria-labelledby={group.id}>
+            <div class="section-heading">
+                <h2 id={group.id}>{group.title}</h2>
+            </div>
+            <p class="section-description">{group.description}</p>
+            <div class="item-list">
+                {group.entries.map((entry) => <BaseItemCard {...getListingItem(entry, "publications")} href={`/publications/${entry.id}/`} headingLevel="h3" />)}
+            </div>
+        </section>
+    ))}
+</BaseLayout>

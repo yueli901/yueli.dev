@@ -5,7 +5,7 @@ import DevToolsLayout from "../../layouts/DevToolsLayout.astro";
 const redirect: boolean =
     import.meta.env.PROD && !SETTINGS.addDevToolsInProduction;
 if (redirect) {
-    return Astro.redirect("/404");
+    return Astro.redirect("/404.html");
 }
 ---
 

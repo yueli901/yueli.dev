@@ -11,10 +11,13 @@ interface Props {
     extraInput?: string;
     tags?: string[];
     externalUrl?: string;
+    externalLabel?: string;
+    headingLevel?: "h2" | "h3";
     image?: string;
 }
 
-const { title, href, description, date, authors, extraInput, tags, externalUrl, image } = Astro.props;
+const { title, href, description, date, authors, extraInput, tags, externalUrl, externalLabel = "Visit website", image } = Astro.props;
+const Heading = Astro.props.headingLevel || "h2";
 ---
 
 <article class={image ? "card has-thumb" : "card"}>
@@ -25,7 +28,7 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl, 
     )}
 
     <div class="card-content">
-        <a href={href} class="card-title">{title}</a>
+        <Heading><a href={href} class="card-title">{title}</a></Heading>
 
         <div class="card-meta">
             {date && (
@@ -62,8 +65,8 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl, 
 
         {
             externalUrl && (
-                <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link inline-block mt-2">
-                    View
+                <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link inline-block mt-2" aria-label={`${externalLabel}: ${title}`}>
+                    {externalLabel}
                 </a>
             )
         }

@@ -9,6 +9,7 @@ const publications = defineCollection({
         author: z.string().optional(),
         date: z.string().optional(),
         journal: z.string().optional(),
+        status: z.enum(['published', 'preprint']),
         external_url: z.string().optional(),
         image: z.string().optional(),
         description: z.string().optional(),
@@ -60,6 +61,16 @@ const bio = defineCollection({
         avatar: z.string(),
         shortBio: z.string().optional(),
         institution: z.string().optional(),
+        eyebrow: z.string(),
+        headline: z.string(),
+        introduction: z.string(),
+        selectedWork: z.array(z.object({
+            publication: z.string(),
+            title: z.string(),
+            context: z.string(),
+            description: z.string(),
+            code: z.string().url().optional(),
+        })),
     }),
 });
 

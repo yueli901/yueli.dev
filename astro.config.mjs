@@ -19,5 +19,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://yueli.dev',
-  integrations: [sitemap()],
+  integrations: [sitemap({
+    filter: (page) => !new URL(page).pathname.startsWith("/dev-tools"),
+  })],
 });

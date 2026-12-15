@@ -6,7 +6,7 @@ import { getReadingTime } from "../../utils/readingTime";
 import { PAGES, SITE } from "../../config";
 
 if (PAGES.blog.isActive === false) {
-    return Astro.redirect("/404");
+    return Astro.redirect("/404.html");
 }
 
 export async function getStaticPaths() {

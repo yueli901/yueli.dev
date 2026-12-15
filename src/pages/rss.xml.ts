@@ -14,7 +14,7 @@ export async function GET(context: any) {
             link: `/posts/${post.id}/`,
         })),
         ...publications.map((pub: any) => ({
-            title: `[Publication] ${pub.data.title}`,
+            title: `[${pub.data.status === "preprint" ? "Preprint" : "Publication"}] ${pub.data.title}`,
             pubDate: pub.data.date,
             description: pub.data.description || `Published in ${pub.data.journal || 'Journal'}`,
             link: `/publications/${pub.id}/`,

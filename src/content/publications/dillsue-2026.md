@@ -2,6 +2,7 @@
 title: "DiLLSUE: a differentiable GPU solver for link-based logit stochastic user equilibrium"
 author: "Yue Li, Shujuan Chen, Ying Jin"
 date: "2026-07-19"
+status: "preprint"
 journal: "arXiv preprint arXiv:2607.17344"
 external_url: "https://arxiv.org/abs/2607.17344"
 description: "The first GPU implementation of link-based logit stochastic user equilibrium, with no route enumeration, no training data and no network-specific tuning."

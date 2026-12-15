@@ -1,5 +1,5 @@
 ---
-import { SITE, THEME_CONFIG, ANALYTICS, THEMES } from "../config";
+import { SITE, THEME_CONFIG, ANALYTICS, THEMES, SOCIALS } from "../config";
 import { ClientRouter } from "astro:transitions";
 import LeftSidebar from "../components/layout/LeftSidebar.astro";
 import RightMain from "../components/layout/RightMain.astro";
@@ -23,32 +23,52 @@ interface Props {
     title: string;
     description?: string;
     ogImage?: string;
+    canonicalPath?: string;
     ogType?: "website" | "article";
     robots?: "index, follow" | "noindex, nofollow";
 }
 
 const { 
-    title, 
+    title,
+    canonicalPath = Astro.url.pathname,
     description = SITE.desc, 
     ogImage = SITE.ogImage,
     ogType = "website",
     robots = "index, follow"
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.website);
+const canonicalURL = new URL(canonicalPath, Astro.site || SITE.website);
+const pageTitle = `${title} | ${SITE.title}`;
+const themeStyle = Object.entries({
+    "--lightBg": themeLight.background,
+    "--lightFg": themeLight.foreground,
+    "--lightAccent": themeLight.accent,
+    "--lightMuted": themeLight.muted,
+    "--lightBorder": themeLight.border,
+    "--lightSurface": themeLight.surface,
+    "--darkBg": themeDark.background,
+    "--darkFg": themeDark.foreground,
+    "--darkAccent": themeDark.accent,
+    "--darkMuted": themeDark.muted,
+    "--darkBorder": themeDark.border,
+    "--darkSurface": themeDark.surface,
+}).map(([key, value]) => `${key}:${value}`).join(";");
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: SITE.author,
     url: SITE.website,
-    jobTitle: "Professor",
+    jobTitle: "PhD candidate",
+    affiliation: { "@type": "CollegeOrUniversity", name: "University of Cambridge" },
+    image: new URL(SITE.ogImage, SITE.website).href,
+    sameAs: SOCIALS.filter((social) => social.isActive && social.href.startsWith("https://")).map((social) => social.href),
     description: SITE.desc,
 };
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={SITE.lang} style={themeStyle}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -58,66 +78,28 @@ const jsonLd = {
         <!-- Robots / Indexing -->
         <meta name="robots" content={robots} />
 
-        <style
-            is:global
-            define:vars={{
-                lightBg: themeLight.background,
-                lightFg: themeLight.foreground,
-                lightAccent: themeLight.accent,
-                lightMuted: themeLight.muted,
-                lightBorder: themeLight.border,
-                lightSurface: themeLight.surface,
-
-                darkBg: themeDark.background,
-                darkFg: themeDark.foreground,
-                darkAccent: themeDark.accent,
-                darkMuted: themeDark.muted,
-                darkBorder: themeDark.border,
-                darkSurface: themeDark.surface,
-            }}
-        >
-            :root {
-                --background: var(--lightBg);
-                --foreground: var(--lightFg);
-                --accent: var(--lightAccent);
-                --text-muted: var(--lightMuted);
-                --border: var(--lightBorder);
-                --surface: var(--lightSurface);
-                scrollbar-gutter: stable;
-            }
-
-            [data-theme="dark"] {
-                --background: var(--darkBg);
-                --foreground: var(--darkFg);
-                --accent: var(--darkAccent);
-                --text-muted: var(--darkMuted);
-                --border: var(--darkBorder);
-                --surface: var(--darkSurface);
-            }
-        </style>
-
         <!-- Canonical URL -->
         <link rel="canonical" href={canonicalURL} />
 
         <!-- General Meta Tags -->
-        <title>{title} | {SITE.title}</title>
-        <meta name="title" content={`${title} | ${SITE.title}`} />
+        <title>{pageTitle}</title>
+        <meta name="title" content={pageTitle} />
         <meta name="description" content={description} />
         <meta name="author" content={SITE.author} />
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content={ogType} />
-        <meta property="og:url" content={Astro.url} />
-        <meta property="og:title" content={title} />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={new URL(ogImage, Astro.url)} />
+        <meta property="og:image" content={new URL(ogImage, canonicalURL)} />
 
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={Astro.url} />
-        <meta property="twitter:title" content={title} />
+        <meta property="twitter:url" content={canonicalURL} />
+        <meta property="twitter:title" content={pageTitle} />
         <meta property="twitter:description" content={description} />
-        <meta property="twitter:image" content={new URL(ogImage, Astro.url)} />
+        <meta property="twitter:image" content={new URL(ogImage, canonicalURL)} />
 
         <!-- Structured Data (JSON-LD) -->
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -173,12 +155,10 @@ const jsonLd = {
         <script is:inline>
             function setTheme() {
                 const theme = (() => {
-                    if (
-                        typeof localStorage !== "undefined" &&
-                        localStorage.getItem("theme")
-                    ) {
-                        return localStorage.getItem("theme");
-                    }
+                    try {
+                        const stored = localStorage.getItem("theme");
+                        if (stored === "light" || stored === "dark") return stored;
+                    } catch {}
                     if (
                         window.matchMedia("(prefers-color-scheme: dark)")
                             .matches
@@ -189,7 +169,7 @@ const jsonLd = {
                 })();
 
                 document.documentElement.setAttribute("data-theme", theme);
-                localStorage.setItem("theme", theme);
+                document.documentElement.style.colorScheme = theme;
             }
 
             setTheme();
@@ -198,6 +178,7 @@ const jsonLd = {
             function initToggle() {
                 const toggle = document.getElementById("theme-toggle");
                 if (toggle) {
+                    toggle.setAttribute("aria-pressed", String(document.documentElement.getAttribute("data-theme") === "dark"));
                     toggle.addEventListener("click", () => {
                         const current =
                             document.documentElement.getAttribute("data-theme");
@@ -206,7 +187,9 @@ const jsonLd = {
                             "data-theme",
                             next,
                         );
-                        localStorage.setItem("theme", next);
+                        document.documentElement.style.colorScheme = next;
+                        try { localStorage.setItem("theme", next); } catch {}
+                        toggle.setAttribute("aria-pressed", String(next === "dark"));
                     });
                 }
             }
@@ -217,6 +200,7 @@ const jsonLd = {
     <body
         class="bg-background text-foreground transition-colors duration-300 min-h-screen"
     >
+        <a href="#main-content" class="skip-link">Skip to content</a>
         <div class="flex max-lg:flex-col mx-auto max-w-6xl w-full min-h-screen">
             <LeftSidebar />
             <RightMain>

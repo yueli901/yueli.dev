@@ -3,7 +3,7 @@ import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, Ana
 export const SITE: SiteConfig = {
     website: "https://yueli.dev/",
     author: "Yue Li",
-    desc: "Yue Li, University of Cambridge. Interpretable and certified AI for transport and mobility systems: deep learning traffic models, equilibrium solvers, and population-scale health data.",
+    desc: "Yue Li, University of Cambridge. PhD candidate building theory-informed transport models, research software and evidence on how places shape health. Papers, code and teaching.",
     title: "Yue Li",
     ogImage: "/yueli.jpg",
     postPerPage: 5,
