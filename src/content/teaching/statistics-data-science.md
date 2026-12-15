@@ -1,10 +1,10 @@
 ---
 title: "Introduction to Statistics and Data Science"
-institution: "Yuanpei Young Scholars Program"
-description: "Data science tutor since 2022: small groups of high-school students take a research question from first idea to written paper and defence in about nine weeks."
+institution: "Freshman-level course"
+description: "A freshman-level course taught since 2022: small groups take a research question from first idea to written paper and defence in about nine weeks."
 tags: ["teaching", "mentoring", "data science"]
 ---
-Since 2022 I have tutored in the Yuanpei Young Scholars Program, teaching statistics and data science to high-school students and leading small research groups through a project each term. Six terms taught so far.
+Since 2022 I have taught a freshman-level course in statistics and data science, leading small research groups through a project each term. Six terms taught so far.
 
 A term runs for about nine weeks:
 
@@ -17,5 +17,5 @@ Groups meet in office-hour checkpoints and present at a mid-term and a final def
 
 **Slides (winter 2026):**
 
-- [Choose your research topic](/yuanpei2026winter/topics/)
-- [Section 1: What can we do with statistics and data science?](/yuanpei2026winter/section1/)
+- [Choose your research topic](/statsds2026winter/topics/)
+- [Section 1: What can we do with statistics and data science?](/statsds2026winter/section1/)

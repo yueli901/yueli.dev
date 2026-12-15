@@ -26,7 +26,7 @@ The About page is a general professional and personal introduction, maintained i
 
 Every publication requires `status: "published"` or `status: "preprint"`. The publications page groups entries by this field, newest first within each group. The CV has a print/save-PDF button and a print layout that includes the name and contact details and removes site navigation.
 
-Course slides live in `public/yuanpei2026winter/` as self-contained reveal.js decks, served at `/yuanpei2026winter/<deck>/`. `section1/` is edited here, and `make-pdf-cdp.py` in its folder rebuilds its `slides.pdf`. `topics/` is a copy of a deck generated outside this repo: edit it at its source, then copy it here again.
+Course slides live in `public/statsds2026winter/` as self-contained reveal.js decks, served at `/statsds2026winter/<deck>/`. `section1/` is edited here, and `make-pdf-cdp.py` in its folder rebuilds its `slides.pdf`. `topics/` is a copy of a deck generated outside this repo: edit it at its source, then copy it here again.
 
 ## Local preview
 
