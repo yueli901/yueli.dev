@@ -22,7 +22,7 @@ All content is Markdown with YAML front matter under `src/content/`:
 
 Front-matter fields for each folder are defined in `src/content.config.ts`. Site metadata, navigation, social links and page subtitles are in `src/config/`. Images go in `public/images/` and are referenced as `/images/<file>`.
 
-The home page's introduction and selected research live in `bio.md`. Each `selectedWork` item references a publication ID, reuses that publication's image and paper link, and may include a code URL. Keep the short context line explicit about authorship and publication status.
+The About page is a general professional and personal introduction, maintained in `bio.md`. Keep it as connected prose about purpose, background, teaching and outlook. Leave publication details, project summaries, metrics and CV lists on their dedicated pages. Describe teaching at first-year university level without naming the programme or presenting a tutoring role.
 
 Every publication requires `status: "published"` or `status: "preprint"`. The publications page groups entries by this field, newest first within each group. The CV has a print/save-PDF button and a print layout that includes the name and contact details and removes site navigation.
 
