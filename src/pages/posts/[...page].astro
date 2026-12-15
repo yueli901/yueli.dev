@@ -4,7 +4,7 @@ import BaseListing from "../../layouts/BaseListing.astro";
 import { SITE, PAGES } from "../../config";
 
 if (PAGES.blog.isActive === false) {
-    return Astro.redirect("/404");
+    return Astro.redirect("/404.html");
 }
 
 export async function getStaticPaths({ paginate }: any) {

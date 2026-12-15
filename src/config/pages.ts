@@ -13,7 +13,7 @@ export const PAGES: PagesConfig = {
     },
     publications: {
         title: "Publications",
-        subtitle: "Peer-reviewed papers and preprints. Full list on Google Scholar.",
+        subtitle: "Published research and preprints in transport modelling, AI and population health.",
         isActive: true,
     },
     talks: {
@@ -48,7 +48,7 @@ export const PAGES: PagesConfig = {
     },
     cv: {
         title: "Curriculum Vitae",
-        subtitle: "Education, experience and outputs. A PDF copy is available on request.",
+        subtitle: "Education, experience and research. Print this page or save it as a PDF.",
         isActive: true,
     },
 };

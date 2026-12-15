@@ -24,7 +24,7 @@ const bio = bioCollection[0]?.data;
             />
         )}
         <div class="flex flex-col items-center max-lg:items-start">
-            {bio?.name && <h1 class="sidebar-name">{bio.name}</h1>}
+            {bio?.name && <a href="/" class="sidebar-name" aria-label={`${bio.name}, home`}>{bio.name}</a>}
             {bio?.institution && (
                 <p class="sidebar-info">
                     <Icon name="Institution" size={24} />

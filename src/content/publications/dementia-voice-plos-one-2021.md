@@ -2,6 +2,7 @@
 title: "Dementia risks identified by vocal features via telephone conversations: A novel machine learning prediction model"
 author: "Akihiro Shimoda, Yue Li, Hana Hayashi, Naoki Kondo"
 date: "2021-07-14"
+status: "published"
 journal: "PLOS One, 16(7), e0253988"
 external_url: "https://doi.org/10.1371/journal.pone.0253988"
 description: "Machine learning on acoustic features from automated daily telephone conversations with older residents in Japan to identify dementia risk."

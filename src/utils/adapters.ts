@@ -4,11 +4,17 @@ function formatDate(dateValue: string | Date | undefined): string | undefined {
     if (!dateValue) return undefined;
     const date = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
     if (isNaN(date.getTime())) return undefined;
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 }
 
 export function getListingItem(entry: any, collection?: string): ListingItem {
     const d = entry.data;
+    const kind = collection || entry.collection;
+    const externalLabel = d.external_url?.includes('github.com') ? 'Repository'
+        : kind === 'publications' ? (d.status === 'preprint' ? 'Preprint' : 'Paper')
+        : kind === 'datasets' ? 'Data source'
+        : kind === 'talks' ? 'View presentation'
+        : 'Visit website';
     
     return {
         title: d.title,
@@ -18,6 +24,7 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
         extraInput: d.journal || d.event || d.institution || d.provider,
         tags: d.tags || [],
         externalUrl: d.external_url,
+        externalLabel,
         image: d.image,
     };
 }

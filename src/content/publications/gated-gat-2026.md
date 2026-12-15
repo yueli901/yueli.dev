@@ -2,6 +2,7 @@
 title: "Explaining spatial information flow in short-term traffic forecasting models using a gated graph attention network"
 author: "Yue Li, Shujuan Chen, Ying Jin"
 date: "2026-08-01"
+status: "preprint"
 journal: "Preprint"
 external_url: "https://github.com/yueli901/Gated-GAT"
 description: "A gate at each graph attention layer measures how much of each sensor's update comes from its neighbours, giving a graded test of whether spatial information actually helps."

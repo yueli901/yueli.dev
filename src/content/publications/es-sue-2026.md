@@ -2,6 +2,7 @@
 title: "Stochastic User Equilibrium with Endogenous Efficient Subnetworks: Existence, Computation, and Certification"
 author: "Yue Li, Shujuan Chen, Yushi Tang, Ying Jin"
 date: "2026-01-15"
+status: "preprint"
 journal: "Preprint"
 external_url: "https://github.com/yueli901/endogenous-sue"
 description: "When Dial's efficient subnetwork depends on congested flows, the equilibrium becomes set-valued at ties. This work proves existence, gives practical and exact solvers, and certifies returned flows."
