@@ -5,31 +5,31 @@ shortBio: "Engineer, modeller and analyst in urban data science and AI. I build 
 institution: "University of Cambridge"
 ---
 
-The way a place is built shapes the people who live in it: how they travel, what they are exposed to, and in the end how long and how well they live. I want the decisions behind those places to rest on evidence that people can trust.
+I am a PhD candidate in urban data science and AI at the University of Cambridge. I am based at the Martin Centre for Architectural and Urban Studies, and my supervisor is [Prof. Ying Jin](https://www.arct.cam.ac.uk/people/ying-jin). I am an engineer by training, and I like building things that work.
 
-I am a PhD candidate in urban data science and AI at the University of Cambridge, based at the Martin Centre for Architectural and Urban Studies and supervised by [Prof. Ying Jin](https://www.arct.cam.ac.uk/people/ying-jin). My work brings together engineering, data science and AI across transport, health and the built environment. What I enjoy most is building: models, software and analyses that work on real data at national scale and that other people can use.
+Where we live decides a lot about us: how we travel, what we are exposed to, and how long and how well we live. I want to use data and AI to promote healthy lives, better planning and policy, and a sustainable society.
 
 ## What I work on
 
-- **Transport.** I develop models of how people and traffic move across national road networks. They combine established transport theory with modern AI, so a planner can see why the model gives the answer it does and how far to rely on it.
-- **Health.** With Shujuan Chen, I study how neighbourhoods, travel and the environment relate to mental health, dementia and mortality, using national census, mortality and cohort data.
-- **Modelling.** Across both, I care about models that earn trust: open in their structure, honest about their uncertainty, tested against ground truth and released as software.
+- **Transport.** I build models of how people and traffic move on national road networks. I put transport theory inside AI models, so a planner can see why the model gives an answer and how much to trust it.
+- **Health.** With Shujuan Chen, I study how neighbourhoods, travel and the environment affect mental health, dementia and mortality. We use national census, mortality and cohort data.
+- **Modelling.** I want models that people can trust. That means they are easy to read, clear about their uncertainty, checked against real data, and shared as open software.
 
-The aim behind all of it is the same: healthier lives, better planning and policy, and a more sustainable society. The [publications](/publications) and [projects](/projects) pages have the detail.
+The [publications](/publications) and [projects](/projects) pages have the details.
 
 ## My path
 
-My path has crossed disciplines, countries and sectors. I trained as an environmental engineer at Tsinghua University, with a second degree in management, and then in environmental health at the Harvard T.H. Chan School of Public Health. Before Cambridge I worked in Tokyo and Shenzhen, in health consultancy, software development and public health policy. My doctoral thesis is *Bridging Classical and Data-Driven Transport Modelling: New Approaches to Traffic Prediction on the UK Road Network*.
+I studied environmental engineering and management at Tsinghua University, then environmental health at the Harvard T.H. Chan School of Public Health. Before Cambridge I worked in Tokyo and Shenzhen, in health consultancy, software development and public health policy. My PhD thesis is *Bridging Classical and Data-Driven Transport Modelling: New Approaches to Traffic Prediction on the UK Road Network*.
 
-Each move meant starting again in a new field, and each one still shapes how I approach my work.
+I have changed fields, countries and sectors several times. Every time I had to start again, and every time I learned something I still use.
 
-## How I work
+## What I believe
 
-I do not believe there is a single right path. Every experience offers something to learn. What I enjoy most is learning something deeply enough to make it useful. What matters to me is learning fast, staying open as the world changes, going deep, and giving everything to the work in front of me. I would rather enjoy the problem I am solving today than wait for a perfect one.
+There is no right or wrong path in life. Everything is an experience. I believe it is important to learn fast and embrace a changing world, to dig deep, and to give 100% to what I am doing now. I try to enjoy it and live in the moment.
 
 ## Teaching
 
-Teaching is the other thing I love. I teach a freshman-level course in statistics and data science, and I guide small groups through a complete research project, from a first question to a written paper and its defence. I enjoy making unfamiliar ideas approachable, and few things are as rewarding as watching someone realise they can answer a real question with data.
+I love teaching, and it is something I am good at. I teach a freshman-level course in statistics and data science. I guide small groups through a full research project, from the first question to the written paper and the defence. I like making hard ideas simple, and I enjoy the moment a student finds they can answer a real question with data.
 
 ## Affiliations
 
