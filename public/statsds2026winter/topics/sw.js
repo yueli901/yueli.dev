@@ -1,6 +1,6 @@
 /* Offline service worker: network first, so every edit shows on the next load.
    The cache is only a fallback for offline use. Cross-origin requests pass through. */
-const CACHE = 'yuanpei-2026-topics-v1';
+const CACHE = 'statsds-2026-topics-v1';
 const CORE = [
   './', 'index.html',
   'css/theme-cambridge.css',
@@ -25,7 +25,7 @@ self.addEventListener('install', (e) => {
    'talk-template-v3' is this deck's cache under the old cache-first worker. */
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const old = (await caches.keys()).filter((k) => k !== CACHE && (k.startsWith('yuanpei-2026-topics-') || k === 'talk-template-v3'));
+    const old = (await caches.keys()).filter((k) => k !== CACHE && (k.startsWith('statsds-2026-topics-') || k === 'talk-template-v3'));
     await Promise.all(old.map((k) => caches.delete(k)));
     await self.clients.claim();
     if (old.length) (await self.clients.matchAll({ type: 'window' })).forEach((c) => c.navigate(c.url));

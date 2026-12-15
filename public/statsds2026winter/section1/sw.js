@@ -1,6 +1,6 @@
 /* Offline service worker: network first, so every edit shows on the next load.
    The cache is only a fallback for offline use. */
-const CACHE = 'yuanpei-2026-section1-v3';
+const CACHE = 'statsds-2026-section1-v1';
 const CORE = [
   './', 'index.html',
   'css/theme-cambridge.css', 'css/course.css',
@@ -10,7 +10,7 @@ const CORE = [
   'dist/plugin/highlight/monokai.css',
   'plugin/chalkboard/plugin.js', 'plugin/chalkboard/style.css',
   'js/talk.js', 'js/mapview.js',
-  'assets/yueli.jpg', 'assets/qr-topics.svg', 'assets/yp-logo-white.png', 'assets/yp-logo-red.png', 'assets/yp-cover.jpg',
+  'assets/yueli.jpg', 'assets/qr-topics.svg', 'assets/cover.jpg',
   'vendor/katex/katex.min.css', 'vendor/katex/katex.min.js',
   'vendor/katex/contrib/auto-render.min.js',
   'vendor/fonts/lmsans-regular.woff', 'vendor/fonts/lmsans-bold.woff',
@@ -25,7 +25,7 @@ self.addEventListener('install', (e) => {
 /* On an upgrade, open pages reload once so they drop files the old worker served. */
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const old = (await caches.keys()).filter((k) => k !== CACHE && k.startsWith('yuanpei-2026-section1-'));
+    const old = (await caches.keys()).filter((k) => k !== CACHE && k.startsWith('statsds-2026-section1-'));
     await Promise.all(old.map((k) => caches.delete(k)));
     await self.clients.claim();
     if (old.length) (await self.clients.matchAll({ type: 'window' })).forEach((c) => c.navigate(c.url));

@@ -1,5 +1,5 @@
 /* ============================================================
-   Components for the Yuanpei section decks
+   Components for the section decks
    Loaded AFTER theme-cambridge.css
    ============================================================ */
 
@@ -174,22 +174,15 @@
 .reveal .slides section:not(.plain):not(.section-divider):not(.stack) > h2{ font-size:1.125em; }
 .reveal .tg li a.tlink{ display:flex; align-items:baseline; }
 .reveal .tg .tn{ flex:none; }
-/* Yuanpei crimson and logo, taken from the programme's slide template */
+/* Crimson palette */
 :root{ --camb:#8C0028; --camb-mid:#A3173F; --camb-deep:#6B001E; --camb-light:#E8C07A; }
 #headline .prog{ flex:0 0 auto; color:#F6DBE2; padding-right:14px; }
-#headline .logo{ flex:0 0 auto; display:flex; align-items:center; background:var(--camb); padding:0 18px 0 0; }
-#headline .logo img{ display:block; height:25px; width:auto; }
 #footline .cell{ color:#FBECEF; }
 #dlPdf{ background:#fff; color:var(--camb); }
-.reveal img.yp-mark{ display:block; height:64px; width:auto; margin:1.3em auto 0; border:none; box-shadow:none; background:none; }
-.reveal .section-divider img.yp-mark{ height:46px; margin-top:1.5em; }
 .reveal .cover .title-box{ background:transparent; box-shadow:none; padding:0; }
 .reveal .cover .title-box h1{ color:#fff; }
 .reveal .cover .subtitle{ color:#F3D9DF; }
 .reveal .cover .byline, .reveal .cover strong{ color:#fff; }
 .reveal .cover .affil{ color:#EBC9D2; }
-html.reveal-print .reveal .slides .pdf-page:not(:has(> section.plain)):not(:has(> section.section-divider))::after{
-  content:""; position:absolute; top:16px; right:22px; width:122px; height:30px; z-index:5;
-  background:url(../assets/yp-logo-red.png) no-repeat right center / contain; }
 .reveal .cover .fact{ color:var(--ink); }
 .map-tile.is-plain, .map-tile.is-plain .map-thumb{ background:#520517; }
