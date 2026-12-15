@@ -7,7 +7,7 @@ institution: "University of Cambridge"
 
 The way a place is built shapes the people who live in it: how they travel, how active they are, what they are exposed to, and in the end how long and how well they live. I want the decisions behind those places to rest on evidence that people can trust.
 
-I am a PhD candidate in urban data science and AI at the University of Cambridge, based at the Martin Centre for Architectural and Urban Studies and supervised by Prof. Ying Jin. I work across transport, health and the built environment, and what I enjoy most is building: models, software and analyses that work on real data at national scale and that other people can use.
+I am a PhD candidate in urban data science and AI at the University of Cambridge, based at the Martin Centre for Architectural and Urban Studies and supervised by [Prof. Ying Jin](https://www.arct.cam.ac.uk/people/ying-jin). I work across transport, health and the built environment, and what I enjoy most is building: models, software and analyses that work on real data at national scale and that other people can use.
 
 ## What I work on
 
