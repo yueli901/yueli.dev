@@ -1,71 +1,20 @@
 ---
 import { getEntry, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SOCIALS } from "../config";
+import { PAGES } from "../config";
 
 const bioEntry = await getEntry("bio", "bio");
 if (!bioEntry) throw new Error("Home page content is missing: src/content/bio.md");
 const { Content: BioContent } = await render(bioEntry);
-const bio = bioEntry.data;
-const contact = SOCIALS.find((social) => social.name === "Mail" && social.isActive);
-const selectedWork = await Promise.all(bio.selectedWork.map(async (work) => {
-    const publication = await getEntry("publications", work.publication);
-    if (!publication) throw new Error(`Selected publication not found: ${work.publication}`);
-    return { ...work, publication };
-}));
 ---
 
-<BaseLayout title="Transport, health & AI">
+<BaseLayout title={PAGES.home.title}>
     <div class="container-narrow">
-        <header class="home-intro">
-            <p class="eyebrow">{bio.eyebrow}</p>
-            <h1 class="home-title">{bio.headline}</h1>
-            <p class="home-lead">{bio.introduction}</p>
-            <p class="home-role">PhD candidate · University of Cambridge · Martin Centre</p>
-            <div class="home-actions">
-                <a href="/publications" class="btn btn-primary">Read the research</a>
-                <a href="/projects" class="btn">Explore the code</a>
-                <a href="/cv" class="text-action">CV</a>
-                {contact && <a href={contact.href} class="text-action">Get in touch</a>}
-            </div>
+        <header class="page-header">
+            <h1 class="page-title">{PAGES.home.title}</h1>
         </header>
-
-        <section class="home-work" aria-labelledby="selected-work">
-            <div class="section-heading">
-                <h2 id="selected-work">Selected work</h2>
-                <a href="/publications">All publications</a>
-            </div>
-            {selectedWork.map(({ title, context, description, code, publication }) => (
-                <article class="featured-work">
-                    {publication.data.image && (
-                        <a class="featured-image" href={`/publications/${publication.id}/`} tabindex="-1" aria-hidden="true">
-                            <img src={publication.data.image} alt="" width="960" height="640" loading="lazy" decoding="async" />
-                        </a>
-                    )}
-                    <div class="featured-content">
-                        <p class="work-context">{context}</p>
-                        <h3><a href={`/publications/${publication.id}/`}>{title}</a></h3>
-                        <p>{description}</p>
-                        <div class="work-links">
-                            <a href={`/publications/${publication.id}/`} aria-label={`Research summary: ${title}`}>Research summary</a>
-                            {publication.data.external_url && <a href={publication.data.external_url} aria-label={`Read ${title} ${publication.data.status === "preprint" ? "preprint" : "paper"}`}>{publication.data.status === "preprint" ? "Preprint" : "Paper"}</a>}
-                            {code && <a href={code} aria-label={`${title} source code`}>Code</a>}
-                        </div>
-                    </div>
-                </article>
-            ))}
-        </section>
-
-        <div class="prose home-bio">
+        <div class="prose">
             <BioContent />
         </div>
-
-        {contact && (
-            <section class="contact-block" aria-labelledby="contact-heading">
-                <h2 id="contact-heading">Let's talk research.</h2>
-                <p>For questions about a paper, research software, teaching or a possible collaboration:</p>
-                <a href={contact.href}>{contact.href.replace("mailto:", "")}</a>
-            </section>
-        )}
     </div>
 </BaseLayout>

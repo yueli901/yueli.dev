@@ -61,16 +61,6 @@ const bio = defineCollection({
         avatar: z.string(),
         shortBio: z.string().optional(),
         institution: z.string().optional(),
-        eyebrow: z.string(),
-        headline: z.string(),
-        introduction: z.string(),
-        selectedWork: z.array(z.object({
-            publication: z.string(),
-            title: z.string(),
-            context: z.string(),
-            description: z.string(),
-            code: z.string().url().optional(),
-        })),
     }),
 });
 
