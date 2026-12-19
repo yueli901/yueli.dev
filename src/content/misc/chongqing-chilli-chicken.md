@@ -25,7 +25,16 @@ Restaurants make this dish with a big vat of oil that they reuse. A home kitchen
 .recipe-notes{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:.3rem 1.4rem;margin-top:1rem}
 .recipe-figure{margin:2rem 0;padding:1rem 1rem .6rem;border:1px solid var(--border);border-radius:12px}
 .recipe-figure figcaption{font-size:.85rem;color:var(--text-muted);margin-top:.4rem}
+.recipe-photo{margin:1.5rem 0 0}
+.recipe-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
+.recipe-photo figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.4rem}
+.recipe-safety{border:1px solid #d9480f;border-radius:12px;padding:.3rem 1.4rem;margin-top:1rem}
 </style>
+<figure class="recipe-photo">
+<img src="/images/recipes/chilli-chicken.jpg" alt="A wok-shaped dish piled with crisp chicken pieces under a mound of dried red chillies, garnished with coriander." loading="lazy">
+<figcaption>What to aim for: more chilli than chicken. Photo by Fumikas Sagisavas, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Spicy_chicken_(La-zi-ji).jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
 <div class="recipe-stats">
 <div><b>2</b><span>Serves</span></div>
 <div><b>30 min</b><span>Prep</span></div>
@@ -62,48 +71,48 @@ Restaurants make this dish with a big vat of oil that they reuse. A home kitchen
 <div>
 <h4>Chicken and marinade</h4>
 
-- 5–6 chicken thighs, boned (see notes for other cuts)
-- Salt, a little
-- Light soy sauce, a little
-- Shaoxing wine, a splash (optional)
-- 2 small spoons of cornflour (cornstarch)
+- 5–6 chicken thighs (about 700 g), boned (see notes for other cuts)
+- ½ tsp salt
+- 1 tbsp light soy sauce
+- 1 tbsp Shaoxing wine (optional; dry sherry works)
+- 2 tbsp cornflour (cornstarch)
 - 1 tablespoon cooking oil
 
 </div>
 <div>
 <h4>Aromatics</h4>
 
-- Spring onions, cut into short lengths
-- Ginger, sliced
-- Garlic, sliced
+- 2 spring onions, cut into short lengths
+- 4–5 thin slices ginger
+- 4 cloves garlic, sliced
 
 </div>
 <div>
 <h4>Spices</h4>
 
-- Dried red chillies, ideally long ones such as erjingtiao (二荆条)
-- Red Sichuan peppercorns
-- Green Sichuan peppercorns
+- 60–80 g dried red chillies, ideally long, mild erjingtiao (二荆条); see notes for substitutes
+- 1 tbsp red Sichuan peppercorns
+- 1 tsp green Sichuan peppercorns (or more red)
 
 </div>
 <div>
 <h4>Seasoning mix</h4>
 
-- 1 small spoon salt
-- 1 small spoon MSG, fine-grained
-- Toasted sesame seeds
+- ½ tsp salt
+- ½ tsp MSG, fine-grained (or ½ tsp sugar)
+- 1 tbsp toasted sesame seeds
 
 </div>
 <div>
 <h4>Optional</h4>
 
-- A handful of raw peanuts
+- 50 g raw peanuts
 
 </div>
 <div>
 <h4>For frying</h4>
 
-- Plenty of neutral oil for deep-frying
+- About 1 litre neutral oil (sunflower, rapeseed or peanut)
 
 </div>
 </div>
@@ -136,15 +145,16 @@ The final stir-fry takes only a few minutes, so have every component ready and s
 ### Fry
 
 9. **Heat the oil.** Heat a deep layer of oil in the wok. This takes a while.
-10. **Peanuts (optional).** Fry the peanuts over very low heat, at about 110–120 °C (230–250 °F), for about 10 minutes. The oil should bubble gently. If it bubbles hard, the outsides burn and turn bitter before the insides are fragrant. Lift them out and set aside.
-11. **Fry the chicken.** Raise the oil to about 180 °C (355 °F), and never below 170 °C (340 °F). Add the chicken and leave it to fry. It shrinks as it fries. When it looks like the shop-bought kind, lift it out and set aside.
+10. **Peanuts (optional).** Start the peanuts in cool oil and fry them over very low heat, at about 110–120 °C (230–250 °F), for about 10 minutes. The oil should bubble gently. If it bubbles hard, the outsides burn and turn bitter before the insides are fragrant. Lift them out and set aside.
+11. **Fry the chicken.** Raise the oil to about 180 °C (355 °F), and never below 170 °C (340 °F). Add the chicken in two or three batches so the oil stays hot. Fry for 4–5 minutes per batch, until the pieces shrink, stop bubbling hard and turn golden. Lift them out.
+12. **Fry it again.** Heat the oil to 190–200 °C (375–390 °F) and fry all the chicken for 30–60 seconds more, until it is deep golden and crisp on the outside. Drain well.
 
 ### Stir-fry and finish
 
-12. **Fry the aromatics.** Pour off most of the oil, leaving enough to stir-fry in. Fry the spring onion, ginger and garlic until fragrant and just starting to scorch, then lift them out.
-13. **Bloom the spices.** Let the remaining oil heat up a little. Add the damp chillies and Sichuan pepper. They will hiss and steam.
-14. **Combine.** Add the fried chicken right away, then return the aromatics. Toss, sprinkling in the salt, MSG and sesame mix as you go.
-15. **Serve.** It's done once everything is coated, a matter of minutes. Add the peanuts if you made them.
+13. **Fry the aromatics.** Pour off all but about 3 tbsp of the oil. Fry the spring onion, ginger and garlic until fragrant and just starting to scorch, then lift them out.
+14. **Bloom the spices.** Let the oil heat up a little, then turn the heat to medium-low. Add the damp chillies and Sichuan pepper and stir for 30–60 seconds, until they smell fragrant and the chillies darken slightly. They will hiss and steam. Don't let them turn black.
+15. **Combine.** Add the fried chicken right away, then return the aromatics. Toss, sprinkling in the salt, MSG and sesame mix as you go.
+16. **Serve.** Add the peanuts with the seasoning mix. Everything should be coated within about 2 minutes. Serve straight away, while the chicken is crisp. The chillies are there for flavour and are not meant to be eaten.
 
 </div>
 
@@ -154,8 +164,21 @@ The final stir-fry takes only a few minutes, so have every component ready and s
 
 - **Choosing chicken.** Fresh chicken matters more than any seasoning. Any cut works. Boned thigh is easiest to eat. Wings fry up well too, with crisp skin. Pieces with bone are less satisfying to eat.
 - **The oil.** Deep-frying at home uses a lot of oil. Use a large wok and a strong burner. With too little oil or too weak a heat source, the temperature drops when the chicken goes in and never recovers.
-- **Chillies.** The variety matters. Some dried chillies are very hot and some don't suit this dish. Long, mild-to-medium ones are best. Dried bird's-eye chillies also work if you remove the seeds.
+- **Chillies.** The variety matters. Some dried chillies are very hot and some don't suit this dish. Long, mild-to-medium ones are best. Outside China, look for erjingtiao or Sichuan facing-heaven chillies (朝天椒) in Chinese supermarkets. Mild Kashmiri or guajillo chillies also work. Dried bird's-eye chillies work if you remove the seeds.
 - **Why lift out the aromatics?** If the aromatics stay in, the oil heats up more slowly and the chillies release less aroma. If they are fried quite dry, leaving them in is fine too.
 - **Safety.** Take care with a large wok of hot oil, especially when adding the damp chillies.
+
+</div>
+
+## Before you cook
+
+<div class="recipe-safety">
+
+- **Amounts and times are suggestions.** Dishes like this vary with taste, the ingredients you can buy, and your stove. Adjust salt, chilli and cooking times to suit yourself and taste as you go.
+- **Gas and heat safety matter.** Stay at the stove the whole time while oil is hot, and never leave it unattended. Keep children and pets away. Use a thermometer and don't let oil smoke.
+- **If oil catches fire,** turn off the heat and cover the pan with a lid or damp cloth. Never use water.
+- **Dry wet ingredients before they go into hot oil,** and lower food in away from you.
+- **With gas,** keep the kitchen ventilated and make sure the burner is off when you finish.
+- Protect yourself with long sleeves and a long-handled ladle or spider, and pay attention while you cook.
 
 </div>
