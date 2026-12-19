@@ -79,7 +79,7 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 
 - 500–600 g white fish fillet (2 basa fillets), or 1 whole fish of about 1 kg
 - 1 tsp salt and ½ tsp MSG
-- ¼ tsp white pepper
+- ¼ tsp white pepper (白胡椒粉)
 - 1 spring onion and 3 slices ginger, lightly crushed
 - 1 tbsp Shaoxing wine
 - 1 egg white (no yolk)
@@ -93,7 +93,7 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 - Or 1 litre fish stock, if you bought fillets
 - About 1 litre water
 - 2 spring onions and 4 slices ginger
-- 2–3 tbsp doubanjiang (Sichuan chilli bean paste, ideally Pixian 郫县)
+- 2–3 tbsp doubanjiang (豆瓣酱, Sichuan chilli bean paste, ideally Pixian 郫县)
 - 1 tbsp light soy sauce and 1 tbsp oyster sauce
 - 1 tsp sugar
 
@@ -111,11 +111,11 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 <div>
 <h4>Topping</h4>
 
-- 15–20 dried red chillies, cut into short lengths, seeds shaken out
-- 1–2 tbsp dried Sichuan peppercorns
+- 15–20 dried red chillies (干辣椒), cut into short lengths, seeds shaken out
+- 1–2 tbsp dried Sichuan peppercorns (花椒)
 - 4 cloves garlic, minced
-- 1 tbsp sesame seeds
-- 1–2 tbsp fine red chilli powder (Korean gochugaru or mild paprika also work)
+- 1 tbsp sesame seeds (白芝麻)
+- 1–2 tbsp fine red chilli powder (辣椒面), or Korean gochugaru or mild paprika
 - 2 spring onions, chopped
 
 </div>
@@ -126,9 +126,9 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 - Coriander (lots, stems included)
 - Onion, spring onion and ginger
 - Carrot slices
-- Fennel seeds
-- A few perilla (shiso) leaves
-- Bay leaves; see notes for more
+- Fennel seeds (小茴香)
+- A few perilla (紫苏, shiso) leaves
+- Bay leaves (香叶); see notes for more
 
 </div>
 </div>
@@ -177,7 +177,7 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 - **Fish.** Supermarket fillets work well, and basa is cheap enough to use two portions. Any firm white fish is fine. Fresher fish breaks up less.
 - **Vegetables.** Choose crisp vegetables that don't soak up much liquid: the broth and oil are strongly flavoured, and the crunch contrasts with the soft fish.
 - **Why the oil turns red.** The chilli powder colours the hot oil. Use a fine, bright red powder.
-- **More aromatics for the oil.** Restaurants commonly also use celery, star anise, cinnamon or cassia, Chinese black cardamom (草果) and white cardamom (白蔻). Use one or two of the whole spices at most, so they don't overpower the dish.
+- **More aromatics for the oil.** Restaurants commonly also use celery, star anise (八角), cinnamon or cassia (桂皮), Chinese black cardamom (草果) and white cardamom (白蔻). Use one or two of the whole spices at most, so they don't overpower the dish.
 - **Character.** In the end this tastes much like Chinese grilled fish (烤鱼): salty-savoury fish and broth, chilli, sesame and layered spice.
 - **Safety.** Use a heatproof bowl and stand back when pouring the oil.
 
