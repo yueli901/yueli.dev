@@ -343,7 +343,7 @@ median(gdp$gdp_pc)</code></pre><pre class="out">      country gdp_pc
   <section>
     <h2>Scraping: brute force</h2>
     <p class="bigq">If a person can see it on a screen,<br>a program can collect it.</p>
-    <p class="center small">First principles (第一性原理): a web page is text, called HTML, that your browser draws. A scraper downloads the same text and cuts the numbers out of it.</p>
+    <p class="center small">First principles: a web page is text, called HTML, that your browser draws. A scraper downloads the same text and cuts the numbers out of it.</p>
     <div class="grid g3 mt">
       <div class="tile c-mag"><h4>Slow</h4><p>One page at a time, with a pause between pages</p></div>
       <div class="tile c-mag"><h4>Fragile</h4><p>When the page's design changes, the scraper breaks</p></div>
@@ -1259,13 +1259,13 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
       <div class="tile c-mag"><span class="tag">Output</span><h4>Points and a map</h4><p>Each hospital's longitude and latitude, and your map</p></div>
     </div>
     <p class="ok small mt"><strong>Due Sat 26 Dec, 19:30 Beijing time.</strong> Submit the notebook on ClassIn.</p>
-    <p class="xs muted">The list: 深圳市卫生健康委员会 (Shenzhen's health commission), 年报(医院类)一览表 2020.</p>
+    <p class="xs muted">The list: Health Commission of Shenzhen Municipality, annual list of hospitals, 2020.</p>
   </section>
 
   <section>
     <h2>Geocoding: from an address to a point</h2>
     <div class="geo">
-      <div class="geo-box">深圳市南山区朗山路12号</div>
+      <div class="geo-box">12 Langshan Road,<br>Nanshan District, Shenzhen</div>
       <div class="geo-arrow">Baidu's servers</div>
       <div class="geo-box">a longitude<br>and a latitude</div>
     </div>
@@ -1280,9 +1280,9 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
     <h2>Step 0 · Get your own key</h2>
     <div class="rows big">
       <div class="row c-blue"><span class="lab">1 · Sign in</span><span class="txt">to <a href="https://lbsyun.baidu.com" target="_blank">lbsyun.baidu.com</a>, the Baidu Maps Open Platform</span></div>
-      <div class="row c-green"><span class="lab">2 · Verify</span><span class="txt">as an individual developer: 个人认证</span></div>
-      <div class="row c-mid"><span class="lab">3 · Create</span><span class="txt">an application of type 服务端 (server side). Its key is called an AK</span></div>
-      <div class="row c-gold"><span class="lab">4 · Whitelist</span><span class="txt"><b>Important.</b> When the form asks for an IP白名单 (IP whitelist), enter <code>0.0.0.0/0</code>, so the key works from any network</span></div>
+      <div class="row c-green"><span class="lab">2 · Verify</span><span class="txt">as an individual developer</span></div>
+      <div class="row c-mid"><span class="lab">3 · Create</span><span class="txt">a server-side application. Its key is called an AK</span></div>
+      <div class="row c-gold"><span class="lab">4 · Whitelist</span><span class="txt"><b>Important.</b> When the form asks for an IP whitelist, enter <code>0.0.0.0/0</code>, so the key works from any network</span></div>
     </div>
     <p class="alert small mt"><strong>Keep your key private.</strong> Anyone who has it can use up your requests. Delete it from the notebook before you submit.</p>
   </section>
