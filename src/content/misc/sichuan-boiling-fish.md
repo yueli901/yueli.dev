@@ -7,6 +7,7 @@ tags: ["cooking", "recipe"]
 The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet broth, under a thin layer of red oil poured over at the last moment. Live fish is hard to find in the UK, but that matters less than you would think. Cheap basa fillets from the supermarket work very well. It is one of the dishes in our [home menu rotation](/misc/home-menu-rotation), and it goes well with the [Chongqing chilli chicken](/misc/chongqing-chilli-chicken).
 
 <style>
+.recipe-photo.fish img{object-position:50% 80%}
 .recipe-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin:1.5rem 0 2rem}
 .recipe-stats div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem;text-align:center}
 .recipe-stats b{display:block;font-size:1.35rem;color:var(--accent);line-height:1.2}
@@ -25,7 +26,16 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 .recipe-notes{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:.3rem 1.4rem;margin-top:1rem}
 .recipe-figure{margin:2rem 0;padding:1rem 1rem .6rem;border:1px solid var(--border);border-radius:12px}
 .recipe-figure figcaption{font-size:.85rem;color:var(--text-muted);margin-top:.4rem}
+.recipe-photo{margin:1.5rem 0 0}
+.recipe-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
+.recipe-photo figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.4rem}
+.recipe-safety{border:1px solid #d9480f;border-radius:12px;padding:.3rem 1.4rem;margin-top:1rem}
 </style>
+<figure class="recipe-photo fish">
+<img src="/images/recipes/boiling-fish.jpg" alt="A large black bowl of sliced fish in red chilli oil, topped with dried chillies and chopped spring onion." loading="lazy">
+<figcaption>Photo by 我乃野云鹤, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sliced_Fish_in_Hot_Chili_Oil.jpg">Wikimedia Commons</a>, shown cropped.</figcaption>
+</figure>
+
 <div class="recipe-stats">
 <div><b>2–3</b><span>Serves</span></div>
 <div><b>40 min</b><span>Prep</span></div>
@@ -67,49 +77,52 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 <div>
 <h4>Fish and marinade</h4>
 
-- 2 portions of white fish fillet, such as basa, or 1 whole fish
-- Salt and MSG, enough to season the fish well
-- White pepper
-- Spring onion and ginger
-- Shaoxing wine
+- 500–600 g white fish fillet (2 basa fillets), or 1 whole fish of about 1 kg
+- 1 tsp salt and ½ tsp MSG
+- ¼ tsp white pepper
+- 1 spring onion and 3 slices ginger, lightly crushed
+- 1 tbsp Shaoxing wine
 - 1 egg white (no yolk)
-- Cornflour (cornstarch)
+- 1½–2 tbsp cornflour (cornstarch)
 
 </div>
 <div>
 <h4>Broth</h4>
 
 - The fish bones, if you filleted a whole fish
-- Or fish stock, if you bought fillets
-- Spring onion and ginger
-- Doubanjiang (Sichuan chilli bean paste)
-- Light soy sauce and oyster sauce
-- A little sugar
+- Or 1 litre fish stock, if you bought fillets
+- About 1 litre water
+- 2 spring onions and 4 slices ginger
+- 2–3 tbsp doubanjiang (Sichuan chilli bean paste, ideally Pixian 郫县)
+- 1 tbsp light soy sauce and 1 tbsp oyster sauce
+- 1 tsp sugar
 
 </div>
 <div>
 <h4>Vegetables (any crisp mix)</h4>
 
+- 300–400 g in total, for example:
 - Bean sprouts
-- Tofu skin
+- Tofu skin (or skip it)
 - Enoki mushrooms
-- Celtuce (stem lettuce)
+- Celtuce (stem lettuce), or celery or cucumber
 
 </div>
 <div>
 <h4>Topping</h4>
 
-- Dried Sichuan peppercorns
-- Minced garlic
-- Sesame seeds
-- Fine red chilli powder
-- Chopped spring onion
+- 15–20 dried red chillies, cut into short lengths, seeds shaken out
+- 1–2 tbsp dried Sichuan peppercorns
+- 4 cloves garlic, minced
+- 1 tbsp sesame seeds
+- 1–2 tbsp fine red chilli powder (Korean gochugaru or mild paprika also work)
+- 2 spring onions, chopped
 
 </div>
 <div>
 <h4>Aromatic oil</h4>
 
-- Plenty of neutral oil
+- 150–200 ml neutral oil
 - Coriander (lots, stems included)
 - Onion, spring onion and ginger
 - Carrot slices
@@ -143,16 +156,16 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 
 ### Build the broth
 
-6. **Brown the bones.** Fry the fish bones in a little oil over high heat, with nothing else, until golden. This is what turns the broth milky white. Then add spring onion and ginger.
-7. **Fry the bean paste.** Add the doubanjiang and stir-fry until it no longer smells raw.
-8. **Simmer.** Add water and bring to the boil. Season with soy sauce, oyster sauce and a little sugar, so the broth is savoury and slightly sweet. No bones? Use fish stock instead, or just water with doubanjiang, soy sauce and oyster sauce. Hotpot base isn't needed.
+6. **Brown the bones.** Fry the fish bones in a little oil over high heat, with nothing else, for 3–5 minutes per side until golden. This is what turns the broth milky white. Then add spring onion and ginger.
+7. **Fry the bean paste.** Turn the heat to medium-low, add the doubanjiang and stir-fry for 1–2 minutes, until the oil turns red and it no longer smells raw.
+8. **Simmer.** Add about 1 litre of boiling water and boil hard for 10–15 minutes, until milky. Strain out the bones. Season with soy sauce, oyster sauce and a little sugar, so the broth is savoury and slightly sweet. No bones? Use fish stock instead, or just water with doubanjiang, soy sauce and oyster sauce. Hotpot base isn't needed.
 
 ### Cook and assemble
 
-9. **Blanch the vegetables first.** Blanch them before the fish, which clouds the broth with starch. Bean sprouts need only a few seconds. Put the vegetables in the bottom of the serving bowl.
-10. **Poach the fish.** Turn the heat down so the broth stays just below a simmer. Add the slices one at a time, pulling them apart with your fingers and dropping them in around the pot. Don't drop in a clump. Lift each batch out as soon as the broth returns to a gentle simmer, and lay it over the vegetables. Don't let it boil hard: the fish overcooks and breaks.
+9. **Blanch the vegetables first.** Blanch them before the fish, which clouds the broth with starch. Bean sprouts need about 30 seconds and enoki about 1 minute. Firmer vegetables need 1–2 minutes. Put the vegetables in the bottom of the serving bowl.
+10. **Poach the fish.** Turn the heat down so the broth stays just below a simmer. Add the slices one at a time, pulling them apart with your fingers and dropping them in around the pot. Don't drop in a clump. Lift each batch out as soon as the broth returns to a gentle simmer, after about 1 minute, and lay it over the vegetables. Don't let it boil hard: the fish overcooks and breaks.
 11. **Add broth.** Bring the broth back to the boil and spoon two ladles over the fish. Without broth underneath, the dish ends up sitting in oil.
-12. **Add the topping.** Pile the Sichuan pepper, garlic, sesame, chilli powder and spring onion in the centre, on top of the fish.
+12. **Add the topping.** Pile the dried chillies, Sichuan pepper, garlic, sesame, chilli powder and most of the spring onion in the centre, on top of the fish.
 13. **Pour the oil.** Heat the aromatic oil to about 180 °C (355 °F) and pour it over the spice mound. It sizzles and turns red. Scatter over a little more spring onion and serve at once.
 
 </div>
@@ -167,5 +180,18 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 - **More aromatics for the oil.** Restaurants commonly also use celery, star anise, cinnamon or cassia, Chinese black cardamom (草果) and white cardamom (白蔻). Use one or two of the whole spices at most, so they don't overpower the dish.
 - **Character.** In the end this tastes much like Chinese grilled fish (烤鱼): salty-savoury fish and broth, chilli, sesame and layered spice.
 - **Safety.** Use a heatproof bowl and stand back when pouring the oil.
+
+</div>
+
+## Before you cook
+
+<div class="recipe-safety">
+
+- **Amounts and times are suggestions.** Dishes like this vary with taste, the ingredients you can buy, and your stove. Adjust salt, chilli and cooking times to suit yourself and taste as you go.
+- **Gas and heat safety matter.** Stay at the stove the whole time while oil is hot, and never leave it unattended. Keep children and pets away. Use a thermometer and don't let oil smoke.
+- **If oil catches fire,** turn off the heat and cover the pan with a lid or damp cloth. Never use water.
+- **Dry wet ingredients before they go into hot oil,** and lower food in away from you.
+- **With gas,** keep the kitchen ventilated and make sure the burner is off when you finish.
+- Protect yourself with long sleeves and a long-handled ladle or spider, and pay attention while you cook.
 
 </div>
