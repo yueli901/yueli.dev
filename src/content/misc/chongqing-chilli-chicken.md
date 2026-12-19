@@ -90,9 +90,9 @@ Restaurants make this dish with a big vat of oil that they reuse. A home kitchen
 <div>
 <h4>Spices</h4>
 
-- 60–80 g dried red chillies, ideally long, mild erjingtiao (二荆条); see notes for substitutes
-- 1 tbsp red Sichuan peppercorns
-- 1 tsp green Sichuan peppercorns (or more red)
+- 60–80 g dried red chillies (干辣椒), ideally long, mild erjingtiao (二荆条); see notes for substitutes
+- 1 tbsp red Sichuan peppercorns (红花椒)
+- 1 tsp green Sichuan peppercorns (青花椒), or more red
 
 </div>
 <div>
@@ -100,7 +100,7 @@ Restaurants make this dish with a big vat of oil that they reuse. A home kitchen
 
 - ½ tsp salt
 - ½ tsp MSG, fine-grained (or ½ tsp sugar)
-- 1 tbsp toasted sesame seeds
+- 1 tbsp toasted sesame seeds (熟白芝麻)
 
 </div>
 <div>
@@ -164,7 +164,7 @@ The final stir-fry takes only a few minutes, so have every component ready and s
 
 - **Choosing chicken.** Fresh chicken matters more than any seasoning. Any cut works. Boned thigh is easiest to eat. Wings fry up well too, with crisp skin. Pieces with bone are less satisfying to eat.
 - **The oil.** Deep-frying at home uses a lot of oil. Use a large wok and a strong burner. With too little oil or too weak a heat source, the temperature drops when the chicken goes in and never recovers.
-- **Chillies.** The variety matters. Some dried chillies are very hot and some don't suit this dish. Long, mild-to-medium ones are best. Outside China, look for erjingtiao or Sichuan facing-heaven chillies (朝天椒) in Chinese supermarkets. Mild Kashmiri or guajillo chillies also work. Dried bird's-eye chillies work if you remove the seeds.
+- **Chillies.** The variety matters. Some dried chillies are very hot and some don't suit this dish. Long, mild-to-medium ones are best. Outside China, look for erjingtiao or Sichuan facing-heaven chillies (朝天椒) in Chinese supermarkets. Mild Kashmiri or guajillo chillies also work. Dried bird's-eye chillies (小米辣) work if you remove the seeds.
 - **Why lift out the aromatics?** If the aromatics stay in, the oil heats up more slowly and the chillies release less aroma. If they are fried quite dry, leaving them in is fine too.
 - **Safety.** Take care with a large wok of hot oil, especially when adding the damp chillies.
 
