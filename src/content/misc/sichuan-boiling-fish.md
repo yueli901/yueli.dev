@@ -164,7 +164,7 @@ The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet
 - **Fish.** Supermarket fillets work well, and basa is cheap enough to use two portions. Any firm white fish is fine. Fresher fish breaks up less.
 - **Vegetables.** Choose crisp vegetables that don't soak up much liquid: the broth and oil are strongly flavoured, and the crunch contrasts with the soft fish.
 - **Why the oil turns red.** The chilli powder colours the hot oil. Use a fine, bright red powder.
-- **More aromatics for the oil.** *(Added by Yue Li's assistant, not from the recording.)* Restaurants commonly also use celery, star anise, cinnamon or cassia, Chinese black cardamom (草果) and white cardamom (白蔻). Use one or two of the whole spices at most, so they don't overpower the dish.
+- **More aromatics for the oil.** Restaurants commonly also use celery, star anise, cinnamon or cassia, Chinese black cardamom (草果) and white cardamom (白蔻). Use one or two of the whole spices at most, so they don't overpower the dish.
 - **Character.** In the end this tastes much like Chinese grilled fish (烤鱼): salty-savoury fish and broth, chilli, sesame and layered spice.
 - **Safety.** Use a heatproof bowl and stand back when pouring the oil.
 
