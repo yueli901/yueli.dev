@@ -1254,9 +1254,9 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
     <h2>Assignment 1 · Shenzhen's hospitals on a map</h2>
     <p class="bigq">Turn a list of hospital addresses into points,<br>then draw them as a map.</p>
     <div class="grid g3">
-      <div class="tile c-blue"><span class="tag">Input</span><h4>796 rows</h4><p><a href="shenzhen_hospitals_2020.csv" download>shenzhen_hospitals_2020.csv</a>: each hospital's name, district, sub-district and address, from Shenzhen's 2020 annual list of hospitals</p></div>
-      <div class="tile c-green"><span class="tag">Tool</span><h4>Baidu's geocoding API</h4><p>Your own free key, with a daily quota. Start from <a href="assignment1.ipynb" download>assignment1.ipynb</a></p></div>
-      <div class="tile c-mag"><span class="tag">Output</span><h4>Points and a map</h4><p>Each hospital's longitude and latitude, your map, and what you found</p></div>
+      <div class="tile c-blue"><span class="tag">Input</span><h4>796 rows</h4><p><a href="shenzhen_hospitals_2020.csv" download>shenzhen_hospitals_2020.csv</a>: Shenzhen's hospitals in 2020, with their addresses</p></div>
+      <div class="tile c-green"><span class="tag">Tool</span><h4>Baidu's geocoding API</h4><p>Your own free key. Start from <a href="assignment1.ipynb" download>assignment1.ipynb</a></p></div>
+      <div class="tile c-mag"><span class="tag">Output</span><h4>Points and a map</h4><p>Each hospital's longitude and latitude, and your map</p></div>
     </div>
     <p class="ok small mt"><strong>Due Sat 26 Dec, 19:30 Beijing time.</strong> Submit the notebook on ClassIn.</p>
   </section>
@@ -1266,173 +1266,34 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
     <div class="geo">
       <div class="geo-box">深圳市南山区朗山路12号</div>
       <div class="geo-arrow">Baidu's servers</div>
-      <div class="geo-box">longitude 113.947<br>latitude 22.558</div>
+      <div class="geo-box">a longitude<br>and a latitude</div>
     </div>
     <div class="grid g2 mt">
-      <div class="tile c-blue"><h4>Longitude</h4><p>Degrees east of Greenwich. Shenzhen lies near 114.</p></div>
-      <div class="tile c-green"><h4>Latitude</h4><p>Degrees north of the equator. Shenzhen lies near 22.6.</p></div>
+      <div class="tile c-blue"><h4>Longitude</h4><p>Degrees east of Greenwich</p></div>
+      <div class="tile c-green"><h4>Latitude</h4><p>Degrees north of the equator</p></div>
     </div>
-    <p class="note small mt">The point above comes from my own run of this list, in December 2022. Matching an address to the map is work done on Baidu's computers: the computation reason for an API (Part 3).</p>
+    <p class="note small mt">Matching an address to the map is work done on Baidu's computers: the computation reason for an API (Part 3).</p>
   </section>
 
   <section>
     <h2>Step 0 · Get your own key</h2>
     <div class="rows big">
-      <div class="row c-blue"><span class="lab">1 · Sign in</span><span class="txt">to the Baidu Maps Open Platform, <a href="https://lbsyun.baidu.com" target="_blank">lbsyun.baidu.com</a>, with a Baidu account</span></div>
+      <div class="row c-blue"><span class="lab">1 · Sign in</span><span class="txt">to <a href="https://lbsyun.baidu.com" target="_blank">lbsyun.baidu.com</a>, the Baidu Maps Open Platform</span></div>
       <div class="row c-green"><span class="lab">2 · Verify</span><span class="txt">as an individual developer: 个人认证</span></div>
-      <div class="row c-mid"><span class="lab">3 · Create</span><span class="txt">an application of type 服务端 (server side), with 地理编码 (geocoding) ticked. IP whitelist (IP白名单): <code>0.0.0.0/0</code>, so the key works from any network</span></div>
-      <div class="row c-gold"><span class="lab">4 · Copy</span><span class="txt">its AK, the key, into <code>ak = "..."</code> in the notebook</span></div>
+      <div class="row c-mid"><span class="lab">3 · Create</span><span class="txt">an application of type 服务端 (server side). Its key is called an AK</span></div>
     </div>
-    <p class="alert small mt"><strong>Keep your key private.</strong> Anyone who has it can use up your daily requests. Delete it from the notebook before you submit.</p>
-    <p class="xs muted">Registration is free. A verified individual developer gets free requests each day, and Baidu charges nothing automatically (Baidu Maps FAQ).</p>
+    <p class="alert small mt"><strong>Keep your key private.</strong> Anyone who has it can use up your requests. Delete it from the notebook before you submit.</p>
   </section>
 
   <section>
-    <h2>Step 1 · Read the list</h2>
-    <p class="cmd-lab">assignment1.ipynb · Step 1</p>
-    <div class="cols">
-      <div style="flex:0 0 58%"><pre class="sm"><code class="language-python" data-trim>file = "shenzhen_hospitals_2020.csv"
-# file = "https://yueli.dev/statsds2026winter/section2/" + file
-hospitals = pd.read_csv(file)
-print(hospitals.shape)
-hospitals.head()</code></pre><pre class="out">(796, 6)</pre></div>
-      <div style="flex:1">
-        <table class="tbl gloss">
-          <tbody>
-            <tr><td>机构名称</td><td>the hospital's name</td></tr>
-            <tr><td>所在地</td><td>its district</td></tr>
-            <tr><td>管理区划</td><td>who manages it: the city or a district</td></tr>
-            <tr><td>街道</td><td>its sub-district</td></tr>
-            <tr><td>地址</td><td>its address: what you send to Baidu</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <h2>Hints</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Ask</span><span class="txt">The same three parts as the World Bank's address: server, what, options. <a href="https://lbsyun.baidu.com/docs/webapi/geocoding/guide/webservice-geocoding-base" target="_blank">Baidu's documentation</a> lists them</span></div>
+      <div class="row c-green"><span class="lab">Start small</span><span class="txt">Get one address right before you try them all</span></div>
+      <div class="row c-mid"><span class="lab">Save quota</span><span class="txt">Free requests run out each day, and Baidu limits how fast you may ask. Never ask the same question twice</span></div>
+      <div class="row c-gold"><span class="lab">Check</span><span class="txt">A map of points is a scatter plot. Does every point land in Shenzhen? If not, find out why</span></div>
     </div>
-  </section>
-
-  <section>
-    <h2>Step 1 · The first five rows</h2>
-    <p class="lead"><code>hospitals.head()</code> shows the top of the list. Read the addresses before you send any to Baidu.</p>
-    <div class="wrap hosp"><table class="df"><thead><tr><th></th><th>序号</th><th class="txt">机构名称</th><th class="txt">所在地</th><th class="txt">管理区划</th><th class="txt">街道</th><th class="txt">地址</th></tr></thead><tbody><tr><td class="idx">0</td><td>1</td><td class="txt">深圳市罗湖区中医院（上海中医药大学深圳医院）</td><td class="txt">罗湖区</td><td class="txt">罗湖区</td><td class="txt">莲塘街道</td><td class="txt">罗湖区仙桐路16号、罗湖区黄贝路2136号、罗湖区文锦北路1028号建材贸易大厦</td></tr><tr><td class="idx">1</td><td>2</td><td class="txt">深圳市人民医院</td><td class="txt">罗湖区</td><td class="txt">市直属</td><td class="txt">翠竹街道</td><td class="txt">深圳市罗湖区翠竹街道东门北路1017号大院和深圳市深南东路3046号</td></tr><tr><td class="idx">2</td><td>3</td><td class="txt">中国医学科学院阜外医院深圳医院（深圳市孙逸仙心血管医院）</td><td class="txt">南山区</td><td class="txt">市直属</td><td class="txt">西丽街道</td><td class="txt">深圳市南山区朗山路12号</td></tr><tr><td class="idx">3</td><td>4</td><td class="txt">深圳市慢性病防治中心</td><td class="txt">罗湖区</td><td class="txt">市直属</td><td class="txt">东晓街道</td><td class="txt">深圳市布心路2021号</td></tr><tr><td class="idx">4</td><td>5</td><td class="txt">深圳市第三人民医院</td><td class="txt">龙岗区</td><td class="txt">市直属</td><td class="txt">南湾街道</td><td class="txt">深圳市龙岗区布澜路29号</td></tr></tbody></table></div>
-    <p class="note mt">Row 0 already hides two traps: three addresses in one cell, and no 深圳市 at the start. A later slide comes back to both.</p>
-  </section>
-
-  <section>
-    <h2>Baidu's address has the same three parts</h2>
-    <div class="url"><span class="u1">https://api.map.baidu.com/</span><span class="u2">geocoding/v3/</span><span class="u3">?address=深圳市南山区朗山路12号&amp;output=json&amp;ret_coordtype=gcj02ll&amp;ak=YOUR_AK</span></div>
-    <table class="tbl mt">
-      <tbody>
-        <tr><td><code>address</code></td><td>The address to place, at most 128 bytes: about 40 Chinese characters</td></tr>
-        <tr><td><code>output</code></td><td><code>json</code>. Without it, Baidu replies in XML</td></tr>
-        <tr><td><code>ret_coordtype</code></td><td><code>gcj02ll</code>: the coordinates Gaode and Tencent maps use. Baidu's own default is <code>bd09ll</code></td></tr>
-        <tr><td><code>ak</code></td><td>Your key</td></tr>
-      </tbody>
-    </table>
-    <p class="note small mt">Server, what, options: the same pattern as the World Bank's address in Part 4.</p>
-  </section>
-
-  <section>
-    <h2>One request in Python</h2>
-    <p class="cmd-lab">assignment1.ipynb · Step 2 · options as a dictionary: requests builds the address and encodes the Chinese</p>
-    <div class="pair"><pre class="sm"><code class="language-python" data-trim>def geocode(address):
-    server = "https://api.map.baidu.com/"
-    what = "geocoding/v3/"
-    options = {
-        "address": address,
-        "output": "json",
-        "ret_coordtype": "gcj02ll",
-        "ak": ak,
-    }
-    response = requests.get(server + what, params=options)
-    reply = response.json()
-    if reply["status"] != 0:
-        print("Baidu status:", reply["status"], reply["message"])
-        return None
-    return reply["result"]
-
-print(geocode("深圳市南山区朗山路12号"))</code></pre><pre class="out">Baidu status: 200 APP不存在，AK有误请检查再重试
-None</pre></div>
-    <p class="note small mt">The output is real: the request reached Baidu, and Baidu refused the placeholder key <code>YOUR_AK</code>. With your own key, you get the point.</p>
-  </section>
-
-  <section>
-    <h2>Two different statuses</h2>
-    <div class="grid g2">
-      <div class="tile c-blue"><span class="tag">The web's status code</span><h4>200: the server answered</h4><p><code>response.status_code</code> says the request arrived. It says nothing about your address.</p></div>
-      <div class="tile c-mag"><span class="tag">Baidu's own status</span><h4>0: Baidu found it</h4><p><code>reply["status"]</code>, inside the reply. Any other number is an error, explained in <code>reply["message"]</code>.</p></div>
-    </div>
-    <table class="tbl status mt">
-      <tbody>
-        <tr><td>0</td><td>Found: read <code>result</code></td></tr>
-        <tr><td>4, 3xx</td><td>Today's free requests are used up: continue tomorrow</td></tr>
-        <tr><td>101</td><td>The request carries no key</td></tr>
-        <tr><td>200</td><td>The key is wrong</td></tr>
-        <tr><td>102, 2xx</td><td>The key is not allowed: check its IP whitelist, and that geocoding is ticked</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Read Baidu's reply</h2>
-    <p class="lead">With your key, <code>geocode()</code> returns a dictionary. What each key means, from Baidu's documentation:</p>
-    <table class="tbl">
-      <tbody>
-        <tr><td><code>location</code></td><td><code>lng</code> is the longitude, <code>lat</code> the latitude</td></tr>
-        <tr><td><code>precise</code></td><td>1: the exact address. 0: a guess, such as the middle of a street</td></tr>
-        <tr><td><code>confidence</code></td><td>How far off the point may be: 80 or more means within 100 metres</td></tr>
-        <tr><td><code>comprehension</code></td><td>0 to 100: how well Baidu understood the address. Baidu advises judging each result by it</td></tr>
-        <tr><td><code>level</code></td><td>What Baidu matched: 门址 a street number, 道路 a road, 医疗 a hospital</td></tr>
-      </tbody>
-    </table>
-    <p class="note small mt">Keep <code>comprehension</code> next to each point. A low score marks an address to check by hand.</p>
-  </section>
-
-  <section>
-    <h2>Step 3 · Every hospital, once each</h2>
-    <p class="lead">The loop from Step 2 of the World Bank code, with <code>geocode()</code> inside it.</p>
-    <p class="cmd-lab">assignment1.ipynb · Step 3 · your turn</p>
-    <pre><code class="language-python" data-trim># Your turn
-# 1. Count the rows and the distinct hospitals. Remove the repeats.
-# 2. Loop over the addresses. For each one, call geocode(address), then keep
-#    result["location"]["lng"], result["location"]["lat"] and result["comprehension"].
-#    Pause with time.sleep(0.5).
-# 3. Save the table with .to_csv("hospitals_geocoded.csv", index=False)</code></pre>
-    <div class="grid g2 mt">
-      <p class="note small"><strong>Ask once per address.</strong> Repeats waste your daily quota.</p>
-      <p class="note small"><strong>Pause:</strong> <code>time.sleep(0.5)</code> between requests keeps you inside Baidu's limits.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Traps waiting in the list</h2>
-    <div class="rows">
-      <div class="row c-blue"><span class="lab">Repeats</span><span class="txt"><b>796 rows, far fewer hospitals.</b> Count the distinct ones, and ask Baidu once for each.</span></div>
-      <div class="row c-green"><span class="lab">No city</span><span class="txt"><b>龙华新区龙华镇龙观东路101号</b> has no 深圳市, so Baidu may place it in another province. Add 深圳市, or the option <code>"city": "深圳市"</code>, and check again.</span></div>
-      <div class="row c-mag"><span class="lab">Vague</span><span class="txt"><b>未知 (unknown), or only 深圳市.</b> Try the hospital's name.</span></div>
-      <div class="row c-gold"><span class="lab">Several</span><span class="txt"><b>Two or three addresses in one cell,</b> joined by 、 or 和. Keep the first.</span></div>
-    </div>
-    <p class="alert small mt">In my December 2022 run of this list, 7 of the 796 rows landed more than 1,000 km north of Shenzhen.</p>
-  </section>
-
-  <section>
-    <h2>Map them, then check</h2>
-    <div class="cols">
-      <div style="flex:0 0 54%">
-        <p class="small">A map of points is a scatter plot: longitude on the x axis, latitude on the y axis.</p>
-        <p class="cmd-lab">assignment1.ipynb · Step 4 · your turn</p>
-        <pre class="sm"><code class="language-python" data-trim># Your turn: your map
-# plt.scatter(x, y, color="#0098B2", edgecolor="white")
-# plt.axis("equal")
-# plt.xlabel("Longitude (degrees east)")
-# plt.ylabel("Latitude (degrees north)")
-# plt.show()</code></pre>
-        <p class="xs"><code>plt.axis("equal")</code> gives one degree the same length on both axes, so the city keeps roughly its shape.</p>
-      </div>
-      <div style="flex:1">
-        <div class="tile c-green"><span class="tag">The check</span><h4>Inside Shenzhen?</h4><p>Shenzhen's land lies between 113°46′ and 114°37′ east, and 22°27′ and 22°52′ north. In decimal degrees, about 113.77 to 114.62 and 22.45 to 22.87.</p><p class="foot">China Weather, city profile of Shenzhen</p></div>
-        <p class="note small mt">A point outside this box is a wrong match. Find out why, fix the address, and ask again.</p>
-      </div>
-    </div>
+    <p class="note small mt">Stuck? Bring your notebook to the office hour on Wed 23 Dec.</p>
   </section>
 
   <section>
@@ -1440,10 +1301,10 @@ None</pre></div>
     <div class="rows big">
       <div class="row c-blue"><span class="lab">Notebook</span><span class="txt">assignment1.ipynb, filled in. It runs from top to bottom, with your key deleted</span></div>
       <div class="row c-green"><span class="lab">Data</span><span class="txt">A CSV file: each hospital's name, address, longitude and latitude</span></div>
-      <div class="row c-mid"><span class="lab">Map</span><span class="txt">Your scatter map, with labelled axes</span></div>
-      <div class="row c-mag"><span class="lab">Findings</span><span class="txt">Three to five sentences: how many hospitals you placed, which addresses you fixed and how, and one trap you found</span></div>
+      <div class="row c-mid"><span class="lab">Map</span><span class="txt">Your map, with labelled axes</span></div>
+      <div class="row c-mag"><span class="lab">Findings</span><span class="txt">Three to five sentences: how many hospitals you placed, and what you had to fix</span></div>
     </div>
-    <p class="ok small mt"><strong>Due Sat 26 Dec, 19:30 Beijing time</strong>, on ClassIn. Marks: completeness 4, correctness 4, clarity 2. Stuck? Bring it to the office hour on Wed 23 Dec.</p>
+    <p class="ok small mt"><strong>Due Sat 26 Dec, 19:30 Beijing time</strong>, on ClassIn. Marks: completeness 4, correctness 4, clarity 2.</p>
   </section>
 </section>
 

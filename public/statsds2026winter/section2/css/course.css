@@ -262,8 +262,3 @@
 .reveal table.tbl.log{ font-size:.62em; }
 .reveal table.tbl.log td{ white-space:normal; }
 .reveal table.tbl.log td:first-child{ white-space:nowrap; }
-.reveal table.tbl.gloss{ font-size:.66em; }
-.reveal table.tbl.gloss td:first-child{ width:5.5em; }
-.reveal .hosp table.df{ font-size:.54em; }
-.reveal .hosp table.df th, .reveal .hosp table.df td.txt{ white-space:nowrap; }
-.reveal .hosp table.df td:nth-child(3), .reveal .hosp table.df td:last-child{ white-space:normal; }
