@@ -19,3 +19,4 @@ Groups meet in office-hour checkpoints and present at a mid-term and a final def
 
 - [Choose your research topic](/statsds2026winter/topics/)
 - [Section 1: What can we do with statistics and data science?](/statsds2026winter/section1/)
+- [Section 2: Collect, clean and describe data](/statsds2026winter/section2/)
