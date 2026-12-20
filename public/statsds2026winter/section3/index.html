@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Section 3 · Collect, clean and describe</title>
+  <meta name="theme-color" content="#8C0028">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="dist/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/theme-cambridge.css">
+  <link rel="stylesheet" href="css/course.css">
+
+  <!-- talk metadata: shown in the footline -->
+  <script>
+    window.TALK = {author:"Yue Li", institution:"Statistics and Data Science", title:"Statistics and Data Science · Section 3", date:"26 Dec 2026"};
+  </script>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<!-- ===== TITLE ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Collect, clean <br>and describe</h1></span>
+    <p class="subtitle">Section 3 · Introduction to Statistics and Data Science</p>
+    <p class="byline"><strong>Yue Li</strong><br><span class="affil">Group 5 · Winter 2026</span><br><span class="affil">Saturday 26 December 2026 · 19:30 Beijing time</span></p>
+  </section>
+
+  <section>
+    <h2>Today</h2>
+    <ul class="agenda nine">
+      <li><span class="num">1</span><span class="t">Three ways to get data</span><span class="d">Scraping, APIs and downloads, with API keys and what they cost</span></li>
+      <li><span class="num">2</span><span class="t">Collect</span><span class="d">The World Bank API, step by step</span></li>
+      <li><span class="num">3</span><span class="t">Clean</span><span class="d">Four traps in real data</span></li>
+      <li><span class="num">4</span><span class="t">Describe</span><span class="d">Formulas, five kinds of plot and a Table 1</span></li>
+      <li><span class="num">5</span><span class="t">Assignment 2</span><span class="d">Shenzhen's hospitals on a map, with Baidu's API</span></li>
+      <li><span class="num">6</span><span class="t">Literature search</span><span class="d">Search with ChatGPT, then check every paper</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Today's files</h2>
+    <table class="tbl files">
+      <tbody>
+        <tr><td><a href="section3.ipynb" download>section3.ipynb</a></td><td>Python for Parts 2, 3 and 4. Every Python block on these slides is a cell in it, shown with its real output</td></tr>
+        <tr><td><a href="assignment2.ipynb" download>assignment2.ipynb</a></td><td>The starter notebook for Assignment 2, Part 5</td></tr>
+        <tr><td><a href="shenzhen_hospitals_2020.csv" download>shenzhen_hospitals_2020.csv</a></td><td>The hospital list for Assignment 2</td></tr>
+        <tr><td><a href="worldbank_2015_2024.csv" download>worldbank_2015_2024.csv</a></td><td>Our saved World Bank data, for when the API is down</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">Put the files in one folder. Open the notebooks in JupyterLab and run the cells from top to bottom with <kbd>Shift</kbd> + <kbd>Enter</kbd>.</p>
+  </section>
+</section>
+
+<!-- ===== PART 1: THREE WAYS TO GET DATA ===== -->
+<section data-section="Three ways to get data">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 1</div><h2>Three ways to get data</h2></section>
+
+  <section>
+    <h2>Three ways to get the same data</h2>
+    <p class="lead">The World Bank's life expectancy figures reach you through three doors.</p>
+    <div class="grid g3 ways">
+      <div class="tile c-mag"><span class="tag">1 · Scrape</span><h4>Read the web page</h4><p>The page people read:<br><span class="mono">data.worldbank.org/<wbr>indicator/<wbr>SP.DYN.LE00.IN</span></p><p class="foot">You do all the work</p></div>
+      <div class="tile c-blue"><span class="tag">2 · API</span><h4>Ask the server</h4><p>An address for programs:<br><span class="mono">api.worldbank.org/<wbr>v2/…<wbr>?format=json</span></p><p class="foot">The owner answers exactly what you ask</p></div>
+      <div class="tile c-green"><span class="tag">3 · Download</span><h4>Take the file</h4><p>The CSV button on the same page: one ZIP file</p><p class="foot">The owner hands you everything</p></div>
+    </div>
+    <div class="spectrum"><span>← You do more of the work</span><span>The owner does more of the work →</span></div>
+  </section>
+
+  <section>
+    <h2>Scraping: brute force</h2>
+    <p class="bigq">If a person can see it on a screen,<br>a program can collect it.</p>
+    <p class="center small">First principles: a web page is text, called HTML, that your browser draws. A scraper downloads the same text and cuts the numbers out of it.</p>
+    <div class="grid g3 mt">
+      <div class="tile c-mag"><h4>Slow</h4><p>One page at a time, with a pause between pages</p></div>
+      <div class="tile c-mag"><h4>Fragile</h4><p>When the page's design changes, the scraper breaks</p></div>
+      <div class="tile c-mag"><h4>Unwelcome</h4><p>It loads the owner's server, and many sites' terms forbid it. Read the terms first</p></div>
+    </div>
+    <p class="note small mt">Scrape when the data have no file and no API.</p>
+  </section>
+
+  <section>
+    <h2>API: the owner invites you in</h2>
+    <p class="lead">The owner builds a door for programs. You put your question in the address, and the server replies with exactly that data, as JSON. Why build one?</p>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Privacy</span><span class="txt"><b>The owner chooses what leaves the server.</b> The raw records stay inside, and a key shows who is asking.</span></div>
+      <div class="row c-green"><span class="lab">Data size</span><span class="txt"><b>You take a slice:</b> one indicator for ten years, out of a database far too big to hand out.</span></div>
+      <div class="row c-mid"><span class="lab">Computation</span><span class="txt"><b>The server does work for you.</b> Baidu's computers turn an address into coordinates (Part 5).</span></div>
+      <div class="row c-gold"><span class="lab">Efficiency</span><span class="txt"><b>Small, structured replies,</b> with no page design to strip away. Limits keep the server fast for everyone.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>An API key says who is asking</h2>
+    <p class="lead">A long code the owner gives you when you register. You send it with every request, like a password.</p>
+    <div class="grid g2">
+      <div class="tile c-blue"><span class="tag">The owner uses it to</span><ul><li>count your requests against a daily quota</li><li>limit your speed, in requests per second</li><li>bill you when you go past the free part</li><li>block a key that misbehaves</li></ul></div>
+      <div class="tile c-mag"><span class="tag">You keep it secret</span><ul><li>never in a screenshot, a shared notebook or on GitHub</li><li>anyone who has it spends your quota, or your money</li><li>if it leaks, reset it in the owner's console</li></ul></div>
+    </div>
+    <div class="grid g2 mt">
+      <p class="ok small"><strong>World Bank:</strong> no key. Anyone may ask (Part 2).</p>
+      <p class="note small"><strong>Baidu Maps:</strong> a key in every request (Part 5).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What an API costs</h2>
+    <p class="lead">Three common price models.</p>
+    <div class="grid g3 cost">
+      <div class="tile c-green"><span class="tag">Free</span><h4>World Bank</h4><p>No key and no quota. Open data, licence CC BY 4.0.</p></div>
+      <div class="tile c-blue"><span class="tag">Free quota, then pay</span><h4>Baidu Maps</h4><p>A verified individual developer gets free requests each day. More costs 300 yuan for 120,000 requests, for geocoding and other basic services.</p><p class="foot">Nothing is charged automatically. Past the free quota, requests fail until the next day</p></div>
+      <div class="tile c-mag"><span class="tag">Pay per use</span><h4>Many cloud APIs</h4><p>Every request is metered and billed at the end of the month, as with the AI models behind chatbots.</p><p class="foot">A leaked key here costs real money</p></div>
+    </div>
+    <p class="xs muted mt">Source: Baidu Maps Open Platform, FAQ and quota page.</p>
+  </section>
+
+  <section>
+    <h2>The business side of APIs</h2>
+    <p class="lead">For a company, an API is a product: it sells answers and keeps the data.</p>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Sell answers</span><span class="txt"><b>The database never leaves the company.</b> Customers pay per answer, so the same data earn money again and again.</span></div>
+      <div class="row c-green"><span class="lab">Free to try</span><span class="txt"><b>A free quota brings in students and small apps.</b> The ones that grow start to pay.</span></div>
+      <div class="row c-mid"><span class="lab">Platform</span><span class="txt"><b>Other apps build on it.</b> Every app that shows a map or takes a payment through an API brings users back to the company.</span></div>
+      <div class="row c-gold"><span class="lab">Public good</span><span class="txt"><b>Public bodies give access away.</b> Sharing data is part of the World Bank's job.</span></div>
+    </div>
+    <p class="note small mt">Before you plan a project around an API, read its price list and its limits.</p>
+  </section>
+
+  <section>
+    <h2>Download: the most direct</h2>
+    <p class="lead">The owner hands you the whole file: CSV, Excel or ZIP. Best for small data, the size of a file you could open in Excel.</p>
+    <div class="grid g2">
+      <div class="tile c-green"><span class="tag">Example</span><h4>The World Bank's CSV button</h4><p>One ZIP file: every country and region, every year since 1960, for one indicator.</p></div>
+      <div class="tile c-gold"><span class="tag">Limits</span><ul><li>large files are slow to fetch and to open</li><li>you get everything, even what you do not need</li><li>when the data change, you download again</li></ul></div>
+    </div>
+    <p class="note small mt">Reading a file from the web in Python is a download too: <code>pd.read_csv(url)</code> (Part 3).</p>
+  </section>
+
+  <section>
+    <h2>Which door? Start with the most direct</h2>
+    <div class="rows big">
+      <div class="row c-green"><span class="lab">1 · Download</span><span class="txt"><b>A file exists, and it is small?</b> Download it.</span></div>
+      <div class="row c-blue"><span class="lab">2 · API</span><span class="txt"><b>The data are big, change often, or need the owner's computers?</b> Use the API, with a key if it asks for one.</span></div>
+      <div class="row c-mag"><span class="lab">3 · Scrape</span><span class="txt"><b>No file and no API?</b> Scrape, slowly, within the site's terms.</span></div>
+    </div>
+    <div class="grid g2 mt">
+      <p class="note small"><strong>Today:</strong> the World Bank API. Free, with no key.</p>
+      <p class="note small"><strong>Assignment 2:</strong> Baidu's geocoding API. A key and a daily quota.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 2: COLLECT ===== -->
+<section data-section="Collect">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 2</div><h2>Collect</h2></section>
+
+  <section>
+    <h2>Today's question</h2>
+    <p class="bigq">How much longer do people live in rich countries than in poor ones?</p>
+    <div class="grid g2">
+      <div class="tile c-blue"><span class="tag">Why it matters</span><h4>Health and inequality</h4><p>The question links two UN Sustainable Development Goals: Goal 3, good health and well-being, and Goal 10, reduced inequalities.</p></div>
+      <div class="tile c-green"><span class="tag">Data</span><h4>World Development Indicators</h4><p>World Bank, licence CC BY 4.0. Two indicators, 2015 to 2024:</p><ul><li>Life expectancy at birth, years · <code>SP.DYN.LE00.IN</code></li><li>GDP per person, current US dollars · <code>NY.GDP.PCAP.CD</code></li></ul></div>
+    </div>
+    <p class="note small mt">Parts 2 to 4 answer it from start to finish: collect, clean, describe.</p>
+  </section>
+
+  <section>
+    <h2><code>import</code> borrows tools</h2>
+    <p class="lead">A library is code other people wrote. All three come with Anaconda.</p>
+    <p class="cmd-lab">section3.ipynb · 2.0</p>
+    <pre><code class="language-python" data-trim>import requests
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# bigger text in every plot
+plt.rcParams["font.size"] = 14</code></pre>
+    <div class="rows mt">
+      <div class="row c-blue"><span class="lab">requests</span><span class="txt">asks a web server for data</span></div>
+      <div class="row c-green"><span class="lab">pandas</span><span class="txt">holds data as a table, called a DataFrame. <code>pd</code> is its short name</span></div>
+      <div class="row c-mag"><span class="lab">matplotlib</span><span class="txt">draws plots. <code>plt</code> is its short name</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>An API address has three parts</h2>
+    <div class="url"><span class="u1">https://api.worldbank.org/v2/</span><span class="u2">country/all/indicator/SP.DYN.LE00.IN</span><span class="u3">?format=json&amp;date=2015:2024&amp;per_page=20000</span></div>
+    <div class="grid g3 urlkey">
+      <div class="tile c-blue"><span class="tag">Server</span><p>The World Bank's data service, version 2</p></div>
+      <div class="tile c-green"><span class="tag">What</span><p>Every country, one indicator: life expectancy at birth</p></div>
+      <div class="tile c-gold"><span class="tag">Options</span><p>Reply in JSON, years 2015 to 2024, everything on one page</p></div>
+    </div>
+    <p class="small mt"><strong>Try it in your browser.</strong> This address asks for China in 2024 only:</p>
+    <p class="xs"><a href="https://api.worldbank.org/v2/country/CHN/indicator/SP.DYN.LE00.IN?format=json&amp;date=2024" target="_blank">https://api.worldbank.org/v2/country/CHN/indicator/SP.DYN.LE00.IN?format=json&amp;date=2024</a></p>
+  </section>
+
+  <section>
+    <h2>The reply is JSON</h2>
+    <p class="lead">Text made of lists <code>[ ]</code> and dictionaries <code>{ }</code>, the structures from Section 2.</p>
+    <div class="cols">
+      <div style="flex:0 0 60%">
+        <p class="cmd-lab">One record of the reply: China, 2024</p>
+        <pre class="sm"><code class="language-json" data-trim>{
+  "indicator": {
+    "id": "SP.DYN.LE00.IN",
+    "value": "Life expectancy at birth, total (years)"
+  },
+  "country": {
+    "id": "CN",
+    "value": "China"
+  },
+  "countryiso3code": "CHN",
+  "date": "2024",
+  "value": 78.017,
+  "unit": "",
+  "obs_status": "",
+  "decimal": 0
+}</code></pre>
+      </div>
+      <div style="flex:1">
+        <p class="note small">Keys such as <code>"date"</code> and <code>"value"</code> name each piece.</p>
+        <p class="note small mt"><code>"country"</code> holds a dictionary of its own, with an <code>"id"</code> and a <code>"value"</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 1 · Ask the server</h2>
+    <p class="cmd-lab">section3.ipynb · Step 1 · build the address from its three parts, then send the request</p>
+    <pre><code class="language-python" data-trim>server = "https://api.worldbank.org/v2/"
+what = "country/all/indicator/SP.DYN.LE00.IN"
+options = "?format=json&amp;date=2015:2024&amp;per_page=20000"
+
+url = server + what + options
+print(url)
+
+response = requests.get(url)
+print(response.status_code)</code></pre>
+    <pre class="out">https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?format=json&amp;date=2015:2024&amp;per_page=20000
+200</pre>
+    <p class="note small mt"><code>requests.get()</code> sends the request. The number it prints is the status code, the server's short answer.</p>
+  </section>
+
+  <section>
+    <h2>Status codes: the server's short answer</h2>
+    <table class="tbl status big">
+      <tbody>
+        <tr><td>200</td><td>OK: carry on</td></tr>
+        <tr><td>404</td><td>Not found: check the address for typos</td></tr>
+        <tr><td>502, 503</td><td>The server has a problem: wait, then try again</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Step 1 · The reply is a list of two items</h2>
+    <p class="cmd-lab">section3.ipynb · Step 1 · data[0] describes the reply</p>
+    <div class="pair lg"><pre><code class="language-python" data-trim>data = response.json()
+print(type(data))
+print(len(data))
+print(data[0])</code></pre><pre class="out">&lt;class 'list'&gt;
+2
+{'page': 1, 'pages': 1, 'per_page': 20000, 'total': 2660, 'sourceid': '2', 'lastupdated': '2026-12-16'}</pre></div>
+    <p class="note small mt"><code>data[1]</code> holds the records, one for each place and year: 2,660 of them.</p>
+  </section>
+
+  <section>
+    <h2>Step 1 · One record, and the values inside it</h2>
+    <p class="cmd-lab">section3.ipynb · Step 1 · data[1] holds the records</p>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>records = data[1]
+print(len(records))
+print(records[0])</code></pre><pre class="out">2660
+{'indicator': {'id': 'SP.DYN.LE00.IN', 'value': 'Life expectancy at birth, total (years)'}, 'country': {'id': 'ZH', 'value': 'Africa Eastern and Southern'}, 'countryiso3code': 'AFE', 'date': '2024', 'value': 65.3499304660954, 'unit': '', 'obs_status': '', 'decimal': 0}</pre></div>
+    <p class="cmd-lab">A dictionary inside a dictionary: use one key after another</p>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>first = records[0]
+print(first["country"]["value"])
+print(first["date"])
+print(first["value"])</code></pre><pre class="out">Africa Eastern and Southern
+2024
+65.3499304660954</pre></div>
+    <p class="note xs">The first record is a region, Africa Eastern and Southern. Remember it for Part 3.</p>
+  </section>
+
+  <section>
+    <h2>Step 2 · From records to a table</h2>
+    <div class="cols">
+      <div style="flex:0 0 45%">
+        <p class="cmd-lab">section3.ipynb · Step 2</p>
+        <pre class="sm"><code class="language-python" data-trim>rows = []
+for r in records:
+    row = {
+        "iso3": r["countryiso3code"],
+        "country": r["country"]["value"],
+        "year": int(r["date"]),
+        "life_exp": r["value"],
+    }
+    rows.append(row)
+
+life = pd.DataFrame(rows)
+print(life.shape)
+life.head()</code></pre>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">Output</p>
+        <pre class="out">(2660, 4)</pre>
+        <table class="df"><thead><tr><th></th><th class="txt">iso3</th><th class="txt">country</th><th>year</th><th>life_exp</th></tr></thead><tbody><tr><td class="idx">0</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2024</td><td>65.349930</td></tr><tr><td class="idx">1</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2023</td><td>65.146228</td></tr><tr><td class="idx">2</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2022</td><td>64.487152</td></tr><tr><td class="idx">3</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2021</td><td>62.979999</td></tr><tr><td class="idx">4</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2020</td><td>63.766484</td></tr></tbody></table>
+        <p class="note xs mt"><code>int()</code> turns the year from text, "2024", into a number. <code>shape</code> gives (rows, columns). <code>head()</code> shows the first five rows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 3 · A function you can reuse</h2>
+    <div class="cols">
+      <div style="flex:0 0 58%">
+        <p class="cmd-lab">section3.ipynb · Step 3</p>
+        <pre class="sm"><code class="language-python" data-trim>def get_indicator(code, name):
+    what = "country/all/indicator/" + code
+    response = requests.get(server + what + options)
+    records = response.json()[1]
+    rows = []
+    for r in records:
+        row = {
+            "iso3": r["countryiso3code"],
+            "country": r["country"]["value"],
+            "year": int(r["date"]),
+            name: r["value"],
+        }
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+life = get_indicator("SP.DYN.LE00.IN", "life_exp")
+gdp = get_indicator("NY.GDP.PCAP.CD", "gdp_pc")
+print(life.shape, gdp.shape)</code></pre>
+        <pre class="out">(2660, 4) (2660, 4)</pre>
+      </div>
+      <div style="flex:1">
+        <div class="rows fn">
+          <div class="row c-blue"><span class="lab">def</span><span class="txt">starts a function: its name, then its inputs in brackets</span></div>
+          <div class="row c-green"><span class="lab">inputs</span><span class="txt"><code>code</code> picks the indicator, <code>name</code> names its column</span></div>
+          <div class="row c-mag"><span class="lab">return</span><span class="txt">hands the finished table back</span></div>
+          <div class="row c-gold"><span class="lab">reuse</span><span class="txt">one line per indicator from now on</span></div>
+        </div>
+        <p class="note xs mt">GDP per person is <code>NY.GDP.PCAP.CD</code>, in current US dollars. If this cell stops with an error, print <code>response.status_code</code>: the server may be down.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 4 · The list of countries</h2>
+    <div class="cols">
+      <div style="flex:0 0 47%">
+        <p class="cmd-lab">section3.ipynb · Step 4 · region and income group</p>
+        <pre class="sm"><code class="language-python" data-trim>url = server + "country?format=json&amp;per_page=400"
+response = requests.get(url)
+records = response.json()[1]
+
+rows = []
+for r in records:
+    row = {
+        "iso3": r["id"],
+        "region": r["region"]["value"],
+        "income": r["incomeLevel"]["value"],
+    }
+    rows.append(row)
+
+countries = pd.DataFrame(rows)
+print(countries.shape)
+countries.head()</code></pre>
+      </div>
+      <div style="flex:1" class="wrap">
+        <p class="cmd-lab">Output</p>
+        <pre class="out">(296, 3)</pre>
+        <table class="df"><thead><tr><th></th><th class="txt">iso3</th><th class="txt">region</th><th class="txt">income</th></tr></thead><tbody><tr><td class="idx">0</td><td class="txt">ABW</td><td class="txt">Latin America &amp; Caribbean</td><td class="txt">High income</td></tr><tr><td class="idx">1</td><td class="txt">AFE</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr><tr><td class="idx">2</td><td class="txt">AFG</td><td class="txt">Middle East, North Africa, Afghanistan &amp; Pakistan</td><td class="txt">Low income</td></tr><tr><td class="idx">3</td><td class="txt">AFR</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr><tr><td class="idx">4</td><td class="txt">AFW</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr></tbody></table>
+        <p class="note xs mt">296 rows, but the world has only about 200 countries. Part 3 explains the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 5 · Merge into one table, then save it</h2>
+    <p class="cmd-lab">section3.ipynb · Step 5 · join on the columns both tables share</p>
+    <pre><code class="language-python" data-trim>df = pd.merge(life, gdp, on=["iso3", "country", "year"])
+df = pd.merge(df, countries, on="iso3", how="left")
+print(df.shape)
+
+df.to_csv("worldbank_2015_2024.csv", index=False)
+df.head()</code></pre>
+    <pre class="out">(2660, 7)</pre>
+    <table class="df"><thead><tr><th></th><th class="txt">iso3</th><th class="txt">country</th><th>year</th><th>life_exp</th><th>gdp_pc</th><th class="txt">region</th><th class="txt">income</th></tr></thead><tbody><tr><td class="idx">0</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2024</td><td>65.349930</td><td>1664.198869</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr><tr><td class="idx">1</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2023</td><td>65.146228</td><td>1603.599615</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr><tr><td class="idx">2</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2022</td><td>64.487152</td><td>1711.597904</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr><tr><td class="idx">3</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2021</td><td>62.979999</td><td>1591.565007</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr><tr><td class="idx">4</td><td class="txt">AFE</td><td class="txt">Africa Eastern and Southern</td><td>2020</td><td>63.766484</td><td>1376.534842</td><td class="txt">Aggregates</td><td class="txt">Aggregates</td></tr></tbody></table>
+    <p class="note xs mt"><code>how="left"</code> keeps every row of the left table, even one without a match. The CSV file means Part 3 does not need the server again.</p>
+  </section>
+
+</section>
+
+<!-- ===== PART 3: CLEAN ===== -->
+<section data-section="Clean">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 3</div><h2>Clean</h2></section>
+
+  <section>
+    <h2>First look</h2>
+    <div class="cols">
+      <div style="flex:0 0 58%">
+        <p class="cmd-lab">section3.ipynb · 3.0 · read the saved file</p>
+        <pre class="sm"><code class="language-python" data-trim>file = "worldbank_2015_2024.csv"
+# file = "https://yueli.dev/statsds2026winter/section3/" + file
+df = pd.read_csv(file)
+print(df.shape)
+print(df.dtypes)
+df.head()</code></pre>
+        <p class="yt xs"><strong>Server down?</strong> Delete the <code>#</code> in line 2 to download our saved copy from the web.</p>
+        <p class="note xs mt">Real data always hide traps. Look for them <strong>before</strong> you describe anything: a summary of messy data is a confident wrong answer.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">Output · pandas 3 shows <code>str</code>, pandas 2 <code>object</code></p>
+        <pre class="out">(2660, 7)
+iso3            str
+country         str
+year          int64
+life_exp    float64
+gdp_pc      float64
+region          str
+income          str
+dtype: object</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What kind of variable is each column?</h2>
+    <table class="tbl vartypes">
+      <thead><tr><th>Column</th><th>What it holds</th><th>Type of variable</th></tr></thead>
+      <tbody>
+        <tr><td><code>iso3</code>, <code>country</code>, <code>region</code></td><td>Names and codes</td><td>Categorical, <strong>nominal</strong>: labels with no order</td></tr>
+        <tr><td><code>income</code></td><td>World Bank income group</td><td>Categorical, <strong>ordinal</strong>: ordered labels, low to high</td></tr>
+        <tr><td><code>year</code></td><td>Calendar year</td><td>Numeric, <strong>discrete</strong>: whole numbers</td></tr>
+        <tr><td><code>life_exp</code></td><td>Life expectancy at birth, years</td><td>Numeric, <strong>continuous</strong></td></tr>
+        <tr><td><code>gdp_pc</code></td><td>GDP per person, current US dollars</td><td>Numeric, <strong>continuous</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="grid g2 mt">
+      <p class="note small">The type decides which summaries and plots make sense: we count categories, and we average numbers.</p>
+      <p class="alert small"><strong>A number can be a label.</strong> A phone number or a student ID is nominal: the average phone number means nothing.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Trap 1 · Too many places</h2>
+    <p class="lead">The world has only about 200 countries.</p>
+    <p class="cmd-lab">section3.ipynb · Trap 1</p>
+    <div class="pair lg"><pre><code class="language-python" data-trim>places = list(df["country"].unique())
+print(len(places))
+print(places[:6])</code></pre><pre class="out">266
+['Africa Eastern and Southern', 'Africa Western and Central', 'Arab World', 'Caribbean small states', 'Central Europe and the Baltics', 'Early-demographic dividend']</pre></div>
+    <p class="note small mt">The list starts with regions such as Africa Eastern and Southern. Some rows are not countries.</p>
+  </section>
+
+  <section>
+    <h2>Trap 1 · Which rows are aggregates?</h2>
+    <p class="lead">The country list marks aggregates. <code>dropna=False</code> also counts the missing values, shown as <code>NaN</code>.</p>
+    <p class="cmd-lab">section3.ipynb · Trap 1</p>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>print(df["region"].value_counts(dropna=False))
+
+no_region = df[df["region"].isna()]
+print(list(no_region["country"].unique()))</code></pre><pre class="out">region
+Europe &amp; Central Asia                                580
+Sub-Saharan Africa                                   480
+Aggregates                                           440
+Latin America &amp; Caribbean                            420
+East Asia &amp; Pacific                                  370
+Middle East, North Africa, Afghanistan &amp; Pakistan    230
+South Asia                                            60
+NaN                                                   50
+North America                                         30
+Name: count, dtype: int64
+['High income', 'Low income', 'Lower middle income', 'Not classified', 'Upper middle income']</pre></div>
+  </section>
+
+  <section>
+    <h2>Trap 1 · Remove both kinds of aggregate</h2>
+    <div class="grid g2">
+      <div class="tile c-blue"><span class="tag">Marked</span><h4>Region "Aggregates"</h4><p>440 rows: averages for regions, income groups and the world, such as Arab World.</p></div>
+      <div class="tile c-mag"><span class="tag">Hidden</span><h4>Region missing</h4><p>50 rows: five aggregates, such as High income, have no country code in the indicator data, so the merge found no region for them.</p></div>
+    </div>
+    <p class="cmd-lab mt">section3.ipynb · Trap 1</p>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>df = df[df["region"] != "Aggregates"]
+df = df[df["region"].notna()].copy()
+print(df["country"].nunique())</code></pre><pre class="out">217</pre></div>
+    <p class="note xs mt">Keeping aggregates would count some people twice, once in their country and again in their region. <code>!=</code> means "is not equal to". <code>notna()</code> keeps rows where the value is not missing. <code>.copy()</code> makes the filtered table a table of its own.</p>
+  </section>
+
+  <section>
+    <h2>Trap 2 · A filter that finds nothing</h2>
+    <p class="lead">Pick out the countries of Sub-Saharan Africa.</p>
+    <p class="cmd-lab">section3.ipynb · Trap 2</p>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>africa = df[df["region"] == "Sub-Saharan Africa"]
+print(len(africa))
+print(list(df["region"].unique()))</code></pre><pre class="out">0
+['Middle East, North Africa, Afghanistan &amp; Pakistan', 'Europe &amp; Central Asia', 'East Asia &amp; Pacific', 'Sub-Saharan Africa ', 'Latin America &amp; Caribbean ', 'South Asia', 'North America']</pre></div>
+    <p class="alert small mt">No rows, although Africa has dozens of countries. Two region names end with a space: <code>'Sub-Saharan Africa '</code>. To Python a space is a character like any other.</p>
+  </section>
+
+  <section>
+    <h2>Trap 2 · Strip the hidden spaces</h2>
+    <p class="lead"><code>.str.strip()</code> removes the spaces at the start and end of every value.</p>
+    <p class="cmd-lab">section3.ipynb · Trap 2</p>
+    <div class="pair lg"><pre class="sm"><code class="language-python" data-trim>df["region"] = df["region"].str.strip()
+df["income"] = df["income"].str.strip()
+
+africa = df[df["region"] == "Sub-Saharan Africa"]
+print(len(africa))
+print(africa["country"].nunique())</code></pre><pre class="out">480
+48</pre></div>
+    <p class="ok small mt">480 rows: 48 countries, ten years each.</p>
+  </section>
+
+  <section>
+    <h2>Trap 3 · Count the missing values</h2>
+    <p class="lead"><code>isna()</code> marks each missing value as <code>True</code>. <code>sum()</code> counts them, because Python counts <code>True</code> as 1.</p>
+    <p class="cmd-lab">section3.ipynb · Trap 3</p>
+    <div class="pair lg"><pre><code class="language-python" data-trim>print(df.isna().sum())</code></pre><pre class="out">iso3         0
+country      0
+year         0
+life_exp     0
+gdp_pc      81
+region       0
+income       0
+dtype: int64</pre></div>
+    <p class="note small mt">Only GDP has gaps: 81 country-years.</p>
+  </section>
+
+  <section>
+    <h2>Trap 3 · Missing values by year</h2>
+    <p class="lead"><code>range(2015, 2025)</code> runs from 2015 to 2024: it stops before 2025.</p>
+    <p class="cmd-lab">section3.ipynb · Trap 3</p>
+    <div class="pair lg"><pre class="sm"><code class="language-python" data-trim>for year in range(2015, 2025):
+    one_year = df[df["year"] == year]
+    print(year, one_year["gdp_pc"].isna().sum())</code></pre><pre class="out">2015 5
+2016 6
+2017 6
+2018 6
+2019 6
+2020 7
+2021 7
+2022 8
+2023 13
+2024 17</pre></div>
+    <p class="note small mt">Recent years have more gaps, because some countries report late.</p>
+  </section>
+
+  <section>
+    <h2>Trap 3 · Who is missing, and what we do</h2>
+    <p class="cmd-lab">section3.ipynb · Trap 3 · countries with no GDP for 2024</p>
+    <pre><code class="language-python" data-trim>df24 = df[df["year"] == 2024]
+missing = df24[df24["gdp_pc"].isna()]
+print(list(missing["country"]))</code></pre>
+    <pre class="out">['American Samoa', 'British Virgin Islands', 'Channel Islands', 'Cuba', 'Eritrea', 'Gibraltar', 'Greenland', 'Guam', 'Isle of Man', "Korea, Dem. People's Rep.", 'Northern Mariana Islands', 'San Marino', 'South Sudan', 'St. Martin (French part)', 'Syrian Arab Republic', 'Virgin Islands (U.S.)', 'Yemen, Rep.']</pre>
+    <div class="grid g2 mt">
+      <div class="tile c-mag"><span class="tag">Not random</span><p>5 of the 25 low-income countries have no GDP for 2024: Eritrea, North Korea, South Sudan, Syria and Yemen. So do 11 of the 86 high-income ones, mostly small islands and territories.</p></div>
+      <div class="tile c-green"><span class="tag">Our decision</span><p>Keep every country. An analysis that needs GDP leaves out the countries without it, and reports how many countries, <strong>n</strong>, it uses.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Trap 4 · Duplicates and impossible values</h2>
+    <p class="lead">One row per country and year? Every value possible?</p>
+    <p class="cmd-lab">section3.ipynb · Trap 4</p>
+    <div class="pair lg"><pre class="sm"><code class="language-python" data-trim>print(df.duplicated(["iso3", "year"]).sum())
+print(df["life_exp"].min(), df["life_exp"].max())
+print(df["gdp_pc"].min(), df["gdp_pc"].max())</code></pre><pre class="out">0
+18.818 86.497
+216.751983784383 288671.215642473</pre></div>
+    <p class="alert small mt">No duplicates, and GDP looks possible. But the lowest life expectancy is under 20 years.</p>
+  </section>
+
+  <section>
+    <h2>Trap 4 · Life expectancy below 40 years</h2>
+    <p class="cmd-lab">section3.ipynb · Trap 4</p>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>odd = df[df["life_exp"] &lt; 40]
+print(odd[["country", "year", "life_exp"]])
+
+car = df[df["iso3"] == "CAF"].sort_values("year")
+print(list(car["life_exp"].round(1)))</code></pre><pre class="out">                       country  year  life_exp
+862   Central African Republic  2022    18.818
+865   Central African Republic  2019    31.530
+2277               South Sudan  2017    35.351
+2278               South Sudan  2016    36.720
+2279               South Sudan  2015    39.757
+[51.9, 51.0, 45.2, 52.3, 31.5, 50.6, 40.3, 18.8, 57.4, 57.7]</pre></div>
+    <p class="note xs">A war or an epidemic can lower life expectancy sharply for a year. South Sudan's lowest values fall during its civil war (2013 to 2020). The Central African Republic is harder to explain: 40.3 years in 2021, 18.8 in 2022, 57.4 in 2023.</p>
+    <p class="ok xs"><strong>Our decision.</strong> Our analysis uses 2024 only, so we keep these values and note them. Before using such years, check the source the World Bank lists first: the UN World Population Prospects.</p>
+  </section>
+</section>
+
+<!-- ===== PART 4: DESCRIBE ===== -->
+<section data-section="Describe">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 4</div><h2>Describe</h2></section>
+
+  <section>
+    <h2>Our data: 217 countries in 2024</h2>
+    <p class="cmd-lab">section3.ipynb · 4.0 · one row is one country</p>
+    <pre><code class="language-python" data-trim>df24 = df[df["year"] == 2024]
+print(len(df24))
+df24[["country", "income", "life_exp", "gdp_pc"]].head(8).round(1)</code></pre>
+    <div class="cols">
+      <div style="flex:0 0 66%"><table class="df"><thead><tr><th></th><th class="txt">country</th><th class="txt">income</th><th>life_exp</th><th>gdp_pc</th></tr></thead><tbody><tr><td class="idx">490</td><td class="txt">Afghanistan</td><td class="txt">Low income</td><td>66.3</td><td>416.9</td></tr><tr><td class="idx">500</td><td class="txt">Albania</td><td class="txt">Upper middle income</td><td>79.8</td><td>11371.6</td></tr><tr><td class="idx">510</td><td class="txt">Algeria</td><td class="txt">Upper middle income</td><td>76.5</td><td>5753.0</td></tr><tr><td class="idx">520</td><td class="txt">American Samoa</td><td class="txt">High income</td><td>73.0</td><td>NaN</td></tr><tr><td class="idx">530</td><td class="txt">Andorra</td><td class="txt">High income</td><td>84.2</td><td>49357.4</td></tr><tr><td class="idx">540</td><td class="txt">Angola</td><td class="txt">Lower middle income</td><td>64.8</td><td>2720.8</td></tr><tr><td class="idx">550</td><td class="txt">Antigua and Barbuda</td><td class="txt">High income</td><td>77.8</td><td>23059.8</td></tr><tr><td class="idx">560</td><td class="txt">Argentina</td><td class="txt">Upper middle income</td><td>77.5</td><td>13981.0</td></tr></tbody></table></div>
+      <div style="flex:1">
+        <p class="note xs">The numbers on the left are row labels, the <strong>index</strong>, which pandas keeps from the full table.</p>
+        <p class="note xs mt"><code>NaN</code> means missing: American Samoa has no GDP for 2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Which plot answers which question?</h2>
+    <div class="plots">
+      <div class="tile c-blue"><svg class="ico" viewBox="0 0 120 72" aria-hidden="true" fill="#0098B2"><path d="M8 4V66H116" fill="none" stroke="#9aa5b1" stroke-width="2"/><rect x="16" y="44" width="18" height="20" rx="2"/><rect x="42" y="30" width="18" height="34" rx="2"/><rect x="68" y="22" width="18" height="42" rx="2"/><rect x="94" y="10" width="18" height="54" rx="2"/></svg><h4>Bar chart</h4><p>A count or an amount for each category</p><p class="ex">Countries in each income group</p></div>
+      <div class="tile c-blue"><svg class="ico" viewBox="0 0 120 72" aria-hidden="true" fill="#0098B2"><path d="M8 4V66H116" fill="none" stroke="#9aa5b1" stroke-width="2"/><rect x="12" y="14" width="13" height="50"/><rect x="26" y="32" width="13" height="32"/><rect x="40" y="44" width="13" height="20"/><rect x="54" y="52" width="13" height="12"/><rect x="68" y="57" width="13" height="7"/><rect x="82" y="60" width="13" height="4"/><rect x="96" y="61" width="13" height="3"/></svg><h4>Histogram</h4><p>The shape of one numeric variable</p><p class="ex">GDP per person</p></div>
+      <div class="tile c-blue"><svg class="ico" viewBox="0 0 120 72" aria-hidden="true" fill="#0098B2"><path d="M8 4V66H116" fill="none" stroke="#9aa5b1" stroke-width="2"/><g stroke="#1e2b38" stroke-width="2" fill="#fff"><path d="M30 30V40M30 52V60M21 30H39M21 60H39"/><rect x="21" y="40" width="18" height="12"/><path d="M62 20V30M62 44V54M53 20H71M53 54H71"/><rect x="53" y="30" width="18" height="14"/><path d="M94 10V20M94 32V44M85 10H103M85 44H103"/><rect x="85" y="20" width="18" height="12"/></g><path d="M21 46H39M53 36H71M85 25H103" stroke="#0098B2" stroke-width="3"/></svg><h4>Box plot</h4><p>One numeric variable, compared across groups</p><p class="ex">Life expectancy by income group</p></div>
+      <div class="tile c-blue"><svg class="ico" viewBox="0 0 120 72" aria-hidden="true" fill="#0098B2"><path d="M8 4V66H116" fill="none" stroke="#9aa5b1" stroke-width="2"/><polyline points="14,50 32,44 50,47 68,32 86,35 104,16" fill="none" stroke="#0098B2" stroke-width="3"/><circle cx="14" cy="50" r="3.5"/><circle cx="32" cy="44" r="3.5"/><circle cx="50" cy="47" r="3.5"/><circle cx="68" cy="32" r="3.5"/><circle cx="86" cy="35" r="3.5"/><circle cx="104" cy="16" r="3.5"/></svg><h4>Line chart</h4><p>Change over time</p><p class="ex">World life expectancy, 2015 to 2024</p></div>
+      <div class="tile c-blue"><svg class="ico" viewBox="0 0 120 72" aria-hidden="true" fill="#0098B2"><path d="M8 4V66H116" fill="none" stroke="#9aa5b1" stroke-width="2"/><circle cx="16" cy="58" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="21" cy="50" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="25" cy="55" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="30" cy="44" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="36" cy="48" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="41" cy="38" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="48" cy="34" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="54" cy="39" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="61" cy="28" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="68" cy="31" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="76" cy="22" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="85" cy="24" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="94" cy="18" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="104" cy="16" r="3.4" stroke="#fff" stroke-width="1"/><circle cx="110" cy="19" r="3.4" stroke="#fff" stroke-width="1"/></svg><h4>Scatter plot</h4><p>How two numeric variables move together</p><p class="ex">GDP per person and life expectancy</p></div>
+    </div>
+    <p class="alert small mt"><strong>Skip pie charts.</strong> People compare lengths more accurately than angles (Cleveland &amp; McGill, 1984).</p>
+  </section>
+
+  <section>
+    <h2>4.1 · Centre: the mean</h2>
+    <div class="cols">
+      <div style="flex:0 0 44%">
+        <div class="formula">$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i = \frac{x_1 + x_2 + \dots + x_n}{n}$$</div>
+        <p class="small mt">Add the values, then divide by how many there are.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">section3.ipynb · 4.1 · by hand: GDP per person 2024, US dollars</p>
+        <pre class="sm"><code class="language-python" data-trim># Nigeria, India, Brazil, China, Switzerland
+gdp_five = [1084, 2591, 10311, 13293, 107689]
+
+total = 0
+for x in gdp_five:
+    total = total + x
+mean = total / len(gdp_five)
+print("mean:", mean)</code></pre>
+        <pre class="out">mean: 26993.6</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4.2 · Centre: the median</h2>
+    <div class="cols">
+      <div style="flex:0 0 44%">
+        <p class="small">The middle value once the values are sorted. With an even number of values, the mean of the two middle ones.</p>
+        <p class="note small mt">One rich country pulls the mean, 26,993.6 dollars, above four of the five values. The median stays in the middle: it is <strong>robust</strong> to extreme values.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">section3.ipynb · 4.2 · the same five countries</p>
+        <pre class="sm"><code class="language-python" data-trim>values = sorted(gdp_five)
+print(values)
+
+middle = len(values) // 2
+print("median:", values[middle])</code></pre>
+        <pre class="out">[1084, 2591, 10311, 13293, 107689]
+median: 10311</pre>
+        <p class="note xs"><code>5 // 2</code> is 2: divide, drop the remainder. Position 2 is the third value, because counting starts at 0.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4.3 · Spread: variance and standard deviation</h2>
+    <div class="cols">
+      <div style="flex:0 0 46%">
+        <div class="formula">$$s^2 = \frac{1}{n-1}\sum_{i=1}^{n}\left(x_i - \bar{x}\right)^2$$</div>
+        <div class="formula">$$s = \sqrt{s^2}$$</div>
+        <p class="xs mt">The <strong>variance</strong> $s^2$ averages the squared distances from the mean. We divide by $n-1$ because the mean came from the same data, which makes the distances a little too small. The <strong>standard deviation</strong> $s$ is in the units of the data.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">section3.ipynb · 4.3 · the same five countries</p>
+        <pre class="sm"><code class="language-python" data-trim>squares = 0
+for x in gdp_five:
+    squares = squares + (x - mean) ** 2
+variance = squares / (len(gdp_five) - 1)
+sd = variance ** 0.5
+print("variance:", round(variance))
+print("sd:", round(sd))</code></pre>
+        <pre class="out">variance: 2061139356
+sd: 45400</pre>
+        <p class="note xs"><code>** 2</code> squares, <code>** 0.5</code> takes the square root. A standard deviation larger than the mean tells us that a few large values dominate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4.4 · Spread: quartiles and the IQR</h2>
+    <div class="cols">
+      <div style="flex:0 0 46%">
+        <p class="small">Sort the values. The <strong>first quartile</strong> $Q_1$ has 25% of the values below it, the median 50%, the <strong>third quartile</strong> $Q_3$ 75%.</p>
+        <div class="formula">$$\text{IQR} = Q_3 - Q_1$$</div>
+        <p class="xs">The interquartile range holds the middle half of the values. Extreme values leave it unchanged.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">section3.ipynb · 4.4 · every summary at once</p>
+        <pre class="sm"><code class="language-python" data-trim>gdp24 = df24["gdp_pc"]
+print(gdp24.describe().round(0))</code></pre>
+        <pre class="out">count       200.0
+mean      22406.0
+std       35310.0
+min         217.0
+25%        2818.0
+50%        7852.0
+75%       29329.0
+max      288671.0
+Name: gdp_pc, dtype: float64</pre>
+        <p class="note xs">200 countries have GDP for 2024. The median, 7,852 dollars, is far below the mean, 22,406 dollars.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4.4 · Possible outliers: the 1.5 × IQR rule</h2>
+    <div class="cols">
+      <div style="flex:0 0 40%">
+        <p class="small">A value is a possible <strong>outlier</strong> if it lies outside the fences</p>
+        <div class="formula">$$Q_1 - 1.5 \times \text{IQR}$$</div>
+        <div class="formula">$$Q_3 + 1.5 \times \text{IQR}$$</div>
+        <p class="xs">Here the lower fence is below zero, so no country can fall under it.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">section3.ipynb · 4.4 · GDP per person, 2024</p>
+        <pre class="sm"><code class="language-python" data-trim>q1 = gdp24.quantile(0.25)
+q3 = gdp24.quantile(0.75)
+iqr = q3 - q1
+print("Q1:", round(q1))
+print("Q3:", round(q3))
+print("upper fence:", round(q3 + 1.5 * iqr))
+
+above = df24[df24["gdp_pc"] &gt; q3 + 1.5 * iqr]
+print(len(above), "countries above the upper fence:")
+print(list(above["country"]))</code></pre>
+        <pre class="out">Q1: 2818
+Q3: 29329
+upper fence: 69095
+15 countries above the upper fence:
+['Bermuda', 'Cayman Islands', 'Denmark', 'Faroe Islands', 'Iceland', 'Ireland', 'Liechtenstein', 'Luxembourg', 'Macao SAR, China', 'Monaco', 'Norway', 'Qatar', 'Singapore', 'Switzerland', 'United States']</pre>
+        <p class="ok xs"><strong>An outlier is a question to investigate.</strong> These are real, rich countries. Delete a value only when you know it is wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4.5 · Counting categories: shares</h2>
+    <div class="cols">
+      <div style="flex:0 0 40%">
+        <p class="small">For a categorical variable we count. The <strong>share</strong> of a group is</p>
+        <div class="formula">$$p = \frac{\text{number in the group}}{n}$$</div>
+        <p class="xs">Shares of a whole tempt people to draw a pie. A bar chart shows the same counts more clearly.</p>
+      </div>
+      <div style="flex:1">
+        <p class="cmd-lab">section3.ipynb · 4.5 · n = 217 countries</p>
+        <pre class="sm"><code class="language-python" data-trim>counts = df24["income"].value_counts()
+for group in counts.index:
+    share = counts[group] / len(df24)
+    print(group, counts[group], round(share * 100, 1), "%")</code></pre>
+        <pre class="out">High income 86 39.6 %
+Upper middle income 59 27.2 %
+Lower middle income 47 21.7 %
+Low income 25 11.5 %</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bar chart · a count for each category</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section3.ipynb · 4.5</p>
+        <pre class="sm"><code class="language-python" data-trim>order = ["Low income", "Lower middle income",
+         "Upper middle income", "High income"]
+labels = ["Low", "Lower\nmiddle", "Upper\nmiddle", "High"]
+
+heights = []
+for group in order:
+    heights.append(counts[group])
+
+plt.bar(labels, heights, color="#0098B2")
+plt.xlabel("Income group")
+plt.ylabel("Number of countries")
+plt.show()</code></pre>
+        <p class="note xs">Income groups are ordinal, so the bars run from low to high. <code>\n</code> starts a new line inside a label.</p>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-bar.svg" alt="Bar chart of the number of countries in each income group">
+        <p class="ok xs">Bars start at zero, so their lengths compare fairly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Histogram · the shape of one variable</h2>
+    <div class="cols">
+      <div style="flex:0 0 57%">
+        <p class="cmd-lab">section3.ipynb · 4.6 · dashed mean, solid median</p>
+        <pre class="sm"><code class="language-python" data-trim>gdp_values = df24["gdp_pc"].dropna()
+gdp_mean = gdp_values.mean()
+gdp_median = gdp_values.median()
+
+plt.hist(gdp_values, bins=20, color="#0098B2", edgecolor="white")
+plt.axvline(gdp_mean, color="black", linestyle="--", label="mean")
+plt.axvline(gdp_median, color="black", label="median")
+plt.xlabel("GDP per person, 2024 (US dollars)")
+plt.ylabel("Number of countries")
+plt.legend()
+plt.show()</code></pre>
+        <p class="note xs"><code>dropna()</code> removes the missing values first, because <code>plt.hist()</code> cannot place them.</p>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-hist.svg" alt="Histogram of GDP per person in 2024 with the mean and the median marked">
+        <p class="note xs">A long tail to the right: <strong>right-skewed</strong>. The tail pulls the mean (22,406) far above the median (7,852). For skewed data, the median is the better typical value.</p>
+      </div>
+    </div>
+    <p class="yt xs"><strong>Your turn.</strong> Draw a histogram of life expectancy in 2024. Is its long tail on the right, like GDP, or on the left?</p>
+  </section>
+
+  <section>
+    <h2>Box plot · one variable across groups</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section3.ipynb · 4.7</p>
+        <pre class="sm"><code class="language-python" data-trim>groups = []
+for group in order:
+    values = df24[df24["income"] == group]["life_exp"]
+    groups.append(values)
+
+plt.boxplot(groups)
+plt.xticks([1, 2, 3, 4], labels)
+plt.xlabel("Income group")
+plt.ylabel("Life expectancy at birth, 2024 (years)")
+plt.show()</code></pre>
+        <ul class="xs boxkey">
+          <li>The line inside the box is the <strong>median</strong></li>
+          <li>The box runs from $Q_1$ to $Q_3$: the middle half of the countries</li>
+          <li>Whiskers reach the furthest values within 1.5 × IQR of the box</li>
+          <li>Circles beyond the whiskers are possible outliers</li>
+        </ul>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-box.svg" alt="Box plots of life expectancy in 2024 for the four income groups">
+        <p class="note xs">The boxes climb from low to high income, but the whiskers overlap: an income group does not fix a country's life expectancy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Line chart · change over time</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section3.ipynb · 4.8 · the world aggregate, WLD</p>
+        <pre class="sm"><code class="language-python" data-trim>raw = pd.read_csv(file)
+world = raw[raw["iso3"] == "WLD"].sort_values("year")
+x = world["year"]
+y = world["life_exp"]
+
+plt.plot(x, y, color="#0098B2", marker="o")
+plt.xlabel("Year")
+plt.ylabel("World life expectancy (years)")
+plt.show()</code></pre>
+        <p class="note xs">We removed <code>World</code> in Part 3, so we read the raw file again. Which rows count as noise depends on the question.</p>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-line.svg" alt="Line chart of world life expectancy from 2015 to 2024">
+        <p class="note xs">72.9 years in 2019, 71.2 in 2021 during the COVID-19 pandemic, 73.5 in 2024.</p>
+      </div>
+    </div>
+    <p class="ok xs">A line chart may start its axis above zero, because we read its slope. A bar chart must start at zero, because we read its length.</p>
+  </section>
+
+  <section>
+    <h2>Scatter plot · two variables together</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section3.ipynb · 4.9 · each dot is one country</p>
+        <pre class="sm"><code class="language-python" data-trim>x = df24["gdp_pc"]
+y = df24["life_exp"]
+
+plt.scatter(x, y, color="#0098B2", edgecolor="white")
+plt.xlabel("GDP per person, 2024 (US dollars)")
+plt.ylabel("Life expectancy (years)")
+plt.show()</code></pre>
+        <p class="note xs"><code>plt.scatter()</code> leaves out countries without GDP, so n = 200.</p>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-scatter1.svg" alt="Scatter plot of life expectancy against GDP per person in 2024">
+        <p class="alert xs">Most dots are squeezed against the left edge: GDP per person runs from a few hundred to over 100,000 dollars.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scatter plot · a log scale for skewed data</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section3.ipynb · 4.9 · one extra line</p>
+        <pre class="sm"><code class="language-python" data-trim>plt.scatter(x, y, color="#0098B2", edgecolor="white")
+plt.xscale("log")
+plt.xlabel("GDP per person, 2024 (US dollars, log scale)")
+plt.ylabel("Life expectancy (years)")
+plt.show()</code></pre>
+        <p class="note xs">On a <strong>log scale</strong> each step multiplies by ten: 1,000, then 10,000, then 100,000. matplotlib writes these steps as powers of ten: $10^3$ is 1,000.</p>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-scatter2.svg" alt="Scatter plot of life expectancy against GDP per person on a log scale">
+        <p class="note xs">Life expectancy climbs with GDP per person, fast among poorer countries and slowly among richer ones. Preston (1975) first described this curve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4.10 · Table 1: the numbers behind the answer</h2>
+    <p class="cmd-lab">section3.ipynb · 4.10 · the same loop over income groups</p>
+    <pre class="sm"><code class="language-python" data-trim>table = []
+for group in order:
+    g = df24[df24["income"] == group]
+    row = {
+        "Income group": group,
+        "Countries": len(g),
+        "Median life expectancy": g["life_exp"].median(),
+        "Q1": g["life_exp"].quantile(0.25),
+        "Q3": g["life_exp"].quantile(0.75),
+        "With GDP": g["gdp_pc"].count(),
+        "Median GDP per person": g["gdp_pc"].median(),
+    }
+    table.append(row)
+
+table1 = pd.DataFrame(table).round(1)
+table1</code></pre>
+    <table class="df"><thead><tr><th></th><th class="txt">Income group</th><th>Countries</th><th>Median life expectancy</th><th>Q1</th><th>Q3</th><th>With GDP</th><th>Median GDP per person</th></tr></thead><tbody><tr><td class="idx">0</td><td class="txt">Low income</td><td>25</td><td>63.8</td><td>61.4</td><td>67.6</td><td>20</td><td>829.1</td></tr><tr><td class="idx">1</td><td class="txt">Lower middle income</td><td>47</td><td>67.9</td><td>65.4</td><td>71.9</td><td>47</td><td>2565.4</td></tr><tr><td class="idx">2</td><td class="txt">Upper middle income</td><td>59</td><td>74.5</td><td>71.5</td><td>77.5</td><td>58</td><td>7614.7</td></tr><tr><td class="idx">3</td><td class="txt">High income</td><td>86</td><td>81.3</td><td>77.5</td><td>83.0</td><td>75</td><td>37506.8</td></tr></tbody></table>
+    <p class="note xs"><code>Countries</code> counts every country in the group, <code>With GDP</code> only those with GDP data.</p>
+  </section>
+
+  <section>
+    <h2>4.11 · Our answer</h2>
+    <div class="pair"><pre class="sm"><code class="language-python" data-trim>low = table1["Median life expectancy"][0]
+high = table1["Median life expectancy"][3]
+print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in years: 17.5</pre></div>
+    <div class="rows big mt">
+      <div class="row c-blue"><span class="lab">Gap</span><span class="txt">In 2024 the median high-income country had a life expectancy of 81.3 years, the median low-income country 63.8: <b>a gap of 17.5 years</b> (Table 1, 217 countries).</span></div>
+      <div class="row c-green"><span class="lab">Shape</span><span class="txt">Life expectancy rises with GDP per person, fast among poorer countries and slowly among richer ones (scatter plot, 200 countries).</span></div>
+      <div class="row c-mag"><span class="lab">Spread</span><span class="txt">Within every income group, the middle half of the countries spans about six years (box plot, and Q1 to Q3 in Table 1), so income is not the whole story.</span></div>
+    </div>
+    <p class="alert xs mt"><strong>A gap is a description.</strong> Health care, education, clean water and conflict also differ between rich and poor countries, so the gap alone cannot show that money itself makes people live longer. Questions about causes come later in the course.</p>
+    <p class="xs muted">Preston, S. H. (1975). The changing relation between mortality and level of economic development. <em>Population Studies, 29</em>(2), 231–248. https://doi.org/10.1080/00324728.1975.10410201 · Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception. <em>Journal of the American Statistical Association, 79</em>(387), 531–554. https://doi.org/10.1080/01621459.1984.10478080</p>
+  </section>
+</section>
+
+<!-- ===== PART 5: ASSIGNMENT ===== -->
+<section data-section="Assignment 2">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 5</div><h2>Assignment 2</h2></section>
+
+  <section>
+    <h2>Assignment 2 · Shenzhen's hospitals on a map</h2>
+    <p class="bigq">Turn a list of hospital addresses into points,<br>then draw them as a map.</p>
+    <div class="grid g3">
+      <div class="tile c-blue"><span class="tag">Input</span><h4>796 rows</h4><p><a href="shenzhen_hospitals_2020.csv" download>shenzhen_hospitals_2020.csv</a>: Shenzhen's hospitals in 2020, with their addresses</p></div>
+      <div class="tile c-green"><span class="tag">Tool</span><h4>Baidu's geocoding API</h4><p>Your own free key. Start from <a href="assignment2.ipynb" download>assignment2.ipynb</a></p></div>
+      <div class="tile c-mag"><span class="tag">Output</span><h4>Points and a map</h4><p>Each hospital's longitude and latitude, and your map</p></div>
+    </div>
+    <p class="ok small mt">Submit the notebook on ClassIn.</p>
+    <p class="xs muted">The list: Health Commission of Shenzhen Municipality, annual list of hospitals, 2020.</p>
+  </section>
+
+  <section>
+    <h2>Geocoding: from an address to a point</h2>
+    <div class="geo">
+      <div class="geo-box">12 Langshan Road,<br>Nanshan District, Shenzhen</div>
+      <div class="geo-arrow">Baidu's servers</div>
+      <div class="geo-box">a longitude<br>and a latitude</div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="tile c-blue"><h4>Longitude</h4><p>Degrees east of Greenwich</p></div>
+      <div class="tile c-green"><h4>Latitude</h4><p>Degrees north of the equator</p></div>
+    </div>
+    <p class="note small mt">Matching an address to the map is work done on Baidu's computers: the computation reason for an API (Part 1).</p>
+  </section>
+
+  <section>
+    <h2>Step 0 · Get your own key</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">1 · Sign in</span><span class="txt">to <a href="https://lbsyun.baidu.com" target="_blank">lbsyun.baidu.com</a>, the Baidu Maps Open Platform</span></div>
+      <div class="row c-green"><span class="lab">2 · Verify</span><span class="txt">as an individual developer</span></div>
+      <div class="row c-mid"><span class="lab">3 · Create</span><span class="txt">a server-side application. Its key is called an AK</span></div>
+      <div class="row c-gold"><span class="lab">4 · Whitelist</span><span class="txt"><b>Important.</b> When the form asks for an IP whitelist, enter <code>0.0.0.0/0</code>, so the key works from any network</span></div>
+    </div>
+    <p class="alert small mt"><strong>Keep your key private.</strong> Anyone who has it can use up your requests. Delete it from the notebook before you submit.</p>
+  </section>
+
+  <section>
+    <h2>Hints</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Ask</span><span class="txt">The same three parts as the World Bank's address: server, what, options. <a href="https://lbsyun.baidu.com/docs/webapi/geocoding/guide/webservice-geocoding-base" target="_blank">Baidu's documentation</a> lists them</span></div>
+      <div class="row c-green"><span class="lab">Start small</span><span class="txt">Get one address right before you try them all</span></div>
+      <div class="row c-mid"><span class="lab">Save quota</span><span class="txt">Free requests run out each day, and Baidu limits how fast you may ask. Never ask the same question twice</span></div>
+      <div class="row c-gold"><span class="lab">Check</span><span class="txt">A map of points is a scatter plot. Does every point land in Shenzhen? If not, find out why</span></div>
+    </div>
+    <p class="note small mt">Stuck? Bring your notebook to the office hour.</p>
+  </section>
+
+  <section>
+    <h2>What to hand in</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Notebook</span><span class="txt">assignment2.ipynb, filled in. It runs from top to bottom, with your key deleted</span></div>
+      <div class="row c-green"><span class="lab">Data</span><span class="txt">A CSV file: each hospital's name, address, longitude and latitude</span></div>
+      <div class="row c-mid"><span class="lab">Map</span><span class="txt">Your map, with labelled axes</span></div>
+      <div class="row c-mag"><span class="lab">Findings</span><span class="txt">Three to five sentences: how many hospitals you placed, and what you had to fix</span></div>
+    </div>
+    <p class="ok small mt">On ClassIn. Marks: completeness 4, correctness 4, clarity 2.</p>
+  </section>
+</section>
+
+<!-- ===== PART 6: LITERATURE SEARCH ===== -->
+<section data-section="Literature search">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 6</div><h2>Literature search</h2></section>
+
+  <section>
+    <h2>Search with ChatGPT</h2>
+    <p class="lead">Turn on web search, so it reads real pages. Then give it your question.</p>
+    <p class="cmd-lab">A prompt to start from</p>
+    <div class="prompt">My research question is: <em>[your question]</em>. Search the web for 10 peer-reviewed papers on it, recent reviews first. For each paper, give the full reference in APA style, its DOI, and one sentence on its data and its method. List only papers you found in this search.</div>
+    <div class="grid g2 mt">
+      <p class="note small"><strong>Then ask more:</strong> Which of these used data from China? Where do they disagree? What is still unknown?</p>
+      <p class="note small"><strong>Search in English.</strong> Most research papers are written in English.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check every paper yourself</h2>
+    <p class="alert small"><strong>Chatbots invent references</strong> that look real: real authors and real journals, with papers that do not exist.</p>
+    <div class="rows big mt">
+      <div class="row c-blue"><span class="lab">1 · Open</span><span class="txt"><b>https://doi.org/ followed by the DOI.</b> It must lead to the paper.</span></div>
+      <div class="row c-green"><span class="lab">2 · Match</span><span class="txt"><b>Title, authors, year and journal</b> must all agree with ChatGPT's reference.</span></div>
+      <div class="row c-mid"><span class="lab">3 · Read</span><span class="txt"><b>The abstract, yourself.</b> Does it answer part of your question?</span></div>
+      <div class="row c-mag"><span class="lab">4 · Drop</span><span class="txt"><b>Any paper that fails a check.</b> List only papers you have opened.</span></div>
+    </div>
+    <p class="note small mt">Google Scholar finds the PDF. Its "Cited by" link finds newer papers on the same question.</p>
+  </section>
+
+  <section>
+    <h2>Record what each paper did</h2>
+    <p class="lead">One row per paper. The last column is where your own project begins.</p>
+    <table class="tbl lit">
+      <thead><tr><th>Reference (APA)</th><th>Question</th><th>Data</th><th>Method</th><th>Finding</th><th>What it misses</th></tr></thead>
+      <tbody><tr>
+        <td>Preston, S. H. (1975). The changing relation between mortality and level of economic development. <em>Population Studies, 29</em>(2), 231–248.</td>
+        <td>How does life expectancy relate to a country's income?</td>
+        <td>Life expectancy and national income per person, for the 1900s, 1930s and 1960s</td>
+        <td>Compare the curve of life expectancy against income across the decades</td>
+        <td>Life expectancy rises steeply with income in poor countries and levels off in rich ones. The whole curve moved up over time</td>
+        <td>National averages only: nothing on who gains within a country</td>
+      </tr></tbody>
+    </table>
+    <p class="note small mt">Use the literature list template from your class teacher. It starts the 20 or more references your paper needs.</p>
+  </section>
+
+  <section>
+    <h2>Keep a search log</h2>
+    <p class="lead">Write down every search as you go. At the office hour you tell me what you searched.</p>
+    <table class="tbl log">
+      <thead><tr><th>Date</th><th>Where</th><th>What you searched</th><th>Found</th><th>Kept</th></tr></thead>
+      <tbody>
+        <tr><td>e.g. today</td><td>ChatGPT, web search on</td><td>The prompt above, with your question</td><td>10 papers</td><td>4, each opened through its DOI</td></tr>
+        <tr><td>e.g. today</td><td>Google Scholar</td><td>"Cited by" of the best paper</td><td>…</td><td>…</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">A log shows your work, and it stops you repeating the same search.</p>
+  </section>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Questions?</h1></span>
+    <p class="subtitle">Ask now, or any time on ClassIn</p>
+    <div class="chans">
+      <div class="fact c-green"><b>Group chat</b>Questions about the course</div>
+      <div class="fact c-blue"><b>Your individual chat</b>Your own project and plans</div>
+    </div>
+  </section>
+</section>
+
+  </div>
+</div>
+
+<!-- Beamer chrome (populated by talk.js) -->
+<div id="headline"><div class="sec"></div><div class="prog"></div></div>
+<div id="footline"><div class="cell a"></div><div class="cell t"></div><div class="cell d"></div></div>
+
+<!-- floating controls -->
+<a id="dlPdf" class="floating-btn" href="slides.pdf" download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Download PDF
+</a>
+
+<!-- map view (grid of all slides, pan/zoom) -->
+<button id="mapBtn" aria-label="Map view (Esc)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+<div id="mapOverlay" class="reveal"><div id="mapCanvas"></div></div>
+<button id="mapClose">&#10005;&nbsp; Close</button>
+<div id="mapZoom"><button id="mapZoomIn" aria-label="Zoom in">+</button><button id="mapZoomOut" aria-label="Zoom out">&minus;</button></div>
+<div id="mapHint">drag to pan &nbsp;·&nbsp; scroll / pinch to zoom &nbsp;·&nbsp; click a slide</div>
+
+<script src="dist/reveal.js"></script>
+<script src="dist/plugin/notes.js"></script>
+<script src="dist/plugin/highlight.js"></script>
+<script src="dist/plugin/zoom.js"></script>
+<script src="plugin/chalkboard/plugin.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/talk.js"></script>
+</body>
+</html>
