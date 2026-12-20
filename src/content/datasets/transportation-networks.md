@@ -4,6 +4,7 @@ provider: "Transportation Networks for Research Core Team"
 description: "The standard benchmark networks for traffic assignment (Sioux Falls and others) in TNTP format."
 tags: ["transport", "open data", "benchmark"]
 external_url: "https://github.com/bstabler/TransportationNetworks"
+image: "/images/covers/data-transportation-networks.webp"
 ---
 **What it is.** A community repository of road networks and origin-destination demand used to benchmark traffic assignment algorithms.
 

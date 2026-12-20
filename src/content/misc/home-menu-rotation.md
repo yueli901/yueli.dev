@@ -3,6 +3,7 @@ title: "Our home menu rotation, scheduled in Python"
 date: "2024-10-14"
 description: "The dishes we cook most at home, and a small script that plans the week so nothing comes round too often or too rarely."
 tags: ["cooking", "python"]
+image: "/images/covers/misc-home-menu-rotation.webp"
 ---
 Deciding what to cook every evening is a small optimisation problem, so I wrote it down as one. Each dish in our home repertoire has an ideal number of appearances per month, and a short Python script tracks what we have eaten, suggests the next meals, and avoids repeating a dish too soon.
 

@@ -4,6 +4,7 @@ provider: "UK Biobank"
 description: "A cohort of about half a million UK adults with health records, lifestyle questionnaires, genetics and imaging."
 tags: ["health", "cohort", "safeguarded data"]
 external_url: "https://www.ukbiobank.ac.uk/"
+image: "/images/covers/data-uk-biobank.webp"
 ---
 **What it is.** A volunteer cohort recruited in 2006-2010 and followed through linked health records.
 

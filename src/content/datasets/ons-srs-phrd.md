@@ -4,6 +4,7 @@ provider: "Office for National Statistics"
 description: "The 2011 Census linked to death registrations and health records for England and Wales, accessible only to accredited researchers in a secure environment."
 tags: ["health", "safeguarded data", "linked data"]
 external_url: "https://www.ons.gov.uk/aboutus/whatwedo/statistics/requestingstatistics/secureresearchservice"
+image: "/images/covers/data-ons-srs-phrd.webp"
 ---
 **What it is.** Person-level census records linked to death registrations, which makes it possible to follow tens of millions of people over more than a decade and study how where they live relates to how they die.
 

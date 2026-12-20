@@ -4,6 +4,7 @@ provider: "OpenStreetMap contributors (Geofabrik extracts)"
 description: "The Great Britain driving network as a routable graph, plus points of interest and land use."
 tags: ["open data", "road network", "GIS"]
 external_url: "https://download.geofabrik.de/europe/great-britain/index.html"
+image: "/images/covers/data-openstreetmap.webp"
 ---
 **What it is.** Crowd-sourced map data. Geofabrik publishes daily regional `.osm.pbf` extracts.
 

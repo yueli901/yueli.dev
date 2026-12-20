@@ -4,6 +4,7 @@ provider: "Office for National Statistics"
 description: "Small-area population and household characteristics, plus origin-destination tables of commuting, migration and student flows for England and Wales."
 tags: ["census", "open data", "origin-destination"]
 external_url: "https://www.nomisweb.co.uk/"
+image: "/images/covers/data-census-2021.webp"
 ---
 **What it is.** Census counts down to output areas and lower super output areas (LSOAs), and origin-destination tables for workplace, migration, second-address and student flows.
 

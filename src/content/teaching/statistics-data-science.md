@@ -3,6 +3,7 @@ title: "Introduction to Statistics and Data Science"
 institution: "Freshman-level course"
 description: "A freshman-level course taught since 2022: small groups take a research question from first idea to written paper and defence in about nine weeks."
 tags: ["teaching", "mentoring", "data science"]
+image: "/images/covers/teach-statistics-data-science.webp"
 ---
 Since 2022 I have taught a freshman-level course in statistics and data science, leading small research groups through a project each term. Six terms taught so far.
 
