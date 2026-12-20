@@ -1248,6 +1248,17 @@ a:hover,
     min-width: 0;
 }
 
+.timeline-logo {
+    position: relative;
+    z-index: 10;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    object-fit: cover;
+}
+
 .entry-header {
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
@@ -1299,6 +1310,11 @@ a:hover,
 
     .timeline-item {
         gap: 1rem;
+    }
+
+    .timeline-logo {
+        width: 2.25rem;
+        height: 2.25rem;
     }
 }
 
