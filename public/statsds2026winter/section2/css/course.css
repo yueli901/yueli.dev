@@ -262,3 +262,6 @@
 .reveal table.tbl.log{ font-size:.62em; }
 .reveal table.tbl.log td{ white-space:normal; }
 .reveal table.tbl.log td:first-child{ white-space:nowrap; }
+/* ---- Section 2 as taught: Assignment 1 examples ---- */
+.reveal table.tbl.cases{ font-size:.84em; width:auto; min-width:60%; }
+.reveal table.tbl.cases td:first-child{ font-weight:400; color:var(--ink); }
