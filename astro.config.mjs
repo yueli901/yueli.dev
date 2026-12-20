@@ -21,5 +21,6 @@ export default defineConfig({
   site: 'https://yueli.dev',
   integrations: [sitemap({
     filter: (page) => !new URL(page).pathname.startsWith("/dev-tools"),
+    customPages: ["https://yueli.dev/labs/tripnotes/"],
   })],
 });
