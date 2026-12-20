@@ -3,6 +3,7 @@ title: "Chongqing chilli chicken (辣子鸡), the home-kitchen way"
 date: "2026-12-19"
 description: "Crisp little cubes of chicken tossed with dried chillies and Sichuan pepper. A home version that uses fresh oil, boneless thigh and very little seasoning."
 tags: ["cooking", "recipe"]
+image: "/images/covers/misc-chongqing-chilli-chicken.webp"
 ---
 Restaurants make this dish with a big vat of oil that they reuse. A home kitchen can't do that, so this version deep-fries in fresh oil and keeps everything else simple: fresh chicken, a light marinade, and a fast final toss in the wok. It is one of the dishes in our [home menu rotation](/misc/home-menu-rotation).
 

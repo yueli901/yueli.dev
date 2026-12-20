@@ -4,6 +4,7 @@ provider: "National Highways"
 description: "Traffic counts from sites on England's strategic road network, available through a free web interface and API. The ground truth for Mukara, DeepDemand and BlackDemand."
 tags: ["transport", "open data", "traffic"]
 external_url: "https://webtris.nationalhighways.co.uk/"
+image: "/images/covers/data-webtris.webp"
 ---
 **What it is.** Counts from National Highways' traffic monitoring sites on motorways and major A roads in England, downloadable as reports or through an open API.
 

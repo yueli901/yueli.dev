@@ -3,6 +3,7 @@ title: "Sichuan boiling fish (沸腾鱼), with supermarket fillets"
 date: "2026-12-19"
 description: "Silky slices of white fish poached in a savoury broth, then crowned with chilli, Sichuan pepper and a ladle of sizzling aromatic oil."
 tags: ["cooking", "recipe"]
+image: "/images/covers/misc-sichuan-boiling-fish.webp"
 ---
 The fish in this dish isn't sitting in oil. It sits in a savoury, slightly sweet broth, under a thin layer of red oil poured over at the last moment. Live fish is hard to find in the UK, but that matters less than you would think. Cheap basa fillets from the supermarket work very well. It is one of the dishes in our [home menu rotation](/misc/home-menu-rotation), and it goes well with the [Chongqing chilli chicken](/misc/chongqing-chilli-chicken).
 

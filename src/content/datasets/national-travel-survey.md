@@ -4,6 +4,7 @@ provider: "Department for Transport"
 description: "Seven-day travel diaries from households in England: every trip, its purpose, mode, timing and length, linked to household and person characteristics."
 tags: ["transport", "survey", "safeguarded data"]
 external_url: "https://www.gov.uk/government/collections/national-travel-survey-statistics"
+image: "/images/covers/data-national-travel-survey.webp"
 ---
 **What it is.** The main source of data on personal travel in England (Great Britain before 2013). Each household member records a seven-day travel diary.
 
