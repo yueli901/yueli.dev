@@ -11,6 +11,7 @@ export function getListingItem(entry: any, collection?: string): ListingItem {
     const d = entry.data;
     const kind = collection || entry.collection;
     const externalLabel = d.external_url?.includes('github.com') ? 'Repository'
+        : d.external_url?.startsWith('/labs/') ? 'Open demo'
         : kind === 'publications' ? (d.status === 'preprint' ? 'Preprint' : 'Paper')
         : kind === 'datasets' ? 'Data source'
         : kind === 'talks' ? 'View presentation'

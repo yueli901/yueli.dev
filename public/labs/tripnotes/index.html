@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripnotes: photographs and voice memos to a printed travel book · Yue Li</title>
+<meta name="description" content="Tripnotes is open-source Python that turns the photographs and voice memos of a trip into a book ready to print. Pages from the example book, and the models and rules behind them.">
+<link rel="canonical" href="https://yueli.dev/labs/tripnotes/">
+<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1b18" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yue Li">
+<meta property="og:url" content="https://yueli.dev/labs/tripnotes/">
+<meta property="og:title" content="Tripnotes">
+<meta property="og:description" content="Take photos as you travel. Say a few words along the way. Come home to a travel book that feels handmade.">
+<meta property="og:image" content="https://yueli.dev/labs/tripnotes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tripnotes, beside the back and front cover of a travel book titled Lisboa · Porto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tripnotes.css">
+<script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}catch(e){}</script>
+<script src="tripnotes.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Tripnotes",
+  "description": "Turns the photographs and voice memos of a trip into a print-ready travel book.",
+  "url": "https://yueli.dev/labs/tripnotes/",
+  "codeRepository": "https://github.com/yueli901/TripNotes",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "image": "https://yueli.dev/labs/tripnotes/og.jpg",
+  "author": {"@type": "Person", "name": "Yue Li", "url": "https://yueli.dev"}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead wrap">
+  <a class="brand" href="/">Yue Li</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="/projects/">Code &amp; Demos</a></li>
+      <li><a href="https://github.com/yueli901/TripNotes">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="eyebrow">Labs · Open source</p>
+    <h1 id="title">Tripnotes</h1>
+    <p class="motto">Take photos as you travel. Say a few words along the way. Come home to a travel book that feels handmade.</p>
+    <p class="lede">Tripnotes is open-source Python that turns the photographs and voice memos of a trip into a book ready to print. It sets aside duplicates and screenshots, levels tilted frames, transcribes the memos and prints their words beside the photographs they describe. The memos are never played back. The book is the product.</p>
+    <p class="actions">
+      <a class="button primary" href="https://github.com/yueli901/TripNotes">Code on GitHub</a>
+      <a class="button" href="tripnotes-example-highlights.pdf" download>Sample pages <span class="note">PDF, 3.7 MB</span></a>
+    </p>
+  </div>
+  <figure class="hero-cover">
+    <img src="img/page-01-800.webp" srcset="img/page-01-800.webp 800w, img/page-01-1600.webp 1600w" sizes="(min-width: 60rem) 28rem, 80vw" width="800" height="1086" fetchpriority="high" alt="Front cover of the example book: Lisboa · Porto in white on a navy band, a photograph of a church tower against a blue sky, and the Chinese title 里斯本与波尔图 beneath.">
+    <figcaption>The front cover of the example book, as Tripnotes chose and set it.</figcaption>
+  </figure>
+</section>
+
+<section class="facts wrap" aria-label="The example in numbers">
+  <dl>
+    <div><dt>37 of 41</dt><dd>photographs printed, from two phones and a camera</dd></div>
+    <div><dt>11 of 11</dt><dd>voice memos printed, each beside its photograph</dd></div>
+    <div><dt>18</dt><dd>pages in four chapters, one for each day</dd></div>
+    <div><dt>≈ 1 min</dt><dd>to build on the CPU of an Apple M2 laptop, after a one-time 620 MB model download</dd></div>
+  </dl>
+</section>
+
+<section class="chapter" id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">I · The book</p>
+      <div>
+        <h2 id="book-title">Pages from the example</h2>
+        <p>The example trip covers four days in Lisbon and Porto. These are five of its nine spreads, exactly as <code>tripnotes example</code> renders them. The day titles come from a small story file. Tripnotes chose everything else: which photographs to print, their order and crops, the cover, the palette of each city and the place of every quote.</p>
+      </div>
+    </header>
+
+    <div class="viewer" data-viewer>
+      <div class="viewer-track" tabindex="0" role="region" aria-label="Five spreads from the example book. Scroll sideways or use the arrow keys.">
+        <figure class="slide">
+          <img src="img/spread-00-1200.webp" srcset="img/spread-00-1200.webp 1200w, img/spread-00-2400.webp 2400w" sizes="(min-width: 78rem) 72rem, 92vw" width="1200" height="814" loading="lazy" decoding="async" alt="The back and front cover. The back is plain wine red with the title Lisboa · Porto in a script face. The front has a navy band with the title and a tall photograph of a church tower against a blue sky.">
+          <figcaption><span class="folio">Cover</span> Back and front. The cover photograph was chosen for its colour, its portrait shape and its likeness to the rest of the trip. It was stored sideways, and the orientation model turned it upright.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/spread-01-1200.webp" srcset="img/spread-01-1200.webp 1200w, img/spread-01-2400.webp 2400w" sizes="(min-width: 78rem) 72rem, 92vw" width="1200" height="814" loading="lazy" decoding="async" alt="Pages 2 and 3. On the left, the Lisboa chapter title above a view down a street of red roofs. On the right, a seafood lunch in three photographs with a memo printed beneath.">
+          <figcaption><span class="folio">Pages 2–3</span> Chapter I, <span lang="zh-Hans">屋顶上的晚霞</span>, sunset glow over the rooftops. The lunch memo is printed under the seafood it describes.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/spread-02-1200.webp" srcset="img/spread-02-1200.webp 1200w, img/spread-02-2400.webp 2400w" sizes="(min-width: 78rem) 72rem, 92vw" width="1200" height="814" loading="lazy" decoding="async" alt="Pages 4 and 5. A navy page with a rooftop sunset over the river and two smaller photographs, the sunset memo at the top. On the right, a lit street of restaurant tables at night and a plate of grilled octopus, with the evening memo.">
+          <figcaption><span class="folio">Pages 4–5</span> A dark page, which the theme places at a regular interval, carries the sunset memo. The evening walk follows on the right.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/spread-06-1200.webp" srcset="img/spread-06-1200.webp 1200w, img/spread-06-2400.webp 2400w" sizes="(min-width: 78rem) 72rem, 92vw" width="1200" height="814" loading="lazy" decoding="async" alt="Pages 12 and 13. The Porto chapter title in red small capitals above two photographs of ceramic souvenirs. On the right, the iron arch bridge over the Douro and two views of the riverbank, with a memo under each page.">
+          <figcaption><span class="folio">Pages 12–13</span> Chapter III, <span lang="zh-Hans">杜罗河两岸</span>, both banks of the Douro. A new city gets a new palette, derived from its own photographs.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/spread-08-1200.webp" srcset="img/spread-08-1200.webp 1200w, img/spread-08-2400.webp 2400w" sizes="(min-width: 78rem) 72rem, 92vw" width="1200" height="814" loading="lazy" decoding="async" alt="Pages 16 and 17. The last chapter title above a church facade of blue tiles, a close-up of the tiles and a red bookshop staircase. On the right, three photographs of sunset over Porto, one with construction cranes.">
+          <figcaption><span class="folio">Pages 16–17</span> Chapter IV, <span lang="zh-Hans">最后一个黄昏</span>, the last dusk. The bookshop memo was spoken a quarter of an hour before its photograph and still found it.</figcaption>
+        </figure>
+      </div>
+      <div class="viewer-bar" hidden>
+        <p class="count" data-count aria-live="polite">1 / 5</p>
+        <div class="viewer-buttons">
+          <button type="button" class="icon-button" data-prev aria-label="Previous spread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="icon-button" data-next aria-label="Next spread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="aside-link"><a href="tripnotes-example-highlights.pdf" download>Download these five spreads as a PDF</a> (3.7 MB). <code>tripnotes example</code> builds the whole book.</p>
+  </div>
+</section>
+
+<section class="chapter" id="voice" aria-labelledby="voice-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">II · Voice</p>
+      <div>
+        <h2 id="voice-title">Words as they were spoken</h2>
+        <p>Voice memos give the book its words, never its sound. faster-whisper large-v3 transcribes each memo once. Neighbouring speech is joined, screened and paired with a photograph taken within 12 minutes. The printed characters must match the transcript exactly, so punctuation is the only thing Tripnotes adds.</p>
+      </div>
+    </header>
+
+    <div class="split">
+      <div class="memo">
+        <h3>A memo at the westernmost point of Europe</h3>
+        <div class="timeline" aria-hidden="true">
+          <div class="track">
+            <span style="--a: 0.81; --b: 4.57">1</span>
+            <span style="--a: 4.57; --b: 7.53">2</span>
+            <span style="--a: 7.53; --b: 11.52">3</span>
+            <span style="--a: 11.52; --b: 14.26">4</span>
+          </div>
+          <div class="ticks"><span style="--t: 0">0 s</span><span style="--t: 5">5 s</span><span style="--t: 10">10 s</span><span style="--t: 15">15 s</span></div>
+        </div>
+        <table class="segments">
+          <caption>The four segments the recogniser returned</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Time</th><th scope="col">Recognised segment</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>0.81–4.57 s</td><td lang="zh-Hans">这里就是欧洲大陆最西边的地方了</td></tr>
+            <tr><td>2</td><td>4.57–7.53 s</td><td lang="zh-Hans">再往前就只有大西洋</td></tr>
+            <tr><td>3</td><td>7.53–11.52 s</td><td lang="zh-Hans">红顶的灯塔站在草坡上</td></tr>
+            <tr><td>4</td><td>11.52–14.26 s</td><td lang="zh-Hans">风吹得眼睛都睁不开</td></tr>
+          </tbody>
+        </table>
+
+        <div class="steps" data-tabs>
+          <div class="tablist" role="tablist" aria-label="From segments to the printed line" hidden>
+            <button type="button" role="tab" id="step-1-tab" aria-controls="step-1" aria-selected="false">1 · As heard</button>
+            <button type="button" role="tab" id="step-2-tab" aria-controls="step-2" aria-selected="false">2 · Pauses marked</button>
+            <button type="button" role="tab" id="step-3-tab" aria-controls="step-3" aria-selected="true">3 · As printed</button>
+          </div>
+          <div class="panel" role="tabpanel" id="step-1" aria-labelledby="step-1-tab">
+            <h4 class="panel-title">1 · As heard</h4>
+            <p class="zh" lang="zh-Hans">这里就是欧洲大陆最西边的地方了<span class="pause"><span class="sr">(pause)</span></span>再往前就只有大西洋<span class="pause"><span class="sr">(pause)</span></span>红顶的灯塔站在草坡上<span class="pause"><span class="sr">(pause)</span></span>风吹得眼睛都睁不开</p>
+            <p class="step-note">Four segments with their timings and no punctuation. The rules mark each pause.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="step-2" aria-labelledby="step-2-tab">
+            <h4 class="panel-title">2 · Pauses marked</h4>
+            <p class="zh" lang="zh-Hans">这里就是欧洲大陆最西边的地方了<mark>，</mark>再往前就只有大西洋<mark>，</mark>红顶的灯塔站在草坡上<mark>，</mark>风吹得眼睛都睁不开<mark>。</mark></p>
+            <p class="step-note">Every pause between segments receives a mark. Without a punctuation model the mark is a comma, and the last one becomes a full stop.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="step-3" aria-labelledby="step-3-tab">
+            <h4 class="panel-title">3 · As printed</h4>
+            <p class="zh" lang="zh-Hans">这里就是欧洲大陆最西边的地方了，再往前<mark>，</mark>就只有大西洋，红顶的灯塔站在草坡上，风吹得眼睛都睁不开。</p>
+            <p class="step-note">The CT-Transformer model chooses each mark and may add one inside a segment. Here it adds a comma after <span lang="zh-Hans">再往前</span>, “further on”. A final check confirms that the characters still match the transcript.</p>
+          </div>
+        </div>
+        <p class="translation">This is the westernmost point of mainland Europe. Further on, there is only the Atlantic. The red-roofed lighthouse stands on the grassy slope, and the wind makes it hard to keep your eyes open.</p>
+      </div>
+      <figure class="page-figure">
+        <img src="img/page-08-800.webp" srcset="img/page-08-800.webp 800w, img/page-08-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 88vw" width="800" height="1086" loading="lazy" decoding="async" alt="Page 8 of the book: the memo printed in Chinese above two photographs, a red-roofed lighthouse on a grassy slope and the cliffs above the sea.">
+        <figcaption><span class="folio">Page 8</span> The lighthouse was photographed four minutes after the memo, inside the 12-minute window, so the memo is printed with it.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split reverse">
+      <div class="memo">
+        <h3>When the words come first</h3>
+        <p>At lunch the next memo mentions grilled fish. The fish was photographed 14 minutes later, outside the window. With the optional CLIP model, Tripnotes compares each photograph with 39 short descriptions of travel subjects. Photograph 18 matched “a platter of seafood with prawns clams and fish” best, and the memo names fish, so the memo found its page. The photograph may come up to an hour after the memo or earlier that day, and must fall in the time of day the words imply, here lunchtime.</p>
+        <blockquote>
+          <p class="zh" lang="zh-Hans">午饭在悬崖边上的小餐厅吃，窗外就是海，烤鱼只放了盐和橄榄油，配一杯热红茶，晒着太阳特别舒服，你冷不冷？</p>
+          <p class="translation">Lunch at a small restaurant on the edge of the cliff, with the sea right outside the window. The grilled fish had only salt and olive oil, with a cup of hot black tea. Sitting in the sun is lovely. Aren’t you cold?</p>
+        </blockquote>
+        <dl class="data">
+          <div><dt>Memo</dt><dd>14:52:00</dd></div>
+          <div><dt>Photograph 18</dt><dd>15:05:52, 831 s later</dd></div>
+          <div><dt>CLIP similarity</dt><dd>0.272, threshold 0.235</dd></div>
+          <div><dt>Keyword</dt><dd><span lang="zh-Hans">鱼</span>, fish</dd></div>
+        </dl>
+      </div>
+      <figure class="page-figure">
+        <img src="img/page-09-800.webp" srcset="img/page-09-800.webp 800w, img/page-09-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 88vw" width="800" height="1086" loading="lazy" decoding="async" alt="Page 9 of the book: a top-down photograph of grilled fish and side dishes, two photographs of a glass of tea, and the lunch memo printed beneath.">
+        <figcaption><span class="folio">Page 9</span> The memo printed with photograph 18, top left, and the tea that followed.</figcaption>
+      </figure>
+    </div>
+
+    <p class="notice"><strong>About these memos.</strong> The memos in the example are illustrative. Their text was written for the example and voiced by Kokoro-82M, an open speech synthesiser. faster-whisper transcribed them like any other recording, and the transcripts were not edited.</p>
+  </div>
+</section>
+
+<section class="chapter" id="curation" aria-labelledby="curation-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">III · Curation</p>
+      <div>
+        <h2 id="curation-title">One frame for each moment</h2>
+        <p>People photograph the same view twice. Tripnotes groups frames into scenes, starting a new one after a 25-minute gap or a 320 m move, and then compares neighbours. One of its rules: two frames show the same view when they were taken at most 90 s apart in the same scene, their DINOv2-small cosine similarity is at least 0.93, their mean pixel difference on 48 × 48 thumbnails is under 40, their proportions match and people cover less than 1.5% of each. Other rules use dHash, SIFT matching with a RANSAC homography and optical flow. Each group keeps one frame, chosen for sharpness and exposure.</p>
+      </div>
+    </header>
+
+    <div class="pairs">
+      <figure class="pair">
+        <div class="pair-images">
+          <div><img src="img/photo-16-480.webp" srcset="img/photo-16-480.webp 480w, img/photo-16-960.webp 960w" sizes="(min-width: 60rem) 26rem, 45vw" width="480" height="320" loading="lazy" decoding="async" alt="Rocky cliffs and sea stacks along the coast, with a wooden fence in the foreground."><span class="verdict kept">Printed</span></div>
+          <div><img src="img/photo-17-480.webp" srcset="img/photo-17-480.webp 480w, img/photo-17-960.webp 960w" sizes="(min-width: 60rem) 26rem, 45vw" width="480" height="320" loading="lazy" decoding="async" alt="The same cliffs from a little further left, without the fence."><span class="verdict">Set aside</span></div>
+        </div>
+        <figcaption>
+          <h3>The cliffs</h3>
+          <dl class="data">
+            <div><dt>Apart</dt><dd>78 s</dd></div>
+            <div><dt>Cosine</dt><dd>0.933</dd></div>
+            <div><dt>Pixel difference</dt><dd>35.8</dd></div>
+          </dl>
+          <p>Same view. Photograph 16 is printed.</p>
+        </figcaption>
+      </figure>
+      <figure class="pair">
+        <div class="pair-images">
+          <div><img src="img/photo-26-480.webp" srcset="img/photo-26-480.webp 480w, img/photo-26-960.webp 960w" sizes="(min-width: 60rem) 26rem, 45vw" width="480" height="320" loading="lazy" decoding="async" alt="The sun setting into the sea, with dark rocks at the lower left."><span class="verdict kept">Printed</span></div>
+          <div><img src="img/photo-27-480.webp" srcset="img/photo-27-480.webp 480w, img/photo-27-960.webp 960w" sizes="(min-width: 60rem) 26rem, 45vw" width="480" height="320" loading="lazy" decoding="async" alt="The same sunset half a minute later, framed with more sky."><span class="verdict">Set aside</span></div>
+        </div>
+        <figcaption>
+          <h3>The sunset</h3>
+          <dl class="data">
+            <div><dt>Apart</dt><dd>30 s</dd></div>
+            <div><dt>Cosine</dt><dd>0.957</dd></div>
+            <div><dt>Pixel difference</dt><dd>32.2</dd></div>
+          </dl>
+          <p>Same view. Photograph 26 is printed.</p>
+        </figcaption>
+      </figure>
+      <figure class="pair">
+        <div class="pair-images">
+          <div><img src="img/photo-19-480.webp" srcset="img/photo-19-480.webp 480w, img/photo-19-960.webp 960w" sizes="(min-width: 60rem) 26rem, 45vw" width="480" height="320" loading="lazy" decoding="async" alt="A glass of tea on a saucer by a window, seen from the side."><span class="verdict kept">Printed</span></div>
+          <div><img src="img/photo-20-480.webp" srcset="img/photo-20-480.webp 480w, img/photo-20-960.webp 960w" sizes="(min-width: 60rem) 26rem, 45vw" width="480" height="320" loading="lazy" decoding="async" alt="The same glass from closer and higher, with a sugar packet on the saucer."><span class="verdict kept">Printed</span></div>
+        </div>
+        <figcaption>
+          <h3>The tea</h3>
+          <dl class="data">
+            <div><dt>Apart</dt><dd>40 s</dd></div>
+            <div><dt>Cosine</dt><dd>0.900</dd></div>
+            <div><dt>Pixel difference</dt><dd>84.8</dd></div>
+          </dl>
+          <p>Two views. The second frame is a new composition, so both are printed.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="screenshot">
+      <img src="img/photo-07-480.webp" srcset="img/photo-07-480.webp 480w, img/photo-07-960.webp 664w" sizes="11rem" width="480" height="1041" loading="lazy" decoding="async" alt="A phone screenshot of a to-do list for Lisbon in Chinese, drawn for the example.">
+      <div>
+        <h3>And a screenshot</h3>
+        <p>A PNG with no camera in its metadata and a phone screen’s proportions, between 1.7 and 2.35, is set aside as a reserve under <span lang="zh-Hans">手机截图</span>, phone screenshots. It is printed only if the story file asks for it. This one was drawn for the example.</p>
+        <p>In all, three frames of the example were set aside as near-duplicates and one as a screenshot. Two of the near-duplicates are shown above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="development" aria-labelledby="development-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">IV · Development</p>
+      <div>
+        <h2 id="development-title">Levelled, then developed</h2>
+        <p>Every original is re-read and developed for print. OpenCV’s line segment detector finds lines within 11° of vertical, and they vote on two numbers: how far the camera rolled, and how much the verticals converge across the frame. Small errors are left alone, and so are large ones, which are probably intended: a roll under 0.38° or over 4.6° stays as shot, as does a convergence under 1.6°. No correction may cut into a person. A tone curve, local contrast and a gentle vibrance step follow, estimated for each photograph with reference to its scene.</p>
+      </div>
+    </header>
+
+    <figure class="compare-figure">
+      <div class="compare" data-compare>
+        <img class="before" src="img/before-1000.webp" srcset="img/before-1000.webp 1000w, img/before-1600.webp 1600w" sizes="(min-width: 78rem) 72rem, 92vw" width="1000" height="750" loading="lazy" decoding="async" alt="Photograph 1 as shot: a Lisbon street seen from a window, slightly tilted, with converging verticals.">
+        <img class="after" src="img/after-1000.webp" srcset="img/after-1000.webp 1000w, img/after-1600.webp 1600w" sizes="(min-width: 78rem) 72rem, 92vw" width="1000" height="750" loading="lazy" decoding="async" alt="Photograph 1 as printed: levelled, with the edges of the buildings vertical.">
+        <span class="compare-label left" aria-hidden="true">As shot</span>
+        <span class="compare-label right" aria-hidden="true">As printed</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Divide the photograph between as shot, on the left, and as printed, on the right" hidden>
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span>
+      </div>
+      <figcaption>
+        <dl class="data">
+          <div><dt>Roll</dt><dd>1.70°</dd></div>
+          <div><dt>Convergence</dt><dd>1.84°</dd></div>
+          <div><dt>Enlarged</dt><dd>by a factor of 1.055</dd></div>
+        </dl>
+        <p>Photograph 1 of the example. Both errors were above their thresholds, so the frame was levelled and its verticals straightened, then enlarged just enough to fill its frame again. Drag the line, or use the arrow keys, to compare.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="design" aria-labelledby="design-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">V · Design</p>
+      <div>
+        <h2 id="design-title">One book, five designs</h2>
+        <p>A theme sets five colours, the cover, the heading style and how often a dark page appears. The example uses the automatic theme. Here is the same book in each theme, with the same photographs on the same pages.</p>
+      </div>
+    </header>
+
+    <div class="themes" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Themes" hidden>
+        <button type="button" role="tab" id="theme-auto-tab" aria-controls="theme-auto" aria-selected="true">Automatic</button>
+        <button type="button" role="tab" id="theme-catalogue-tab" aria-controls="theme-catalogue" aria-selected="false">Catalogue</button>
+        <button type="button" role="tab" id="theme-lisboa-tab" aria-controls="theme-lisboa" aria-selected="false">Lisboa</button>
+        <button type="button" role="tab" id="theme-porto-tab" aria-controls="theme-porto" aria-selected="false">Porto</button>
+        <button type="button" role="tab" id="theme-sevilla-tab" aria-controls="theme-sevilla" aria-selected="false">Sevilla</button>
+      </div>
+
+      <div class="panel theme" role="tabpanel" id="theme-auto" aria-labelledby="theme-auto-tab">
+        <h3 class="panel-title">Automatic</h3>
+        <div class="theme-pages">
+          <img src="img/theme-auto-cover.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Back and front cover in the automatic theme: wine red back, navy band on the front.">
+          <img src="img/theme-auto-opener.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Pages 12 and 13 in the automatic theme: blush paper and red small-capital headings for Porto.">
+        </div>
+        <div class="theme-text">
+          <p>Derived for each city from its photographs. A saturation-weighted hue histogram and the CLIP subjects choose one hue and a layout. Lisbon’s coastline gives blue and the coast cover. Porto’s river and bridges give wine red and small capitals.</p>
+          <div class="palettes">
+            <p class="palette-name">Lisboa</p>
+            <ul class="palette" aria-label="Lisboa palette">
+              <li><span style="background:#f3f9fc"></span>paper #f3f9fc</li><li><span style="background:#1d282e"></span>ink #1d282e</li><li><span style="background:#1b587d"></span>accent #1b587d</li><li><span style="background:#16394e"></span>dark #16394e</li><li><span style="background:#fae3af"></span>foil #fae3af</li>
+            </ul>
+            <p class="palette-name">Porto</p>
+            <ul class="palette" aria-label="Porto palette">
+              <li><span style="background:#fcf3f4"></span>paper #fcf3f4</li><li><span style="background:#2e1d1f"></span>ink #2e1d1f</li><li><span style="background:#7d1b28"></span>accent #7d1b28</li><li><span style="background:#4e161d"></span>dark #4e161d</li><li><span style="background:#fae3af"></span>foil #fae3af</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel theme" role="tabpanel" id="theme-catalogue" aria-labelledby="theme-catalogue-tab">
+        <h3 class="panel-title">Catalogue</h3>
+        <div class="theme-pages">
+          <img src="img/theme-catalogue-cover.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Back and front cover in the Catalogue theme: a near-black back and a front of warm paper with the title in brown.">
+          <img src="img/theme-catalogue-opener.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Pages 12 and 13 in the Catalogue theme: warm paper and an italic heading.">
+        </div>
+        <div class="theme-text">
+          <p>Warm paper, a classic cover and italic headings.</p>
+          <ul class="palette" aria-label="Catalogue palette">
+            <li><span style="background:#fbf9f3"></span>paper #fbf9f3</li><li><span style="background:#211f1b"></span>ink #211f1b</li><li><span style="background:#873822"></span>accent #873822</li><li><span style="background:#271f1b"></span>dark #271f1b</li><li><span style="background:#edd1b1"></span>foil #edd1b1</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel theme" role="tabpanel" id="theme-lisboa" aria-labelledby="theme-lisboa-tab">
+        <h3 class="panel-title">Lisboa</h3>
+        <div class="theme-pages">
+          <img src="img/theme-lisboa-cover.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Back and front cover in the Lisboa theme: a deep blue back and a blue band on the front.">
+          <img src="img/theme-lisboa-opener.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Pages 12 and 13 in the Lisboa theme: cool paper and a blue roman heading.">
+        </div>
+        <div class="theme-text">
+          <p>Cool paper, deep blue, the coast cover and roman headings.</p>
+          <ul class="palette" aria-label="Lisboa preset palette">
+            <li><span style="background:#f4f8f9"></span>paper #f4f8f9</li><li><span style="background:#172f49"></span>ink #172f49</li><li><span style="background:#154d99"></span>accent #154d99</li><li><span style="background:#103e79"></span>dark #103e79</li><li><span style="background:#f4dba2"></span>foil #f4dba2</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel theme" role="tabpanel" id="theme-porto" aria-labelledby="theme-porto-tab">
+        <h3 class="panel-title">Porto</h3>
+        <div class="theme-pages">
+          <img src="img/theme-porto-cover.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Back and front cover in the Porto theme: both sides deep plum, with the cover photograph framed on the front.">
+          <img src="img/theme-porto-opener.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Pages 12 and 13 in the Porto theme: warm paper and a small-capital heading in wine red.">
+        </div>
+        <div class="theme-text">
+          <p>Plum and wine red, the cellar cover and small capitals.</p>
+          <ul class="palette" aria-label="Porto preset palette">
+            <li><span style="background:#faf6f0"></span>paper #faf6f0</li><li><span style="background:#302325"></span>ink #302325</li><li><span style="background:#7b2344"></span>accent #7b2344</li><li><span style="background:#421c32"></span>dark #421c32</li><li><span style="background:#f1c584"></span>foil #f1c584</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel theme" role="tabpanel" id="theme-sevilla" aria-labelledby="theme-sevilla-tab">
+        <h3 class="panel-title">Sevilla</h3>
+        <div class="theme-pages">
+          <img src="img/theme-sevilla-cover.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Back and front cover in the Sevilla theme: both sides deep terracotta, with the cover photograph on the front.">
+          <img src="img/theme-sevilla-opener.webp" width="1200" height="815" loading="lazy" decoding="async" alt="Pages 12 and 13 in the Sevilla theme: sand-coloured paper and an italic heading in terracotta.">
+        </div>
+        <div class="theme-text">
+          <p>Sand and terracotta, the arch cover and italic headings.</p>
+          <ul class="palette" aria-label="Sevilla palette">
+            <li><span style="background:#fcf6e9"></span>paper #fcf6e9</li><li><span style="background:#37271e"></span>ink #37271e</li><li><span style="background:#952f19"></span>accent #952f19</li><li><span style="background:#53211a"></span>dark #53211a</li><li><span style="background:#f2c579"></span>foil #f2c579</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="aside-link">Each theme passes a contrast check before anything is drawn: ink and dark on paper at 4.5:1 or more, accent on paper and foil on dark at 3:1 or more.</p>
+  </div>
+</section>
+
+<section class="chapter" id="workflow" aria-labelledby="workflow-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">VI · Workflow</p>
+      <div>
+        <h2 id="workflow-title">Every step, every threshold</h2>
+        <p>The whole pipeline, from import to the final checks, with the thresholds the code uses. It is an editable draw.io diagram, kept in English and Chinese.</p>
+      </div>
+    </header>
+    <figure class="workflow">
+      <a href="workflow.en.svg"><img src="workflow.en.svg" width="5043" height="3837" loading="lazy" decoding="async" alt="The Tripnotes workflow diagram: import, orientation and features, scenes and bursts, words, punctuation, development, layout and checks, each with its thresholds. Opens at full size."></a>
+      <figcaption><a href="workflow.en.svg">Open at full size</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/docs/workflow.en.drawio">draw.io source</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/docs/workflow.zh-CN.svg" lang="zh-Hans">中文版</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">VII · Status</p>
+      <div>
+        <h2 id="status-title">What it does, and what it does not</h2>
+        <p>Version 0.1.0. The left column is implemented and tested. Continuous integration builds the example book, with every model, on each change.</p>
+      </div>
+    </header>
+    <div class="status">
+      <div>
+        <h3>Implemented</h3>
+        <ul>
+          <li>Import from several phones and cameras, with their clocks merged and a reset camera clock dated from neighbouring frames</li>
+          <li>Orientation, levelling, keystone correction and development for print</li>
+          <li>Scenes, bursts, near-duplicates and screenshots</li>
+          <li>Transcription, screening, punctuation and placement of voice memos</li>
+          <li>Layout in four preset themes or a palette derived for each city</li>
+          <li>Single pages for print, and facing spreads with bookmarks for reading</li>
+          <li>Review pages to swap, skip or rotate photographs and choose the cover</li>
+          <li>Repeatable projects, partial proofs, and checks that stop the build on any error</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not implemented</h3>
+        <dl>
+          <dt>Printing</dt><dd>Bleed, spine and CMYK conversion follow each printer’s specification and must still be added.</dd>
+          <dt>Languages</dt><dd>Speech handling is tuned for Mandarin Chinese. Books without memos work for any trip.</dd>
+          <dt>Video</dt><dd>Clips are ignored.</dd>
+          <dt>Judgement</dt><dd>Automatic matching can pair a memo with the wrong meal. Read the proofs before printing.</dd>
+          <dt>Interface</dt><dd>There is no mobile or desktop app. Review happens in local HTML pages, and editing in the story file.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="run" aria-labelledby="run-title">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="number">VIII · Try it</p>
+      <div>
+        <h2 id="run-title">Build the example book</h2>
+        <p>You need Python 3.10, 3.11 or 3.12 on macOS or Linux, and curl.</p>
+      </div>
+    </header>
+    <div class="code indent">
+      <div class="code-bar"><span>Shell</span><button type="button" class="copy" data-copy="commands" hidden>Copy</button></div>
+      <pre id="commands"><code>git clone https://github.com/yueli901/TripNotes.git
+cd TripNotes
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[punctuation]"
+tripnotes example</code></pre>
+      <p class="copy-status sr" aria-live="polite"></p>
+    </div>
+    <div class="run-notes indent">
+      <p>The first run downloads about 620 MB of models into <code>~/.cache/tripnotes/models</code> and checks each file against a pinned SHA-256. The book lands in <code>output/lisboa-porto/</code>: <code>album.pdf</code> for print, <code>spreads.pdf</code> for reading, and two HTML pages for review.</p>
+      <p><code>tripnotes example --lite</code> downloads nothing and builds the same trip in about ten seconds, with heuristics in place of the models.</p>
+      <p class="links"><a href="https://github.com/yueli901/TripNotes#readme">README</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/README.zh-CN.md" lang="zh-Hans">中文说明</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/THIRD_PARTY_NOTICES.md">Models and licences</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon wrap">
+  <p><strong>About the example material.</strong> The photographs come from the author’s own trip and were chosen for places, food and details. Each was re-encoded from its pixels with all metadata removed: no GPS, no thumbnail, no colour profile, and capture times moved by a fixed offset. The few people in frame are seen from behind or from far away, and the one face near the camera is covered by a cartoon sticker drawn into the pixels. The memos are illustrative, and the screenshot was drawn for the example.</p>
+  <p>Code: MIT. Example photographs, memos and transcripts: CC BY-NC 4.0. Fonts: SIL Open Font License.</p>
+  <p>Made by <a href="/">Yue Li</a> · <a href="/projects/">Code &amp; Demos</a></p>
+</footer>
+</body>
+</html>
