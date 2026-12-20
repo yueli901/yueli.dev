@@ -111,6 +111,7 @@ const cv = defineCollection({
             institution: z.string(),
             period: z.string(),
             description: z.string(),
+            logo: z.string().optional(),
         })).optional(),
         education: z.array(z.object({
             degree: z.string(),
@@ -118,6 +119,7 @@ const cv = defineCollection({
             period: z.string(),
             thesis: z.string().optional(),
             description: z.string().optional(),
+            logo: z.string().optional(),
         })).optional(),
     }),
 });
