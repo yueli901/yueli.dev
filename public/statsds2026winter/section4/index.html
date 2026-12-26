@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Section 4 · Fitting a line from scratch</title>
+  <meta name="theme-color" content="#8C0028">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="dist/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/theme-cambridge.css">
+  <link rel="stylesheet" href="css/course.css">
+
+  <!-- talk metadata: shown in the footline -->
+  <script>
+    window.TALK = {author:"Yue Li", institution:"Statistics and Data Science", title:"Statistics and Data Science · Section 4", date:"27 Dec 2026"};
+  </script>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<!-- ===== TITLE ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Fitting a line <br>from scratch</h1></span>
+    <p class="subtitle">Section 4 · Introduction to Statistics and Data Science</p>
+    <p class="byline"><strong>Yue Li</strong><br><span class="affil">Group 5 · Winter 2026</span><br><span class="affil">Sunday 27 December 2026 · 19:30 Beijing time</span></p>
+  </section>
+
+  <section>
+    <h2>Today</h2>
+    <ul class="agenda nine">
+      <li><span class="num">1</span><span class="t">A line through points</span><span class="d">Data, a line, and how far each point misses it</span></li>
+      <li><span class="num">2</span><span class="t">The loss</span><span class="d">One number that scores a line</span></li>
+      <li><span class="num">3</span><span class="t">Derivatives</span><span class="d">Slopes, three rules, two variables</span></li>
+      <li><span class="num">4</span><span class="t">Solve</span><span class="d">The best intercept and slope, by hand</span></li>
+      <li><span class="num">5</span><span class="t">Literature search</span><span class="d">Search with ChatGPT, then check every paper</span></li>
+    </ul>
+  </section>
+</section>
+
+<!-- ===== PART 1: A LINE THROUGH POINTS ===== -->
+<section data-section="A line through points">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 1</div><h2>A line through points</h2></section>
+
+  <section>
+    <h2>All we have is pairs of numbers</h2>
+    <div class="cols">
+      <div style="flex:0 0 42%">
+        <div class="formula">$$(x_1, y_1),\ (x_2, y_2),\ \dots,\ (x_n, y_n)$$</div>
+        <p class="small">Each pair is one observation, an $x$ and the $y$ that goes with it. No context and no units, just numbers.</p>
+        <p class="cmd-lab mt">Our example, with $n = 5$</p>
+        <table class="tbl pairs"><tbody><tr><td>$x_i$</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>$y_i$</td><td>2</td><td>4</td><td>5</td><td>4</td><td>5</td></tr></tbody></table>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="The five example points" xmlns="http://www.w3.org/2000/svg"><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="62.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="138.3" y1="40" x2="138.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="138.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="214.7" y1="40" x2="214.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="214.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">2</text><line x1="291.0" y1="40" x2="291.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="291.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">3</text><line x1="367.3" y1="40" x2="367.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="367.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">4</text><line x1="443.7" y1="40" x2="443.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="443.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">5</text><line x1="520.0" y1="40" x2="520.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="520.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="300.6" x2="520" y2="300.6" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="305.6" text-anchor="end" font-size="16" fill="#5b6b7a">1</text><line x1="62" y1="257.1" x2="520" y2="257.1" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="262.1" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="213.7" x2="520" y2="213.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="218.7" text-anchor="end" font-size="16" fill="#5b6b7a">3</text><line x1="62" y1="170.3" x2="520" y2="170.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="175.3" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="126.9" x2="520" y2="126.9" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="131.9" text-anchor="end" font-size="16" fill="#5b6b7a">5</text><line x1="62" y1="83.4" x2="520" y2="83.4" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="88.4" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">7</text><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">x</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">y</tspan></text><circle cx="138.3" cy="257.1" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(1, 2)</title></circle><circle cx="214.7" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(2, 4)</title></circle><circle cx="291.0" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(3, 5)</title></circle><circle cx="367.3" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(4, 4)</title></circle><circle cx="443.7" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(5, 5)</title></circle></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A line needs two numbers</h2>
+    <div class="cols">
+      <div style="flex:0 0 44%">
+        <div class="formula">$$\hat{y} = \beta_0 + \beta_1 x$$</div>
+        <div class="rows fn">
+          <div class="row c-crim"><span class="lab">$\beta_0$</span><span class="txt"><b>Intercept.</b> The height of the line at $x = 0$</span></div>
+          <div class="row c-grey"><span class="lab">$\beta_1$</span><span class="txt"><b>Slope.</b> How much the line rises when $x$ grows by 1</span></div>
+          <div class="row c-mag"><span class="lab">$\hat{y}$</span><span class="txt"><b>"y hat".</b> The line's value at $x$, its guess for $y$</span></div>
+        </div>
+        <p class="small mt">$\beta$ is the Greek letter beta. Choosing a line means choosing $\beta_0$ and $\beta_1$.</p>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="A line with its intercept and its slope" xmlns="http://www.w3.org/2000/svg"><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="62.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="138.3" y1="40" x2="138.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="138.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="214.7" y1="40" x2="214.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="214.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">2</text><line x1="291.0" y1="40" x2="291.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="291.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">3</text><line x1="367.3" y1="40" x2="367.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="367.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">4</text><line x1="443.7" y1="40" x2="443.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="443.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">5</text><line x1="520.0" y1="40" x2="520.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="520.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="300.6" x2="520" y2="300.6" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="305.6" text-anchor="end" font-size="16" fill="#5b6b7a">1</text><line x1="62" y1="257.1" x2="520" y2="257.1" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="262.1" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="213.7" x2="520" y2="213.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="218.7" text-anchor="end" font-size="16" fill="#5b6b7a">3</text><line x1="62" y1="170.3" x2="520" y2="170.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="175.3" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="126.9" x2="520" y2="126.9" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="131.9" text-anchor="end" font-size="16" fill="#5b6b7a">5</text><line x1="62" y1="83.4" x2="520" y2="83.4" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="88.4" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">7</text><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">x</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">y</tspan></text><line x1="62.0" y1="300.6" x2="443.7" y2="40.0" stroke="#1e2b38" stroke-width="2.5" stroke-linecap="round"/><line x1="214.7" y1="196.3" x2="291.0" y2="196.3" stroke="#5b6b7a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="291.0" y1="196.3" x2="291.0" y2="144.2" stroke="#5b6b7a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><text x="252.8" y="220.3" text-anchor="middle" font-size="19" font-weight="normal" fill="#1e2b38">1</text><text x="303.0" y="177.3" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38"><tspan font-style="italic">β</tspan><tspan dy="5" font-size="14">1</tspan></text><circle cx="62.0" cy="300.6" r="6.5" fill="#B5123A" stroke="#fff" stroke-width="2.5"><title>The intercept, where x = 0</title></circle><text x="76.0" y="326.6" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38"><tspan font-style="italic">β</tspan><tspan dy="5" font-size="14">0</tspan></text><text x="92.5" y="70.4" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38"><tspan font-style="italic">ŷ</tspan> = <tspan font-style="italic">β</tspan><tspan dy="5" font-size="14">0</tspan><tspan dy="-5"> </tspan>+ <tspan font-style="italic">β</tspan><tspan dy="5" font-size="14">1</tspan><tspan font-style="italic" dy="-5">x</tspan></text></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Many lines, one cloud of points</h2>
+    <div class="cols">
+      <div style="flex:0 0 40%">
+        <p class="bigq">Which line fits best?</p>
+        <div class="rows fn">
+          <div class="row c-gold"><span class="lab">A</span><span class="txt">$\hat{y} = 4$</span></div>
+          <div class="row c-mid"><span class="lab">B</span><span class="txt">$\hat{y} = 1 + x$</span></div>
+          <div class="row c-crim"><span class="lab">C</span><span class="txt">$\hat{y} = 2.2 + 0.6x$</span></div>
+        </div>
+        <p class="small mt">To choose, we need a rule that gives every line a score.</p>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="Three lines through the five points" xmlns="http://www.w3.org/2000/svg"><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="62.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="138.3" y1="40" x2="138.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="138.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="214.7" y1="40" x2="214.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="214.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">2</text><line x1="291.0" y1="40" x2="291.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="291.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">3</text><line x1="367.3" y1="40" x2="367.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="367.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">4</text><line x1="443.7" y1="40" x2="443.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="443.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">5</text><line x1="520.0" y1="40" x2="520.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="520.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="300.6" x2="520" y2="300.6" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="305.6" text-anchor="end" font-size="16" fill="#5b6b7a">1</text><line x1="62" y1="257.1" x2="520" y2="257.1" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="262.1" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="213.7" x2="520" y2="213.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="218.7" text-anchor="end" font-size="16" fill="#5b6b7a">3</text><line x1="62" y1="170.3" x2="520" y2="170.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="175.3" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="126.9" x2="520" y2="126.9" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="131.9" text-anchor="end" font-size="16" fill="#5b6b7a">5</text><line x1="62" y1="83.4" x2="520" y2="83.4" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="88.4" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">7</text><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">x</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">y</tspan></text><line x1="100.2" y1="170.3" x2="481.8" y2="170.3" stroke="#B48C3C" stroke-width="2.5" stroke-linecap="round"/><text x="491.8" y="177.3" text-anchor="start" font-size="19" font-weight="bold" fill="#1e2b38">A</text><line x1="100.2" y1="278.9" x2="481.8" y2="61.7" stroke="#4682B4" stroke-width="2.5" stroke-linecap="round"/><text x="491.8" y="68.7" text-anchor="start" font-size="19" font-weight="bold" fill="#1e2b38">B</text><line x1="100.2" y1="235.4" x2="481.8" y2="105.1" stroke="#B5123A" stroke-width="2.5" stroke-linecap="round"/><text x="491.8" y="112.1" text-anchor="start" font-size="19" font-weight="bold" fill="#1e2b38">C</text><circle cx="138.3" cy="257.1" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(1, 2)</title></circle><circle cx="214.7" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(2, 4)</title></circle><circle cx="291.0" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(3, 5)</title></circle><circle cx="367.3" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(4, 4)</title></circle><circle cx="443.7" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(5, 5)</title></circle></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Each point's miss is its residual</h2>
+    <div class="cols">
+      <div style="flex:0 0 44%">
+        <div class="formula">$$e_i = y_i - \hat{y}_i = y_i - \beta_0 - \beta_1 x_i$$</div>
+        <p class="small">The vertical gap between point $i$ and the line. A point above the line has $e_i &gt; 0$, a point below it has $e_i &lt; 0$, and a point on it has $e_i = 0$.</p>
+        <p class="note small mt">Line B, $\hat{y} = 1 + x$, misses the five points by $0,\ 1,\ 1,\ -1$ and $-1$.</p>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="Line B and the vertical miss at each point" xmlns="http://www.w3.org/2000/svg"><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="62.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="138.3" y1="40" x2="138.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="138.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="214.7" y1="40" x2="214.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="214.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">2</text><line x1="291.0" y1="40" x2="291.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="291.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">3</text><line x1="367.3" y1="40" x2="367.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="367.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">4</text><line x1="443.7" y1="40" x2="443.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="443.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">5</text><line x1="520.0" y1="40" x2="520.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="520.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="300.6" x2="520" y2="300.6" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="305.6" text-anchor="end" font-size="16" fill="#5b6b7a">1</text><line x1="62" y1="257.1" x2="520" y2="257.1" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="262.1" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="213.7" x2="520" y2="213.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="218.7" text-anchor="end" font-size="16" fill="#5b6b7a">3</text><line x1="62" y1="170.3" x2="520" y2="170.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="175.3" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="126.9" x2="520" y2="126.9" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="131.9" text-anchor="end" font-size="16" fill="#5b6b7a">5</text><line x1="62" y1="83.4" x2="520" y2="83.4" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="88.4" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">7</text><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">x</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">y</tspan></text><line x1="100.2" y1="278.9" x2="481.8" y2="61.7" stroke="#4682B4" stroke-width="2.5" stroke-linecap="round"/><line x1="138.3" y1="257.1" x2="138.3" y2="257.1" stroke="#4682B4" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="214.7" y1="170.3" x2="214.7" y2="213.7" stroke="#4682B4" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="291.0" y1="126.9" x2="291.0" y2="170.3" stroke="#4682B4" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="367.3" y1="170.3" x2="367.3" y2="126.9" stroke="#4682B4" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="443.7" y1="126.9" x2="443.7" y2="83.4" stroke="#4682B4" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><text x="205.5" y="199.0" text-anchor="end" font-size="19" font-weight="normal" fill="#1e2b38"><tspan font-style="italic">e</tspan><tspan dy="5" font-size="14">2</tspan><tspan dy="-5"> </tspan>= 1</text><text x="376.5" y="155.6" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38"><tspan font-style="italic">e</tspan><tspan dy="5" font-size="14">4</tspan><tspan dy="-5"> </tspan>= −1</text><text x="491.8" y="68.7" text-anchor="start" font-size="19" font-weight="bold" fill="#1e2b38">B</text><circle cx="138.3" cy="257.1" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(1, 2)</title></circle><circle cx="214.7" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(2, 4)</title></circle><circle cx="291.0" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(3, 5)</title></circle><circle cx="367.3" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(4, 4)</title></circle><circle cx="443.7" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(5, 5)</title></circle></svg></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 2: THE LOSS ===== -->
+<section data-section="The loss">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 2</div><h2>The loss</h2></section>
+
+  <section>
+    <h2>Adding up the misses fails</h2>
+    <table class="tbl lines"><thead><tr><th>Line</th><th>Equation</th><th>Misses $e_1$ to $e_5$</th><th>Sum</th></tr></thead><tbody><tr><td>A</td><td>$\hat y = 4$</td><td>−2, 0, 1, 0, 1</td><td>0</td></tr><tr><td>B</td><td>$\hat y = 1 + x$</td><td>0, 1, 1, −1, −1</td><td>0</td></tr><tr><td>C</td><td>$\hat y = 2.2 + 0.6x$</td><td>−0.8, 0.6, 1, −0.6, −0.2</td><td>0</td></tr></tbody></table>
+    <p class="alert small mt"><strong>All three lines score zero.</strong> Misses above a line cancel misses below it.</p>
+    <p class="note small mt">All three lines pass through $(\bar{x}, \bar{y}) = (3, 4)$, the point of the two means. Every line through that point scores zero.</p>
+  </section>
+
+  <section>
+    <h2>Square each miss, then add</h2>
+    <div class="formula">$$L(\beta_0, \beta_1) = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} \left(y_i - \beta_0 - \beta_1 x_i\right)^2$$</div>
+    <table class="tbl lines"><thead><tr><th>Line</th><th>Equation</th><th>Squared misses</th><th>$L$</th></tr></thead><tbody><tr><td>A</td><td>$\hat y = 4$</td><td>4 + 0 + 1 + 0 + 1</td><td>6</td></tr><tr><td>B</td><td>$\hat y = 1 + x$</td><td>0 + 1 + 1 + 1 + 1</td><td>4</td></tr><tr><td>C</td><td>$\hat y = 2.2 + 0.6x$</td><td>0.64 + 0.36 + 1 + 0.36 + 0.04</td><td>2.4</td></tr></tbody></table>
+    <p class="ok small mt">We call $L$ the loss. Now the lines differ, and C misses least. Can any line beat C?</p>
+  </section>
+
+  <section>
+    <h2>Why squares?</h2>
+    <div class="grid g3 big">
+      <div class="tile c-blue"><h4>Nothing cancels</h4><p>A square is never negative, so misses above and below the line both add to $L$</p></div>
+      <div class="tile c-mag"><h4>Big misses cost more</h4><p>One miss of 2 costs 4, twice as much as two misses of 1</p></div>
+      <div class="tile c-green"><h4>Smooth</h4><p>A square has no sharp corner, so it has a derivative everywhere. $|e|$ has a corner at 0</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ordinary least squares</h2>
+    <p class="bigq">Find the $\beta_0$ and $\beta_1$<br>that make $L$ as small as possible.</p>
+    <div class="formula big">$$\min_{\beta_0,\ \beta_1}\ \sum_{i=1}^{n} \left(y_i - \beta_0 - \beta_1 x_i\right)^2$$</div>
+    <p class="small center mt">The data are fixed. $L$ changes only when $\beta_0$ or $\beta_1$ changes, so $L$ is a function of two numbers.</p>
+    <p class="xs muted center">Adrien-Marie Legendre published the method in 1805, to work out the orbits of comets.</p>
+  </section>
+</section>
+
+<!-- ===== PART 3: DERIVATIVES ===== -->
+<section data-section="Derivatives">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 3</div><h2>Derivatives</h2></section>
+
+  <section>
+    <h2>A derivative is a slope</h2>
+    <div class="cols">
+      <div style="flex:0 0 42%">
+        <p class="small">Zoom in on a smooth curve $f(b)$ and it looks straight. The slope of that straight piece is the derivative, $f'(b)$.</p>
+        <div class="rows fn">
+          <div class="row c-mid"><span class="lab">$f'(b) &lt; 0$</span><span class="txt">Downhill</span></div>
+          <div class="row c-crim"><span class="lab">$f'(b) = 0$</span><span class="txt">Flat, at the bottom</span></div>
+          <div class="row c-gold"><span class="lab">$f'(b) &gt; 0$</span><span class="txt">Uphill</span></div>
+        </div>
+        <p class="ok small mt">To find the lowest point, find where the slope is zero.</p>
+        <p class="xs muted">The curve is $f(b) = b^2 - 6b + 10$.</p>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="A curve with its slope at three points" xmlns="http://www.w3.org/2000/svg"><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="62.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="138.3" y1="40" x2="138.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="138.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="214.7" y1="40" x2="214.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="214.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">2</text><line x1="291.0" y1="40" x2="291.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="291.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">3</text><line x1="367.3" y1="40" x2="367.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="367.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">4</text><line x1="443.7" y1="40" x2="443.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="443.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">5</text><line x1="520.0" y1="40" x2="520.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="520.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="283.2" x2="520" y2="283.2" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="288.2" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="222.4" x2="520" y2="222.4" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="227.4" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="161.6" x2="520" y2="161.6" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="166.6" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="100.8" x2="520" y2="100.8" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="105.8" text-anchor="end" font-size="16" fill="#5b6b7a">8</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">10</text><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">b</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">b</tspan>)</text><polyline points="77.3,75.3 80.8,83.1 84.4,90.9 88.0,98.5 91.5,106.0 95.1,113.3 98.6,120.5 102.2,127.6 105.8,134.6 109.3,141.4 112.9,148.1 116.5,154.6 120.0,161.1 123.6,167.4 127.1,173.5 130.7,179.5 134.3,185.4 137.8,191.2 141.4,196.8 144.9,202.3 148.5,207.7 152.1,212.9 155.6,218.0 159.2,223.0 162.8,227.8 166.3,232.5 169.9,237.1 173.4,241.5 177.0,245.8 180.6,250.0 184.1,254.0 187.7,257.9 191.3,261.7 194.8,265.3 198.4,268.8 201.9,272.2 205.5,275.5 209.1,278.6 212.6,281.6 216.2,284.4 219.8,287.1 223.3,289.7 226.9,292.1 230.4,294.5 234.0,296.7 237.6,298.7 241.1,300.6 244.7,302.4 248.3,304.1 251.8,305.6 255.4,307.0 258.9,308.2 262.5,309.4 266.1,310.4 269.6,311.2 273.2,311.9 276.8,312.5 280.3,313.0 283.9,313.3 287.4,313.5 291.0,313.6 294.6,313.5 298.1,313.3 301.7,313.0 305.2,312.5 308.8,311.9 312.4,311.2 315.9,310.4 319.5,309.4 323.1,308.2 326.6,307.0 330.2,305.6 333.7,304.1 337.3,302.4 340.9,300.6 344.4,298.7 348.0,296.7 351.6,294.5 355.1,292.1 358.7,289.7 362.2,287.1 365.8,284.4 369.4,281.6 372.9,278.6 376.5,275.5 380.1,272.2 383.6,268.8 387.2,265.3 390.7,261.7 394.3,257.9 397.9,254.0 401.4,250.0 405.0,245.8 408.6,241.5 412.1,237.1 415.7,232.5 419.2,227.8 422.8,223.0 426.4,218.0 429.9,212.9 433.5,207.7 437.1,202.3 440.6,196.8 444.2,191.2 447.7,185.4 451.3,179.5 454.9,173.5 458.4,167.4 462.0,161.1 465.5,154.6 469.1,148.1 472.7,141.4 476.2,134.6 479.8,127.6 483.4,120.5 486.9,113.3 490.5,106.0 494.0,98.5 497.6,90.9 501.2,83.1 504.7,75.3" fill="none" stroke="#1e2b38" stroke-width="2.5" stroke-linejoin="round"/><line x1="123.1" y1="181.4" x2="229.9" y2="309.0" stroke="#4682B4" stroke-width="2.5" stroke-linecap="round"/><circle cx="176.5" cy="245.2" r="6.5" fill="#4682B4" stroke="#fff" stroke-width="2.5"><title>b = 1.5, slope -3</title></circle><text x="157.4" y="295.4" text-anchor="end" font-size="18" font-weight="normal" fill="#1e2b38">slope −3</text><line x1="237.6" y1="313.6" x2="344.4" y2="313.6" stroke="#B5123A" stroke-width="2.5" stroke-linecap="round"/><circle cx="291.0" cy="313.6" r="6.5" fill="#B5123A" stroke="#fff" stroke-width="2.5"><title>b = 3, slope 0</title></circle><text x="291.0" y="339.4" text-anchor="middle" font-size="18" font-weight="normal" fill="#1e2b38">slope 0</text><line x1="352.1" y1="309.0" x2="458.9" y2="181.4" stroke="#B48C3C" stroke-width="2.5" stroke-linecap="round"/><circle cx="405.5" cy="245.2" r="6.5" fill="#B48C3C" stroke="#fff" stroke-width="2.5"><title>b = 4.5, slope 3</title></circle><text x="424.6" y="295.4" text-anchor="start" font-size="18" font-weight="normal" fill="#1e2b38">slope 3</text></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rule 1 · Powers and constants</h2>
+    <div class="formula big">$$\frac{d}{db}\,b^2 = 2b \qquad\quad \frac{d}{db}\,(c\,b) = c \qquad\quad \frac{d}{db}\,c = 0$$</div>
+    <p class="small">Here $c$ is any fixed number. A constant never changes, so its slope is zero.</p>
+    <p class="cmd-lab mt">Example</p>
+    <div class="formula">$$f(b) = b^2 - 6b + 10 \quad\Longrightarrow\quad f'(b) = 2b - 6$$</div>
+    <p class="ok small mt">$f'(b) = 0$ at $b = 3$. So the curve on the slide before is lowest at $b = 3$, where $f(3) = 1$.</p>
+  </section>
+
+  <section>
+    <h2>Rule 2 · Sums</h2>
+    <p class="bigq">The derivative of a sum<br>is the sum of the derivatives.</p>
+    <div class="formula big">$$\frac{d}{db}\sum_{i=1}^{n} g_i(b) = \sum_{i=1}^{n} \frac{d}{db}\,g_i(b)$$</div>
+    <p class="small center mt">Rule 1 already used it, on the three terms of $b^2 - 6b + 10$. The loss $L$ is a sum of $n$ squares, so we can work on one square at a time.</p>
+  </section>
+
+  <section>
+    <h2>Rule 3 · The chain rule</h2>
+    <p class="lead">The square of anything that changes with $b$.</p>
+    <div class="formula big">$$\frac{d}{db}\,\big(u(b)\big)^2 = 2\,u(b)\cdot u'(b)$$</div>
+    <p class="small">Differentiate the outside as if $u$ were the variable, which gives $2u$. Then multiply by the slope of the inside, $u'(b)$.</p>
+    <p class="cmd-lab mt">Example</p>
+    <div class="formula">$$\frac{d}{db}\,(5 - 2b)^2 = 2\,(5 - 2b)\cdot(-2) = -4\,(5 - 2b)$$</div>
+    <p class="note small mt">Check by expanding first. $(5 - 2b)^2 = 25 - 20b + 4b^2$, and its derivative is $-20 + 8b = -4\,(5 - 2b)$.</p>
+  </section>
+
+  <section>
+    <h2>Two variables, one at a time</h2>
+    <p class="lead">$L$ depends on two numbers. A partial derivative lets one of them move and holds the other fixed, as if it were a constant. The symbol $\partial$ is read "partial".</p>
+    <div class="rows fn">
+      <div class="row c-blue"><span class="lab">$\partial L / \partial \beta_0$</span><span class="txt">The slope of $L$ as $\beta_0$ changes, with $\beta_1$ held fixed</span></div>
+      <div class="row c-mag"><span class="lab">$\partial L / \partial \beta_1$</span><span class="txt">The slope of $L$ as $\beta_1$ changes, with $\beta_0$ held fixed</span></div>
+    </div>
+    <p class="cmd-lab mt">Example</p>
+    <div class="formula">$$f(a, b) = a^2 + 3ab \quad\Longrightarrow\quad \frac{\partial f}{\partial a} = 2a + 3b, \qquad \frac{\partial f}{\partial b} = 3a$$</div>
+    <p class="ok small mt">At the lowest point of $L$, both partial derivatives are zero. A small move in either number cannot lower $L$.</p>
+  </section>
+</section>
+
+<!-- ===== PART 4: SOLVE ===== -->
+<section data-section="Solve">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 4</div><h2>Solve</h2></section>
+
+  <section>
+    <h2>Step 1 · Differentiate one square</h2>
+    <p class="lead">One square of $L$, for point $i$. The data are fixed numbers. Only $\beta_0$ and $\beta_1$ move.</p>
+    <div class="formula">$$\frac{\partial}{\partial \beta_0}\left(y_i - \beta_0 - \beta_1 x_i\right)^2 = 2\left(y_i - \beta_0 - \beta_1 x_i\right)\cdot(-1)$$</div>
+    <div class="formula">$$\frac{\partial}{\partial \beta_1}\left(y_i - \beta_0 - \beta_1 x_i\right)^2 = 2\left(y_i - \beta_0 - \beta_1 x_i\right)\cdot(-x_i)$$</div>
+    <p class="note small mt">Rule 3, with the inside $u = y_i - \beta_0 - \beta_1 x_i$. When $\beta_0$ grows by 1, $u$ falls by 1. When $\beta_1$ grows by 1, $u$ falls by $x_i$.</p>
+  </section>
+
+  <section>
+    <h2>Step 2 · Set $\partial L / \partial \beta_0 = 0$</h2>
+    <table class="deriv">
+      <tbody>
+        <tr><td>$\displaystyle -2\sum_{i=1}^{n}\left(y_i - \beta_0 - \beta_1 x_i\right) = 0$</td><td class="why">Step 1, added over all $n$ points (Rule 2)</td></tr>
+        <tr><td>$\displaystyle \sum_{i=1}^{n} y_i - n\beta_0 - \beta_1 \sum_{i=1}^{n} x_i = 0$</td><td class="why">Divide by $-2$. Adding $\beta_0$ up $n$ times gives $n\beta_0$</td></tr>
+        <tr><td>$\displaystyle \bar{y} - \beta_0 - \beta_1 \bar{x} = 0$</td><td class="why">Divide by $n$</td></tr>
+        <tr class="res"><td>$\displaystyle \beta_0 = \bar{y} - \beta_1 \bar{x}$</td><td class="why">Solve for $\beta_0$</td></tr>
+      </tbody>
+    </table>
+    <p class="ok small mt">The best line passes through $(\bar{x}, \bar{y})$, the point of the means.</p>
+  </section>
+
+  <section>
+    <h2>Step 3 · Set $\partial L / \partial \beta_1 = 0$</h2>
+    <table class="deriv">
+      <tbody>
+        <tr><td>$\displaystyle -2\sum_{i=1}^{n} x_i\left(y_i - \beta_0 - \beta_1 x_i\right) = 0$</td><td class="why">Step 1, added over all $n$ points</td></tr>
+        <tr><td>$\displaystyle \sum_{i=1}^{n} x_i\left(y_i - \bar{y} + \beta_1 \bar{x} - \beta_1 x_i\right) = 0$</td><td class="why">Divide by $-2$, and put in $\beta_0 = \bar{y} - \beta_1 \bar{x}$ from Step 2</td></tr>
+        <tr><td>$\displaystyle \sum_{i=1}^{n} x_i (y_i - \bar{y}) - \beta_1 \sum_{i=1}^{n} x_i (x_i - \bar{x}) = 0$</td><td class="why">Split the sum, and take $\beta_1$ out of the second part</td></tr>
+        <tr class="res"><td>$\displaystyle \beta_1 = \frac{\sum_{i=1}^{n} x_i (y_i - \bar{y})}{\sum_{i=1}^{n} x_i (x_i - \bar{x})}$</td><td class="why">Solve for $\beta_1$</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Step 4 · A tidier form</h2>
+    <p class="lead">Deviations from a mean add up to zero. Values above the mean balance values below it.</p>
+    <div class="formula">$$\sum_{i=1}^{n} (y_i - \bar{y}) = 0 \qquad\qquad \sum_{i=1}^{n} (x_i - \bar{x}) = 0$$</div>
+    <p class="small">So subtracting $\bar{x}\sum (y_i - \bar{y})$ from the top of the fraction, and $\bar{x}\sum (x_i - \bar{x})$ from the bottom, changes neither.</p>
+    <div class="formula">$$\sum x_i (y_i - \bar{y}) - \bar{x}\sum (y_i - \bar{y}) = \sum (x_i - \bar{x})(y_i - \bar{y})$$</div>
+    <div class="formula">$$\sum x_i (x_i - \bar{x}) - \bar{x}\sum (x_i - \bar{x}) = \sum (x_i - \bar{x})^2$$</div>
+  </section>
+
+  <section>
+    <h2>The least squares line</h2>
+    <div class="formula big">$$\beta_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2} \qquad\qquad \beta_0 = \bar{y} - \beta_1 \bar{x}$$</div>
+    <div class="grid g2 mt">
+      <div class="tile c-blue"><h4>The slope</h4><p>Positive when $x$ and $y$ tend to be above their means together, and below them together</p></div>
+      <div class="tile c-mag"><h4>The intercept</h4><p>Puts the line through the point of the means, $(\bar{x}, \bar{y})$</p></div>
+    </div>
+    <p class="alert small mt">The $x_i$ must not all be equal. If they are, the bottom of the fraction is zero, and no single line is best.</p>
+  </section>
+
+  <section>
+    <h2>Worked example · the table</h2>
+    <p class="lead">The five pairs from Part 1, with means $\bar{x} = 15/5 = 3$ and $\bar{y} = 20/5 = 4$.</p>
+    <table class="tbl calc"><thead><tr><th>$i$</th><th>$x_i$</th><th>$y_i$</th><th>$x_i - \bar{x}$</th><th>$y_i - \bar{y}$</th><th>$(x_i - \bar{x})(y_i - \bar{y})$</th><th>$(x_i - \bar{x})^2$</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td><td>−2</td><td>−2</td><td>4</td><td>4</td></tr><tr><td>2</td><td>2</td><td>4</td><td>−1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>3</td><td>5</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>4</td><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>5</td><td>5</td><td>5</td><td>2</td><td>1</td><td>2</td><td>4</td></tr><tr class="sum"><td>Sum</td><td>15</td><td>20</td><td>0</td><td>0</td><td>6</td><td>10</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Worked example · the line</h2>
+    <div class="cols">
+      <div style="flex:0 0 42%">
+        <div class="formula">$$\beta_1 = \frac{6}{10} = 0.6$$</div>
+        <div class="formula">$$\beta_0 = 4 - 0.6 \times 3 = 2.2$$</div>
+        <div class="formula">$$\hat{y} = 2.2 + 0.6x$$</div>
+        <p class="ok small mt">This is line C from Part 1, with $L = 2.4$. No line has a smaller loss.</p>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="The least squares line through the five points" xmlns="http://www.w3.org/2000/svg"><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="62.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="138.3" y1="40" x2="138.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="138.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="214.7" y1="40" x2="214.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="214.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">2</text><line x1="291.0" y1="40" x2="291.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="291.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">3</text><line x1="367.3" y1="40" x2="367.3" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="367.3" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">4</text><line x1="443.7" y1="40" x2="443.7" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="443.7" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">5</text><line x1="520.0" y1="40" x2="520.0" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="520.0" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="300.6" x2="520" y2="300.6" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="305.6" text-anchor="end" font-size="16" fill="#5b6b7a">1</text><line x1="62" y1="257.1" x2="520" y2="257.1" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="262.1" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="213.7" x2="520" y2="213.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="218.7" text-anchor="end" font-size="16" fill="#5b6b7a">3</text><line x1="62" y1="170.3" x2="520" y2="170.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="175.3" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="126.9" x2="520" y2="126.9" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="131.9" text-anchor="end" font-size="16" fill="#5b6b7a">5</text><line x1="62" y1="83.4" x2="520" y2="83.4" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="88.4" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">7</text><line x1="62.0" y1="40" x2="62.0" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">x</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">y</tspan></text><line x1="100.2" y1="235.4" x2="481.8" y2="105.1" stroke="#B5123A" stroke-width="2.5" stroke-linecap="round"/><line x1="138.3" y1="257.1" x2="138.3" y2="222.4" stroke="#B5123A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="214.7" y1="170.3" x2="214.7" y2="196.3" stroke="#B5123A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="291.0" y1="126.9" x2="291.0" y2="170.3" stroke="#B5123A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="367.3" y1="170.3" x2="367.3" y2="144.2" stroke="#B5123A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="443.7" y1="126.9" x2="443.7" y2="118.2" stroke="#B5123A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><circle cx="138.3" cy="257.1" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(1, 2)</title></circle><circle cx="214.7" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(2, 4)</title></circle><circle cx="291.0" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(3, 5)</title></circle><circle cx="367.3" cy="170.3" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(4, 4)</title></circle><circle cx="443.7" cy="126.9" r="6.5" fill="#1e2b38" stroke="#fff" stroke-width="2.5"><title>(5, 5)</title></circle><circle cx="291.0" cy="170.3" r="7" fill="#fff" stroke="#1e2b38" stroke-width="2.5"><title>The means, (3, 4)</title></circle><text x="298.6" y="205.0" text-anchor="start" font-size="17" font-weight="normal" fill="#1e2b38">the means, (3, 4)</text><text x="100.2" y="66.1" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38"><tspan font-style="italic">ŷ</tspan> = 2.2 + 0.6<tspan font-style="italic">x</tspan></text></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Is it really the lowest point?</h2>
+    <div class="cols">
+      <div style="flex:0 0 46%">
+        <p class="small">A slope of zero means flat, and a flat point could be a top. Two parabolas show that this one is the bottom.</p>
+        <div class="rows fn steps4">
+          <div class="row c-blue"><span class="lab">Fix $\beta_1$</span><span class="txt">$L$ is a parabola in $\beta_0$, with the term $n\beta_0^2$. It opens upward and is lowest at $\beta_0 = \bar{y} - \beta_1\bar{x}$</span></div>
+          <div class="row c-mag"><span class="lab">Put that in</span><span class="txt">$L$ is a parabola in $\beta_1$, with the term $\sum (x_i - \bar{x})^2\,\beta_1^2$. It opens upward too</span></div>
+        </div>
+        <div class="formula">$$L = 10\beta_1^2 - 12\beta_1 + 6$$</div>
+        <p class="small">For our data it is lowest at $\beta_1 = 12/20 = 0.6$. Lines A, B and C all sit on this curve.</p>
+      </div>
+      <div class="figbox"><svg viewBox="0 0 560 400" role="img" aria-label="The loss against the slope, with lines A, B and C on it" xmlns="http://www.w3.org/2000/svg"><line x1="153.6" y1="40" x2="153.6" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="153.6" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0</text><line x1="268.1" y1="40" x2="268.1" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="268.1" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">0.5</text><line x1="382.6" y1="40" x2="382.6" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="382.6" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1</text><line x1="497.1" y1="40" x2="497.1" y2="344" stroke="#dfe4ea" stroke-width="1"/><text x="497.1" y="366" text-anchor="middle" font-size="16" fill="#5b6b7a">1.5</text><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="349.0" text-anchor="end" font-size="16" fill="#5b6b7a">0</text><line x1="62" y1="293.3" x2="520" y2="293.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="298.3" text-anchor="end" font-size="16" fill="#5b6b7a">2</text><line x1="62" y1="242.7" x2="520" y2="242.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="247.7" text-anchor="end" font-size="16" fill="#5b6b7a">4</text><line x1="62" y1="192.0" x2="520" y2="192.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="197.0" text-anchor="end" font-size="16" fill="#5b6b7a">6</text><line x1="62" y1="141.3" x2="520" y2="141.3" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="146.3" text-anchor="end" font-size="16" fill="#5b6b7a">8</text><line x1="62" y1="90.7" x2="520" y2="90.7" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="95.7" text-anchor="end" font-size="16" fill="#5b6b7a">10</text><line x1="62" y1="40.0" x2="520" y2="40.0" stroke="#dfe4ea" stroke-width="1"/><text x="52" y="45.0" text-anchor="end" font-size="16" fill="#5b6b7a">12</text><line x1="153.6" y1="40" x2="153.6" y2="344" stroke="#9aa6b2" stroke-width="1.5"/><line x1="62" y1="344.0" x2="520" y2="344.0" stroke="#9aa6b2" stroke-width="1.5"/><text x="291.0" y="392" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">β</tspan><tspan dy="5" font-size="14">1</tspan></text><text x="62" y="24" text-anchor="middle" font-size="19" fill="#1e2b38"><tspan font-style="italic">L</tspan></text><polyline points="84.9,78.0 88.3,84.8 91.8,91.5 95.2,98.0 98.6,104.4 102.1,110.8 105.5,117.0 108.9,123.1 112.4,129.1 115.8,134.9 119.2,140.7 122.7,146.3 126.1,151.9 129.6,157.3 133.0,162.6 136.4,167.8 139.9,172.8 143.3,177.8 146.7,182.7 150.2,187.4 153.6,192.0 157.0,196.5 160.5,200.9 163.9,205.2 167.3,209.3 170.8,213.4 174.2,217.3 177.6,221.1 181.1,224.8 184.5,228.4 188.0,231.9 191.4,235.3 194.8,238.5 198.3,241.6 201.7,244.7 205.1,247.6 208.6,250.4 212.0,253.0 215.4,255.6 218.9,258.1 222.3,260.4 225.7,262.6 229.2,264.7 232.6,266.7 236.0,268.6 239.5,270.4 242.9,272.0 246.3,273.6 249.8,275.0 253.2,276.3 256.7,277.5 260.1,278.6 263.5,279.6 267.0,280.4 270.4,281.1 273.8,281.8 277.3,282.3 280.7,282.7 284.1,283.0 287.6,283.1 291.0,283.2 294.4,283.1 297.9,283.0 301.3,282.7 304.7,282.3 308.2,281.8 311.6,281.1 315.0,280.4 318.5,279.6 321.9,278.6 325.3,277.5 328.8,276.3 332.2,275.0 335.7,273.6 339.1,272.0 342.5,270.4 346.0,268.6 349.4,266.7 352.8,264.7 356.3,262.6 359.7,260.4 363.1,258.1 366.6,255.6 370.0,253.0 373.4,250.4 376.9,247.6 380.3,244.7 383.7,241.6 387.2,238.5 390.6,235.3 394.1,231.9 397.5,228.4 400.9,224.8 404.4,221.1 407.8,217.3 411.2,213.4 414.7,209.3 418.1,205.2 421.5,200.9 425.0,196.5 428.4,192.0 431.8,187.4 435.3,182.7 438.7,177.8 442.1,172.8 445.6,167.8 449.0,162.6 452.4,157.3 455.9,151.9 459.3,146.3 462.8,140.7 466.2,134.9 469.6,129.1 473.1,123.1 476.5,117.0 479.9,110.8 483.4,104.4 486.8,98.0 490.2,91.5 493.7,84.8 497.1,78.0" fill="none" stroke="#1e2b38" stroke-width="2.5" stroke-linejoin="round"/><circle cx="153.6" cy="192.0" r="7.5" fill="#B48C3C" stroke="#fff" stroke-width="2.5"><title>line A: slope 0, L = 6</title></circle><text x="167.6" y="188.0" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38">A (<tspan font-style="italic">L</tspan> = 6)</text><circle cx="382.6" cy="242.7" r="7.5" fill="#4682B4" stroke="#fff" stroke-width="2.5"><title>line B: slope 1, L = 4</title></circle><text x="396.6" y="268.7" text-anchor="start" font-size="19" font-weight="normal" fill="#1e2b38">B (<tspan font-style="italic">L</tspan> = 4)</text><circle cx="291.0" cy="283.2" r="7.5" fill="#B5123A" stroke="#fff" stroke-width="2.5"><title>line C: slope 0.6, L = 2.4</title></circle><text x="291.0" y="317.2" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e2b38">C (<tspan font-style="italic">L</tspan> = 2.4)</text></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Least squares in four steps</h2>
+    <div class="rows big steps4">
+      <div class="row c-blue"><span class="lab">1 · Residuals</span><span class="txt">$e_i = y_i - \beta_0 - \beta_1 x_i$</span></div>
+      <div class="row c-mag"><span class="lab">2 · Loss</span><span class="txt">$L = \sum e_i^2$</span></div>
+      <div class="row c-mid"><span class="lab">3 · Derivatives</span><span class="txt">$\partial L / \partial \beta_0 = 0$ and $\partial L / \partial \beta_1 = 0$</span></div>
+      <div class="row c-green"><span class="lab">4 · Solve</span><span class="txt">$\beta_1 = \dfrac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}$ and $\beta_0 = \bar{y} - \beta_1 \bar{x}$</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 5: LITERATURE SEARCH ===== -->
+<section data-section="Literature search">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 5</div><h2>Literature search</h2></section>
+
+  <section>
+    <h2>Search with ChatGPT</h2>
+    <p class="lead">Turn on web search, so it reads real pages. Then give it your question.</p>
+    <p class="cmd-lab">A prompt to start from</p>
+    <div class="prompt">My research question is: <em>[your question]</em>. Search the web for 10 peer-reviewed papers on it, recent reviews first. For each paper, give the full reference in APA style, its DOI, and one sentence on its data and its method. List only papers you found in this search.</div>
+    <div class="grid g2 mt">
+      <p class="note small"><strong>Then ask more:</strong> Which of these used data from China? Where do they disagree? What is still unknown?</p>
+      <p class="note small"><strong>Search in English.</strong> Most research papers are written in English.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check every paper yourself</h2>
+    <p class="alert small"><strong>Chatbots invent references</strong> that look real: real authors and real journals, with papers that do not exist.</p>
+    <div class="rows big mt">
+      <div class="row c-blue"><span class="lab">1 · Open</span><span class="txt"><b>https://doi.org/ followed by the DOI.</b> It must lead to the paper.</span></div>
+      <div class="row c-green"><span class="lab">2 · Match</span><span class="txt"><b>Title, authors, year and journal</b> must all agree with ChatGPT's reference.</span></div>
+      <div class="row c-mid"><span class="lab">3 · Read</span><span class="txt"><b>The abstract, yourself.</b> Does it answer part of your question?</span></div>
+      <div class="row c-mag"><span class="lab">4 · Drop</span><span class="txt"><b>Any paper that fails a check.</b> List only papers you have opened.</span></div>
+    </div>
+    <p class="note small mt">Google Scholar finds the PDF. Its "Cited by" link finds newer papers on the same question.</p>
+  </section>
+
+  <section>
+    <h2>Record what each paper did</h2>
+    <p class="lead">One row per paper. The last column is where your own project begins.</p>
+    <table class="tbl lit">
+      <thead><tr><th>Reference (APA)</th><th>Question</th><th>Data</th><th>Method</th><th>Finding</th><th>What it misses</th></tr></thead>
+      <tbody><tr>
+        <td>Preston, S. H. (1975). The changing relation between mortality and level of economic development. <em>Population Studies, 29</em>(2), 231–248.</td>
+        <td>How does life expectancy relate to a country's income?</td>
+        <td>Life expectancy and national income per person, for the 1900s, 1930s and 1960s</td>
+        <td>Compare the curve of life expectancy against income across the decades</td>
+        <td>Life expectancy rises steeply with income in poor countries and levels off in rich ones. The whole curve moved up over time</td>
+        <td>National averages only: nothing on who gains within a country</td>
+      </tr></tbody>
+    </table>
+    <p class="note small mt">Use the literature list template from your class teacher. It starts the 20 or more references your paper needs.</p>
+  </section>
+
+  <section>
+    <h2>Keep a search log</h2>
+    <p class="lead">Write down every search as you go. At the office hour you tell me what you searched.</p>
+    <table class="tbl log">
+      <thead><tr><th>Date</th><th>Where</th><th>What you searched</th><th>Found</th><th>Kept</th></tr></thead>
+      <tbody>
+        <tr><td>e.g. today</td><td>ChatGPT, web search on</td><td>The prompt above, with your question</td><td>10 papers</td><td>4, each opened through its DOI</td></tr>
+        <tr><td>e.g. today</td><td>Google Scholar</td><td>"Cited by" of the best paper</td><td>…</td><td>…</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">A log shows your work, and it stops you repeating the same search.</p>
+  </section>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Questions?</h1></span>
+    <p class="subtitle">Ask now, or any time on ClassIn</p>
+    <div class="chans">
+      <div class="fact c-green"><b>Group chat</b>Questions about the course</div>
+      <div class="fact c-blue"><b>Your individual chat</b>Your own project and plans</div>
+    </div>
+  </section>
+</section>
+
+  </div>
+</div>
+
+<!-- Beamer chrome (populated by talk.js) -->
+<div id="headline"><div class="sec"></div><div class="prog"></div></div>
+<div id="footline"><div class="cell a"></div><div class="cell t"></div><div class="cell d"></div></div>
+
+<!-- floating controls -->
+<a id="dlPdf" class="floating-btn" href="slides.pdf" download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Download PDF
+</a>
+
+<!-- map view (grid of all slides, pan/zoom) -->
+<button id="mapBtn" aria-label="Map view (Esc)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+<div id="mapOverlay" class="reveal"><div id="mapCanvas"></div></div>
+<button id="mapClose">&#10005;&nbsp; Close</button>
+<div id="mapZoom"><button id="mapZoomIn" aria-label="Zoom in">+</button><button id="mapZoomOut" aria-label="Zoom out">&minus;</button></div>
+<div id="mapHint">drag to pan &nbsp;·&nbsp; scroll / pinch to zoom &nbsp;·&nbsp; click a slide</div>
+
+<script src="dist/reveal.js"></script>
+<script src="dist/plugin/notes.js"></script>
+<script src="dist/plugin/highlight.js"></script>
+<script src="dist/plugin/zoom.js"></script>
+<script src="plugin/chalkboard/plugin.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/talk.js"></script>
+</body>
+</html>
