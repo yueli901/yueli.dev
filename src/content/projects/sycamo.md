@@ -1,17 +1,17 @@
 ---
-title: "Sycamo: photographs and voice memos to a printed travel book"
+title: "Sycamo: a trip's photographs, ready to post and to print"
 date: "2026-12-20"
-description: "Turns the photographs and voice memos of a trip into a print-ready book. It sets aside duplicates and screenshots, levels tilted frames, transcribes the memos and prints their words beside the photographs they describe. Interactive demo with pages from the example book."
-tags: ["python package", "computational photography", "speech recognition", "editorial design"]
-external_url: "/labs/sycamo/"
+description: "Gathers the photographs and clips of a trip from every phone and camera, picks the moments that tell each day and makes the day ready to post, with covers, nineteen looks and a short movie. At the end, the days become a book laid out for print. Interactive demo of the studio."
+tags: ["python package", "computational photography", "editorial design", "app"]
+external_url: "https://yueli901.github.io/Sycamo/"
 image: "/images/covers/proj-sycamo.webp"
 ---
-*Take photos as you travel. Say a few words along the way. Come home to a travel book that feels handmade.*
+*A day of travel, ready to post.*
 
-Sycamo reads the photographs from every phone and camera on a trip and merges their clocks, so a camera reset to the year 2000 still falls in the right place. It groups frames into scenes, keeps one frame of each burst and sets screenshots aside. Each photograph is turned upright and levelled where needed, then developed for print. Voice memos are transcribed once with Whisper large-v3, and their words, never their sound, are printed beside the photograph they describe, with punctuation as the only change. The book comes out as single pages for a printer and facing spreads for reading on screen, in one of four themes or a palette derived from each city's photographs.
+Sycamo gathers the photographs, Live Photos and clips from every phone and camera on a trip and puts them on one clock, so a camera whose time was never set still falls in the right place. It splits each day into moments, keeps the best frame of each burst, levels and develops each photograph, and picks up to nine that tell the day, no two alike. Once a day's photographs arrive, the day is ready to post as a carousel in nineteen looks and the original, with seventeen cover designs and a short movie in 3:4 or 9:16. At the end of the trip, the days become a book laid out for print, with the words of the voice memos beside the photographs they describe.
 
-Every model runs on the CPU apart from speech recognition, and every model file is checked against a pinned SHA-256. One command builds the bundled example, an 18-page book from four days in Lisbon and Porto.
+It runs as a household service on a computer of your own, and phones and browsers reach it only inside a private network. The service's own pages open each day as a studio to swap a photograph, choose another cover or look, rewrite a line, and download the set or the movie. An iPhone app is in private testing. Small models do all the work, every model file is checked against a pinned SHA-256, and no LLM runs at any point.
 
-The [demo](/labs/sycamo/) shows pages from that book and the rules behind them: when two frames count as one view, how a pause becomes a comma, and how a memo spoken before lunch finds the photograph of the fish.
+The [studio demo](https://yueli901.github.io/Sycamo/demo/) opens the example trip's last day as the service made it. The [book demo](/labs/sycamo/) shows pages from the example book and the rules behind them.
 
-**Links:** [Demo](/labs/sycamo/) · [GitHub](https://github.com/yueli901/Sycamo)
+**Links:** [Website](https://yueli901.github.io/Sycamo/) · [Studio demo](https://yueli901.github.io/Sycamo/demo/) · [Book demo](/labs/sycamo/) · [GitHub](https://github.com/yueli901/Sycamo)
