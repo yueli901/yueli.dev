@@ -42,7 +42,6 @@
       <li><span class="num">3</span><span class="t">Clean</span><span class="d">Four traps in real data</span></li>
       <li><span class="num">4</span><span class="t">Describe</span><span class="d">Formulas, five kinds of plot and a Table 1</span></li>
       <li><span class="num">5</span><span class="t">Assignment 2</span><span class="d">Shenzhen's hospitals on a map, with Baidu's API</span></li>
-      <li><span class="num">6</span><span class="t">Literature search</span><span class="d">Search with ChatGPT, then check every paper</span></li>
     </ul>
   </section>
 
@@ -969,9 +968,9 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
     <div class="grid g3">
       <div class="tile c-blue"><span class="tag">Input</span><h4>796 rows</h4><p><a href="shenzhen_hospitals_2020.csv" download>shenzhen_hospitals_2020.csv</a>: Shenzhen's hospitals in 2020, with their addresses</p></div>
       <div class="tile c-green"><span class="tag">Tool</span><h4>Baidu's geocoding API</h4><p>Your own free key. Start from <a href="assignment2.ipynb" download>assignment2.ipynb</a></p></div>
-      <div class="tile c-mag"><span class="tag">Output</span><h4>Points and a map</h4><p>Each hospital's longitude and latitude, and your map</p></div>
+      <div class="tile c-mag"><span class="tag">Output</span><h4>One map</h4><p>Every hospital plotted as a point</p></div>
     </div>
-    <p class="ok small mt">Submit the notebook on ClassIn.</p>
+    <p class="ok small mt">Submit an image of your map on ClassIn.</p>
     <p class="xs muted">The list: Health Commission of Shenzhen Municipality, annual list of hospitals, 2020.</p>
   </section>
 
@@ -997,7 +996,7 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
       <div class="row c-mid"><span class="lab">3 · Create</span><span class="txt">a server-side application. Its key is called an AK</span></div>
       <div class="row c-gold"><span class="lab">4 · Whitelist</span><span class="txt"><b>Important.</b> When the form asks for an IP whitelist, enter <code>0.0.0.0/0</code>, so the key works from any network</span></div>
     </div>
-    <p class="alert small mt"><strong>Keep your key private.</strong> Anyone who has it can use up your requests. Delete it from the notebook before you submit.</p>
+    <p class="alert small mt"><strong>Keep your key private.</strong> Anyone who has it can use up your requests. Keep it out of the image you hand in.</p>
   </section>
 
   <section>
@@ -1013,71 +1012,9 @@ print("gap in years:", round(high - low, 1))</code></pre><pre class="out">gap in
 
   <section>
     <h2>What to hand in</h2>
-    <div class="rows big">
-      <div class="row c-blue"><span class="lab">Notebook</span><span class="txt">assignment2.ipynb, filled in. It runs from top to bottom, with your key deleted</span></div>
-      <div class="row c-green"><span class="lab">Data</span><span class="txt">A CSV file: each hospital's name, address, longitude and latitude</span></div>
-      <div class="row c-mid"><span class="lab">Map</span><span class="txt">Your map, with labelled axes</span></div>
-      <div class="row c-mag"><span class="lab">Findings</span><span class="txt">Three to five sentences: how many hospitals you placed, and what you had to fix</span></div>
-    </div>
+    <p class="bigq">One image of your final map,<br>with every hospital plotted as a point.</p>
+    <p class="center small">Label both axes. Nothing else is needed: no notebook, no CSV file.</p>
     <p class="ok small mt">On ClassIn. Marks: completeness 4, correctness 4, clarity 2.</p>
-  </section>
-</section>
-
-<!-- ===== PART 6: LITERATURE SEARCH ===== -->
-<section data-section="Literature search">
-  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 6</div><h2>Literature search</h2></section>
-
-  <section>
-    <h2>Search with ChatGPT</h2>
-    <p class="lead">Turn on web search, so it reads real pages. Then give it your question.</p>
-    <p class="cmd-lab">A prompt to start from</p>
-    <div class="prompt">My research question is: <em>[your question]</em>. Search the web for 10 peer-reviewed papers on it, recent reviews first. For each paper, give the full reference in APA style, its DOI, and one sentence on its data and its method. List only papers you found in this search.</div>
-    <div class="grid g2 mt">
-      <p class="note small"><strong>Then ask more:</strong> Which of these used data from China? Where do they disagree? What is still unknown?</p>
-      <p class="note small"><strong>Search in English.</strong> Most research papers are written in English.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Check every paper yourself</h2>
-    <p class="alert small"><strong>Chatbots invent references</strong> that look real: real authors and real journals, with papers that do not exist.</p>
-    <div class="rows big mt">
-      <div class="row c-blue"><span class="lab">1 · Open</span><span class="txt"><b>https://doi.org/ followed by the DOI.</b> It must lead to the paper.</span></div>
-      <div class="row c-green"><span class="lab">2 · Match</span><span class="txt"><b>Title, authors, year and journal</b> must all agree with ChatGPT's reference.</span></div>
-      <div class="row c-mid"><span class="lab">3 · Read</span><span class="txt"><b>The abstract, yourself.</b> Does it answer part of your question?</span></div>
-      <div class="row c-mag"><span class="lab">4 · Drop</span><span class="txt"><b>Any paper that fails a check.</b> List only papers you have opened.</span></div>
-    </div>
-    <p class="note small mt">Google Scholar finds the PDF. Its "Cited by" link finds newer papers on the same question.</p>
-  </section>
-
-  <section>
-    <h2>Record what each paper did</h2>
-    <p class="lead">One row per paper. The last column is where your own project begins.</p>
-    <table class="tbl lit">
-      <thead><tr><th>Reference (APA)</th><th>Question</th><th>Data</th><th>Method</th><th>Finding</th><th>What it misses</th></tr></thead>
-      <tbody><tr>
-        <td>Preston, S. H. (1975). The changing relation between mortality and level of economic development. <em>Population Studies, 29</em>(2), 231–248.</td>
-        <td>How does life expectancy relate to a country's income?</td>
-        <td>Life expectancy and national income per person, for the 1900s, 1930s and 1960s</td>
-        <td>Compare the curve of life expectancy against income across the decades</td>
-        <td>Life expectancy rises steeply with income in poor countries and levels off in rich ones. The whole curve moved up over time</td>
-        <td>National averages only: nothing on who gains within a country</td>
-      </tr></tbody>
-    </table>
-    <p class="note small mt">Use the literature list template from your class teacher. It starts the 20 or more references your paper needs.</p>
-  </section>
-
-  <section>
-    <h2>Keep a search log</h2>
-    <p class="lead">Write down every search as you go. At the office hour you tell me what you searched.</p>
-    <table class="tbl log">
-      <thead><tr><th>Date</th><th>Where</th><th>What you searched</th><th>Found</th><th>Kept</th></tr></thead>
-      <tbody>
-        <tr><td>e.g. today</td><td>ChatGPT, web search on</td><td>The prompt above, with your question</td><td>10 papers</td><td>4, each opened through its DOI</td></tr>
-        <tr><td>e.g. today</td><td>Google Scholar</td><td>"Cited by" of the best paper</td><td>…</td><td>…</td></tr>
-      </tbody>
-    </table>
-    <p class="note small mt">A log shows your work, and it stops you repeating the same search.</p>
   </section>
 </section>
 

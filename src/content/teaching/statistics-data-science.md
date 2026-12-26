@@ -22,3 +22,4 @@ Groups meet in office-hour checkpoints and present at a mid-term and a final def
 - [Section 1: What can we do with statistics and data science?](/statsds2026winter/section1/)
 - [Section 2: Python basics](/statsds2026winter/section2/)
 - [Section 3: Collect, clean and describe](/statsds2026winter/section3/)
+- [Section 4: Fitting a line from scratch](/statsds2026winter/section4/)
