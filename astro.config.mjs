@@ -19,8 +19,12 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://yueli.dev',
+  redirects: {
+    '/projects/tripnotes': '/projects/sycamo',
+    '/labs/tripnotes': '/labs/sycamo/',
+  },
   integrations: [sitemap({
     filter: (page) => !new URL(page).pathname.startsWith("/dev-tools"),
-    customPages: ["https://yueli.dev/labs/tripnotes/"],
+    customPages: ["https://yueli.dev/labs/sycamo/"],
   })],
 });
