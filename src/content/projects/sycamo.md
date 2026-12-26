@@ -12,6 +12,6 @@ Sycamo gathers the photographs, Live Photos and clips from every phone and camer
 
 It runs as a household service on a computer of your own, and phones and browsers reach it only inside a private network. The service's own pages open each day as a studio to swap a photograph, choose another cover or look, rewrite a line, and download the set or the movie. An iPhone app is in private testing. Small models do all the work, every model file is checked against a pinned SHA-256, and no LLM runs at any point.
 
-The [studio demo](https://yueli901.github.io/Sycamo/demo/) opens the example trip's last day as the service made it. The [book demo](/labs/sycamo/) shows pages from the example book and the rules behind them.
+The [studio demo](https://yueli901.github.io/Sycamo/demo/) opens a day of the example trip in Porto as the service made it. The [book demo](/labs/sycamo/) shows pages from the example book and the rules behind them.
 
 **Links:** [Website](https://yueli901.github.io/Sycamo/) · [Studio demo](https://yueli901.github.io/Sycamo/demo/) · [Book demo](/labs/sycamo/) · [GitHub](https://github.com/yueli901/Sycamo)

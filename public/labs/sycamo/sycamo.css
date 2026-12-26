@@ -981,6 +981,10 @@ blockquote .translation {
   border: 1px solid var(--rule);
 }
 
+.portrait .compare {
+  max-width: 34rem;
+}
+
 .compare-label,
 .handle {
   display: none;
