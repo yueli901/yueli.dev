@@ -3,37 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tripnotes: photographs and voice memos to a printed travel book · Yue Li</title>
-<meta name="description" content="Tripnotes is source-available Python that turns the photographs and voice memos of a trip into a book ready to print. Pages from the example book, and the models and rules behind them.">
-<link rel="canonical" href="https://yueli.dev/labs/tripnotes/">
+<title>Sycamo: photographs and voice memos to a printed travel book · Yue Li</title>
+<meta name="description" content="Sycamo is source-available Python that turns the photographs and voice memos of a trip into a book ready to print. Pages from the example book, and the models and rules behind them.">
+<link rel="canonical" href="https://yueli.dev/labs/sycamo/">
 <meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1b18" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yue Li">
-<meta property="og:url" content="https://yueli.dev/labs/tripnotes/">
-<meta property="og:title" content="Tripnotes">
+<meta property="og:url" content="https://yueli.dev/labs/sycamo/">
+<meta property="og:title" content="Sycamo">
 <meta property="og:description" content="Take photos as you travel. Say a few words along the way. Come home to a travel book that feels handmade.">
-<meta property="og:image" content="https://yueli.dev/labs/tripnotes/og.jpg">
+<meta property="og:image" content="https://yueli.dev/labs/sycamo/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tripnotes, beside the back and front cover of a travel book titled Lisboa · Porto">
+<meta property="og:image:alt" content="Sycamo, beside the back and front cover of a travel book titled Lisboa · Porto">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tripnotes.css">
+<link rel="stylesheet" href="sycamo.css">
 <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}catch(e){}</script>
-<script src="tripnotes.js" defer></script>
+<script src="sycamo.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  "name": "Tripnotes",
+  "name": "Sycamo",
   "description": "Turns the photographs and voice memos of a trip into a print-ready travel book.",
-  "url": "https://yueli.dev/labs/tripnotes/",
-  "codeRepository": "https://github.com/yueli901/TripNotes",
+  "url": "https://yueli.dev/labs/sycamo/",
+  "codeRepository": "https://github.com/yueli901/Sycamo",
   "programmingLanguage": "Python",
-  "license": "https://github.com/yueli901/TripNotes/blob/main/LICENSE",
-  "image": "https://yueli.dev/labs/tripnotes/og.jpg",
+  "license": "https://github.com/yueli901/Sycamo/blob/main/LICENSE",
+  "image": "https://yueli.dev/labs/sycamo/og.jpg",
   "author": {"@type": "Person", "name": "Yue Li", "url": "https://yueli.dev"}
 }
 </script>
@@ -46,7 +46,7 @@
   <nav aria-label="Site">
     <ul>
       <li><a href="/projects/">Code &amp; Demos</a></li>
-      <li><a href="https://github.com/yueli901/TripNotes">GitHub</a></li>
+      <li><a href="https://github.com/yueli901/Sycamo">GitHub</a></li>
     </ul>
   </nav>
 </header>
@@ -56,17 +56,17 @@
 <section class="hero wrap" aria-labelledby="title">
   <div class="hero-text">
     <p class="eyebrow">Labs · Source available</p>
-    <h1 id="title">Tripnotes</h1>
+    <h1 id="title">Sycamo</h1>
     <p class="motto">Take photos as you travel. Say a few words along the way. Come home to a travel book that feels handmade.</p>
-    <p class="lede">Tripnotes is source-available Python that turns the photographs and voice memos of a trip into a book ready to print. It sets aside duplicates and screenshots, levels tilted frames, transcribes the memos and prints their words beside the photographs they describe. The memos are never played back. The book is the product.</p>
+    <p class="lede">Sycamo is source-available Python that turns the photographs and voice memos of a trip into a book ready to print. It sets aside duplicates and screenshots, levels tilted frames, transcribes the memos and prints their words beside the photographs they describe. The memos are never played back. The book is the product.</p>
     <p class="actions">
-      <a class="button primary" href="https://github.com/yueli901/TripNotes">Code on GitHub</a>
-      <a class="button" href="tripnotes-example-highlights.pdf" download>Sample pages <span class="note">PDF, 3.7 MB</span></a>
+      <a class="button primary" href="https://github.com/yueli901/Sycamo">Code on GitHub</a>
+      <a class="button" href="sycamo-example-highlights.pdf" download>Sample pages <span class="note">PDF, 3.7 MB</span></a>
     </p>
   </div>
   <figure class="hero-cover">
     <img src="img/page-01-800.webp" srcset="img/page-01-800.webp 800w, img/page-01-1600.webp 1600w" sizes="(min-width: 60rem) 28rem, 80vw" width="800" height="1086" fetchpriority="high" alt="Front cover of the example book: Lisboa · Porto in white on a navy band, a photograph of a church tower against a blue sky, and the Chinese title 里斯本与波尔图 beneath.">
-    <figcaption>The front cover of the example book, as Tripnotes chose and set it.</figcaption>
+    <figcaption>The front cover of the example book, as Sycamo chose and set it.</figcaption>
   </figure>
 </section>
 
@@ -85,7 +85,7 @@
       <p class="number">I · The book</p>
       <div>
         <h2 id="book-title">Pages from the example</h2>
-        <p>The example trip covers four days in Lisbon and Porto. These are five of its nine spreads, exactly as <code>tripnotes example</code> renders them. The day titles come from a small story file. Tripnotes chose everything else: which photographs to print, their order and crops, the cover, the palette of each city and the place of every quote.</p>
+        <p>The example trip covers four days in Lisbon and Porto. These are five of its nine spreads, exactly as <code>sycamo example</code> renders them. The day titles come from a small story file. Sycamo chose everything else: which photographs to print, their order and crops, the cover, the palette of each city and the place of every quote.</p>
       </div>
     </header>
 
@@ -120,7 +120,7 @@
         </div>
       </div>
     </div>
-    <p class="aside-link"><a href="tripnotes-example-highlights.pdf" download>Download these five spreads as a PDF</a> (3.7 MB). <code>tripnotes example</code> builds the whole book.</p>
+    <p class="aside-link"><a href="sycamo-example-highlights.pdf" download>Download these five spreads as a PDF</a> (3.7 MB). <code>sycamo example</code> builds the whole book.</p>
   </div>
 </section>
 
@@ -130,7 +130,7 @@
       <p class="number">II · Voice</p>
       <div>
         <h2 id="voice-title">Words as they were spoken</h2>
-        <p>Voice memos give the book its words, never its sound. faster-whisper large-v3 transcribes each memo once. Neighbouring speech is joined, screened and paired with a photograph taken within 12 minutes. The printed characters must match the transcript exactly, so punctuation is the only thing Tripnotes adds.</p>
+        <p>Voice memos give the book its words, never its sound. faster-whisper large-v3 transcribes each memo once. Neighbouring speech is joined, screened and paired with a photograph taken within 12 minutes. The printed characters must match the transcript exactly, so punctuation is the only thing Sycamo adds.</p>
       </div>
     </header>
 
@@ -190,7 +190,7 @@
     <div class="split reverse">
       <div class="memo">
         <h3>When the words come first</h3>
-        <p>At lunch the next memo mentions grilled fish. The fish was photographed 14 minutes later, outside the window. With the optional CLIP model, Tripnotes compares each photograph with 39 short descriptions of travel subjects. Photograph 18 matched “a platter of seafood with prawns clams and fish” best, and the memo names fish, so the memo found its page. The photograph may come up to an hour after the memo or earlier that day, and must fall in the time of day the words imply, here lunchtime.</p>
+        <p>At lunch the next memo mentions grilled fish. The fish was photographed 14 minutes later, outside the window. With the optional CLIP model, Sycamo compares each photograph with 39 short descriptions of travel subjects. Photograph 18 matched “a platter of seafood with prawns clams and fish” best, and the memo names fish, so the memo found its page. The photograph may come up to an hour after the memo or earlier that day, and must fall in the time of day the words imply, here lunchtime.</p>
         <blockquote>
           <p class="zh" lang="zh-Hans">午饭在悬崖边上的小餐厅吃，窗外就是海，烤鱼只放了盐和橄榄油，配一杯热红茶，晒着太阳特别舒服，你冷不冷？</p>
           <p class="translation">Lunch at a small restaurant on the edge of the cliff, with the sea right outside the window. The grilled fish had only salt and olive oil, with a cup of hot black tea. Sitting in the sun is lovely. Aren’t you cold?</p>
@@ -218,7 +218,7 @@
       <p class="number">III · Curation</p>
       <div>
         <h2 id="curation-title">One frame for each moment</h2>
-        <p>People photograph the same view twice. Tripnotes groups frames into scenes, starting a new one after a 25-minute gap or a 320 m move, and then compares neighbours. One of its rules: two frames show the same view when they were taken at most 90 s apart in the same scene, their DINOv2-small cosine similarity is at least 0.93, their mean pixel difference on 48 × 48 thumbnails is under 40, their proportions match and people cover less than 1.5% of each. Other rules use dHash, SIFT matching with a RANSAC homography and optical flow. Each group keeps one frame, chosen for sharpness and exposure.</p>
+        <p>People photograph the same view twice. Sycamo groups frames into scenes, starting a new one after a 25-minute gap or a 320 m move, and then compares neighbours. One of its rules: two frames show the same view when they were taken at most 90 s apart in the same scene, their DINOv2-small cosine similarity is at least 0.93, their mean pixel difference on 48 × 48 thumbnails is under 40, their proportions match and people cover less than 1.5% of each. Other rules use dHash, SIFT matching with a RANSAC homography and optical flow. Each group keeps one frame, chosen for sharpness and exposure.</p>
       </div>
     </header>
 
@@ -422,8 +422,8 @@
       </div>
     </header>
     <figure class="workflow">
-      <a href="workflow.en.svg"><img src="workflow.en.svg" width="5043" height="3837" loading="lazy" decoding="async" alt="The Tripnotes workflow diagram: import, orientation and features, scenes and bursts, words, punctuation, development, layout and checks, each with its thresholds. Opens at full size."></a>
-      <figcaption><a href="workflow.en.svg">Open at full size</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/docs/workflow.en.drawio">draw.io source</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/docs/workflow.zh-CN.svg" lang="zh-Hans">中文版</a></figcaption>
+      <a href="workflow.en.svg"><img src="workflow.en.svg" width="5043" height="3837" loading="lazy" decoding="async" alt="The Sycamo workflow diagram: import, orientation and features, scenes and bursts, words, punctuation, development, layout and checks, each with its thresholds. Opens at full size."></a>
+      <figcaption><a href="workflow.en.svg">Open at full size</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/docs/workflow.en.drawio">draw.io source</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/docs/workflow.zh-CN.svg" lang="zh-Hans">中文版</a></figcaption>
     </figure>
   </div>
 </section>
@@ -476,18 +476,18 @@
     </header>
     <div class="code indent">
       <div class="code-bar"><span>Shell</span><button type="button" class="copy" data-copy="commands" hidden>Copy</button></div>
-      <pre id="commands"><code>git clone https://github.com/yueli901/TripNotes.git
-cd TripNotes
+      <pre id="commands"><code>git clone https://github.com/yueli901/Sycamo.git
+cd Sycamo
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[punctuation]"
-tripnotes example</code></pre>
+sycamo example</code></pre>
       <p class="copy-status sr" aria-live="polite"></p>
     </div>
     <div class="run-notes indent">
-      <p>The first run downloads about 620 MB of models into <code>~/.cache/tripnotes/models</code> and checks each file against a pinned SHA-256. The book lands in <code>output/lisboa-porto/</code>: <code>album.pdf</code> for print, <code>spreads.pdf</code> for reading, and two HTML pages for review.</p>
-      <p><code>tripnotes example --lite</code> downloads nothing and builds the same trip in about ten seconds, with heuristics in place of the models.</p>
-      <p class="links"><a href="https://github.com/yueli901/TripNotes#readme">README</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/README.zh-CN.md" lang="zh-Hans">中文说明</a> · <a href="https://github.com/yueli901/TripNotes/blob/main/THIRD_PARTY_NOTICES.md">Models and licences</a></p>
+      <p>The first run downloads about 620 MB of models into <code>~/.cache/sycamo/models</code> and checks each file against a pinned SHA-256. The book lands in <code>output/lisboa-porto/</code>: <code>album.pdf</code> for print, <code>spreads.pdf</code> for reading, and two HTML pages for review.</p>
+      <p><code>sycamo example --lite</code> downloads nothing and builds the same trip in about ten seconds, with heuristics in place of the models.</p>
+      <p class="links"><a href="https://github.com/yueli901/Sycamo#readme">README</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/README.zh-CN.md" lang="zh-Hans">中文说明</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/THIRD_PARTY_NOTICES.md">Models and licences</a></p>
     </div>
   </div>
 </section>
@@ -496,7 +496,7 @@ tripnotes example</code></pre>
 
 <footer class="colophon wrap">
   <p><strong>About the example material.</strong> The photographs come from the author’s own trip and were chosen for places, food and details. Each was re-encoded from its pixels with all metadata removed: no GPS, no thumbnail, no colour profile, and capture times moved by a fixed offset. The few people in frame are seen from behind or from far away, and the one face near the camera is covered by a cartoon sticker drawn into the pixels. The memos are illustrative, and the screenshot was drawn for the example.</p>
-  <p>Code: <a href="https://github.com/yueli901/TripNotes/blob/main/LICENSE">FSL-1.1-MIT</a>, each version under MIT two years after its release, and versions up to 24 December 2026 under MIT. Example photographs, memos and transcripts: CC BY-NC 4.0. Fonts: SIL Open Font License.</p>
+  <p>Code: <a href="https://github.com/yueli901/Sycamo/blob/main/LICENSE">FSL-1.1-MIT</a>, each version under MIT two years after its release, and versions up to 24 December 2026 under MIT. Example photographs, memos and transcripts: CC BY-NC 4.0. Fonts: SIL Open Font License.</p>
   <p>Made by <a href="/">Yue Li</a> · <a href="/projects/">Code &amp; Demos</a></p>
 </footer>
 </body>
