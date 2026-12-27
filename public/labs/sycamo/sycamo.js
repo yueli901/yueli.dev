@@ -100,23 +100,3 @@ for (const box of document.querySelectorAll("[data-compare]")) {
   });
   set(Number(range.value));
 }
-
-for (const button of document.querySelectorAll("[data-copy]")) {
-  if (!navigator.clipboard) continue;
-  const source = document.getElementById(button.dataset.copy);
-  const status = button.closest(".code").querySelector(".copy-status");
-  button.hidden = false;
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(`${source.textContent.trim()}\n`);
-      button.textContent = "Copied";
-      status.textContent = "Commands copied to the clipboard";
-    } catch {
-      button.textContent = "Copy failed";
-    }
-    setTimeout(() => {
-      button.textContent = "Copy";
-      status.textContent = "";
-    }, 2000);
-  });
-}

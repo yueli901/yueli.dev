@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sycamo: photographs and voice memos to a printed travel book · Yue Li</title>
-<meta name="description" content="Sycamo is source-available Python that turns the photographs and voice memos of a trip into a book ready to print. Pages from the example book, and the models and rules behind them.">
+<meta name="description" content="Sycamo turns the photographs and voice memos of a trip into a book ready to print. Pages from an example book made from freely licensed photographs, and the ideas behind them.">
 <link rel="canonical" href="https://yueli.dev/labs/sycamo/">
-<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f1b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f2e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yue Li">
 <meta property="og:url" content="https://yueli.dev/labs/sycamo/">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://yueli.dev/labs/sycamo/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sycamo, beside the back and front cover of a travel book titled Lisboa · Porto">
+<meta property="og:image:alt" content="The Sycamo wordmark beside the back and front cover of the example book, Lisboa · Porto">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sycamo.css">
 <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}catch(e){}</script>
@@ -26,15 +26,13 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "Sycamo",
-  "description": "Turns the photographs and voice memos of a trip into a print-ready travel book.",
+  "@type": "WebPage",
+  "name": "Sycamo: the example book",
+  "description": "Pages from a travel book that Sycamo made from the photographs and voice memos of an example trip.",
   "url": "https://yueli.dev/labs/sycamo/",
-  "codeRepository": "https://github.com/yueli901/Sycamo",
-  "programmingLanguage": "Python",
-  "license": "https://github.com/yueli901/Sycamo/blob/main/LICENSE",
   "image": "https://yueli.dev/labs/sycamo/og.jpg",
-  "author": {"@type": "Person", "name": "Yue Li", "url": "https://yueli.dev"}
+  "author": {"@type": "Person", "name": "Yue Li", "url": "https://yueli.dev"},
+  "about": {"@type": "SoftwareApplication", "name": "Sycamo", "url": "https://yueli901.github.io/Sycamo-demo/", "applicationCategory": "PhotographyApplication"}
 }
 </script>
 </head>
@@ -46,7 +44,7 @@
   <nav aria-label="Site">
     <ul>
       <li><a href="/projects/">Code &amp; Demos</a></li>
-      <li><a href="https://github.com/yueli901/Sycamo">GitHub</a></li>
+      <li><a href="https://yueli901.github.io/Sycamo-demo/">Website</a></li>
     </ul>
   </nav>
 </header>
@@ -55,12 +53,12 @@
 
 <section class="hero wrap" aria-labelledby="title">
   <div class="hero-text">
-    <p class="eyebrow">Labs · Source available</p>
-    <h1 id="title">Sycamo</h1>
+    <p class="eyebrow">Labs · The book</p>
+    <h1 id="title" class="wordmark"><svg viewBox="0 0 364 106" width="364" height="106" role="img" aria-label="Sycamo"><g transform="translate(1 26.5) scale(0.3)"><path class="m1" d="M29 3 H82 C97.9 3 108 17.2 101.4 31.8 C97.9 39.5 95 46.5 95 56 C95 68 101 75.8 115 85.8 C135.3 100.3 145 114 145 135 C145 164.5 125 187 98.5 187 C83.9 187 74.6 180.4 67.4 166.2 L4.94 42.25 A27 27 0 0 1 29 3 Z"/><path class="m2" d="M165 3 H172 C187 3 197.6 11.2 202.5 26.2 L243.64 151.55 A27 27 0 0 1 218 187 H178.8 C164.9 187 155.3 174.7 159.9 161.4 C164.1 149.3 166.8 141.3 166.8 129 C166.8 107.5 156.7 95.5 140.3 83.2 C126.3 72.7 119.7 61.2 119.7 47 C119.7 22.5 140 3 165 3 Z"/><path class="m3" d="M258 130 C232 66 259 11 329 2 C326 62 303 107 258 130 Z"/></g><text x="124" y="70" font-family="Baskerville, Georgia, serif" font-size="78" letter-spacing="-2.5" font-weight="400">Sycamo</text></svg></h1>
     <p class="motto">Take photos as you travel. Say a few words along the way. Come home to a travel book that feels handmade.</p>
-    <p class="lede">Sycamo is source-available Python that turns the photographs and voice memos of a trip into a book ready to print. It sets aside duplicates and screenshots, levels tilted frames, transcribes the memos and prints their words beside the photographs they describe. The memos are never played back. Each day of a trip also comes out ready to post, with covers, nineteen looks and a short movie, as <a href="https://yueli901.github.io/Sycamo/">Sycamo’s website</a> and its <a href="https://yueli901.github.io/Sycamo/demo/">studio demo</a> show. This page is about the book.</p>
+    <p class="lede">At the end of a trip, Sycamo turns its photographs and voice memos into a book ready to print. It sets aside duplicates and screenshots, levels tilted frames, transcribes the memos and prints their words beside the photographs they describe. The memos are never played back. Each day of a trip also comes out ready to post, with covers, nineteen looks and a short movie, as Sycamo’s <a href="https://yueli901.github.io/Sycamo-demo/demo/">studio demo</a> shows. This page is about the book.</p>
     <p class="actions">
-      <a class="button primary" href="https://github.com/yueli901/Sycamo">Code on GitHub</a>
+      <a class="button primary" href="https://yueli901.github.io/Sycamo-demo/">Visit the website</a>
       <a class="button" href="sycamo-example-highlights.pdf" download>Sample pages <span class="note">PDF, 4.7 MB</span></a>
     </p>
   </div>
@@ -75,7 +73,7 @@
     <div><dt>39 of 41</dt><dd>photographs printed, from two phones and a camera</dd></div>
     <div><dt>11 of 11</dt><dd>voice memos printed, each beside its photograph</dd></div>
     <div><dt>18</dt><dd>pages in four chapters, one for each day</dd></div>
-    <div><dt>≈ 1 min</dt><dd>to build on the CPU of an Apple M2 laptop, after a one-time 620 MB model download</dd></div>
+    <div><dt>No LLM</dt><dd>at any step, since small models on the CPU do all the work</dd></div>
   </dl>
 </section>
 
@@ -85,7 +83,7 @@
       <p class="number">I · The book</p>
       <div>
         <h2 id="book-title">Pages from the example</h2>
-        <p>The example trip covers four days in Lisbon and Porto. These are five of its nine spreads, exactly as <code>sycamo example</code> renders them. The day titles come from a small story file. Sycamo chose everything else: which photographs to print, their order and crops, the cover, the palette of each city and the place of every quote.</p>
+        <p>The example trip covers four days in Lisbon and Porto. These are five of its nine spreads, exactly as Sycamo renders them. The day titles come from a small story file. Sycamo chose everything else: which photographs to print, their order and crops, the cover, the palette of each city and the place of every quote.</p>
       </div>
     </header>
 
@@ -120,7 +118,7 @@
         </div>
       </div>
     </div>
-    <p class="aside-link"><a href="sycamo-example-highlights.pdf" download>Download these five spreads as a PDF</a> (4.7 MB). <code>sycamo example</code> builds the whole book.</p>
+    <p class="aside-link"><a href="sycamo-example-highlights.pdf" download>Download these five spreads as a PDF</a> (4.7 MB), with a last page that credits each photograph on them.</p>
   </div>
 </section>
 
@@ -401,29 +399,14 @@
   </div>
 </section>
 
-<section class="chapter" id="workflow" aria-labelledby="workflow-title">
-  <div class="wrap">
-    <header class="chapter-head">
-      <p class="number">VI · Workflow</p>
-      <div>
-        <h2 id="workflow-title">Every step, every threshold</h2>
-        <p>The whole pipeline, from import to the final checks, with the thresholds the code uses. It is an editable draw.io diagram, kept in English and Chinese.</p>
-      </div>
-    </header>
-    <figure class="workflow">
-      <a href="workflow.en.svg"><img src="workflow.en.svg" width="5043" height="3837" loading="lazy" decoding="async" alt="The Sycamo workflow diagram: import, orientation and features, scenes and bursts, words, punctuation, development, layout and checks, each with its thresholds. Opens at full size."></a>
-      <figcaption><a href="workflow.en.svg">Open at full size</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/docs/workflow.en.drawio">draw.io source</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/docs/workflow.zh-CN.svg" lang="zh-Hans">中文版</a></figcaption>
-    </figure>
-  </div>
-</section>
 
 <section class="chapter" id="status" aria-labelledby="status-title">
   <div class="wrap">
     <header class="chapter-head">
-      <p class="number">VII · Status</p>
+      <p class="number">VI · Status</p>
       <div>
         <h2 id="status-title">What it does, and what it does not</h2>
-        <p>Version 0.1.0. The left column is implemented and tested. Continuous integration builds the example book, with every model, on each change.</p>
+        <p>The book is the last step of Sycamo, after the days of a trip have been made and posted. Everything under Implemented is tested. Sycamo is in private testing with invited travellers, and its iPhone app is not yet on the App Store.</p>
       </div>
     </header>
     <div class="status">
@@ -445,47 +428,32 @@
         <dl>
           <dt>Printing</dt><dd>Bleed, spine and CMYK conversion follow each printer’s specification and must still be added.</dd>
           <dt>Languages</dt><dd>Speech handling is tuned for Mandarin Chinese. Books without memos work for any trip.</dd>
-          <dt>Video</dt><dd>Clips are ignored.</dd>
+          <dt>Video</dt><dd>The book prints photographs only.</dd>
           <dt>Judgement</dt><dd>Automatic matching can pair a memo with the wrong meal. Read the proofs before printing.</dd>
-          <dt>Interface</dt><dd>There is no mobile or desktop app. Review happens in local HTML pages, and editing in the story file.</dd>
         </dl>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="run" aria-labelledby="run-title">
+<section class="band" id="more" aria-labelledby="more-title">
   <div class="wrap">
     <header class="chapter-head">
-      <p class="number">VIII · Try it</p>
+      <p class="number">VII · More</p>
       <div>
-        <h2 id="run-title">Build the example book</h2>
-        <p>You need Python 3.10, 3.11 or 3.12 on macOS or Linux, and curl.</p>
+        <h2 id="more-title">The days before the book</h2>
+        <p>Sycamo’s website shows the covers and looks it made for a day in each of five places. Its studio demo opens a day of the example trip, page by page, in every look, with its covers and its movie.</p>
       </div>
     </header>
-    <div class="code indent">
-      <div class="code-bar"><span>Shell</span><button type="button" class="copy" data-copy="commands" hidden>Copy</button></div>
-      <pre id="commands"><code>git clone https://github.com/yueli901/Sycamo.git
-cd Sycamo
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[punctuation]"
-sycamo example</code></pre>
-      <p class="copy-status sr" aria-live="polite"></p>
-    </div>
-    <div class="run-notes indent">
-      <p>The first run downloads about 620 MB of models into <code>~/.cache/sycamo/models</code> and checks each file against a pinned SHA-256. The book lands in <code>output/lisboa-porto/</code>: <code>album.pdf</code> for print, <code>spreads.pdf</code> for reading, and two HTML pages for review.</p>
-      <p><code>sycamo example --lite</code> downloads nothing and builds the same trip in about ten seconds, with heuristics in place of the models.</p>
-      <p class="links"><a href="https://github.com/yueli901/Sycamo#readme">README</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/README.zh-CN.md" lang="zh-Hans">中文说明</a> · <a href="https://github.com/yueli901/Sycamo/blob/main/THIRD_PARTY_NOTICES.md">Models and licences</a></p>
-    </div>
+    <p class="actions indent"><a class="button primary" href="https://yueli901.github.io/Sycamo-demo/">Visit the website</a> <a class="button" href="https://yueli901.github.io/Sycamo-demo/demo/">Open the studio demo</a></p>
   </div>
 </section>
 
 </main>
 
 <footer class="colophon wrap">
-  <p><strong>About the example material.</strong> The photographs are freely licensed pictures of Lisbon, Sintra and Porto from Wikimedia Commons, by the photographers named in the <a href="https://github.com/yueli901/Sycamo/blob/main/PHOTO_CREDITS.md">photo credits</a>. Each was re-encoded from its pixels with all metadata removed, then given a capture time in four days of December 2025 so that they read as one trip. No one can be recognised in any of them. The memos are illustrative, and the screenshot was drawn for the example.</p>
-  <p>Code: <a href="https://github.com/yueli901/Sycamo/blob/main/LICENSE">FSL-1.1-MIT</a>, each version under MIT two years after its release, and versions up to 24 December 2026 under MIT. Example photographs keep the licence of each original, CC0, CC BY or CC BY-SA, and the pages of the book shown here are shared under CC BY-SA 4.0. Memos and transcripts: CC BY-NC 4.0. Fonts: SIL Open Font License.</p>
+  <p><strong>About the example material.</strong> The photographs are freely licensed pictures of Lisbon, Sintra and Porto from Wikimedia Commons, by the photographers named in the <a href="https://github.com/yueli901/Sycamo-demo/blob/main/CREDITS.md">photo credits</a>. Each was re-encoded from its pixels with all metadata removed, then given a capture time in four days of December 2025 so that they read as one trip. No one can be recognised in any of them. The memos are illustrative, and the screenshot was drawn for the example.</p>
+  <p>The example photographs keep the licence of each original, CC0, CC BY or CC BY-SA. The pictures of the book shown here are shared under CC BY-SA 4.0. The words on them keep their own licences, the day titles and subtitles CC BY-SA 4.0 or CC BY-NC 4.0, and the memos and transcripts CC BY-NC 4.0. Fonts: SIL Open Font License. Sycamo’s software, name, logo and templates are proprietary and not licensed.</p>
   <p>Made by <a href="/">Yue Li</a> · <a href="/projects/">Code &amp; Demos</a></p>
 </footer>
 </body>
