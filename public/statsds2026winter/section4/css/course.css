@@ -219,3 +219,9 @@
 .reveal table.tbl.log td{ white-space:normal; }
 .reveal table.tbl.log td:first-child{ white-space:nowrap; }
 .reveal .c-crim{ --c:#B5123A; }
+/* ---- 3D figures: drag to turn ---- */
+.reveal .fig3d svg{ touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; overflow:visible; }
+.reveal .fig3d svg:active{ cursor:grabbing; }
+html.print-pdf .reveal .screen-only{ display:none; }
+.reveal table.deriv.wide td.why{ width:30%; }
+.reveal table.deriv.eqs td.tag{ width:2.4em; color:var(--camb); font-weight:700; text-align:center; }
