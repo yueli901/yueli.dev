@@ -1,6 +1,6 @@
 /* Offline service worker: network first, so every edit shows on the next load.
    The cache is only a fallback for offline use. */
-const CACHE = 'statsds-2026-section4-v2';
+const CACHE = 'statsds-2026-section4-v3';
 const CORE = [
   './', 'index.html',
   'css/theme-cambridge.css', 'css/course.css',
