@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Section 5 · Regression on real data</title>
+  <meta name="theme-color" content="#8C0028">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="dist/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/theme-cambridge.css">
+  <link rel="stylesheet" href="css/course.css">
+
+  <!-- talk metadata: shown in the footline -->
+  <script>
+    window.TALK = {author:"Yue Li", institution:"Statistics and Data Science", title:"Statistics and Data Science · Section 5", date:"2 Jan 2027"};
+  </script>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+<!-- ===== TITLE ===== -->
+<section>
+  <section class="title-slide plain cover" data-background-image="assets/cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Regression <br>on real data</h1></span>
+    <p class="subtitle">Section 5 · Introduction to Statistics and Data Science</p>
+    <p class="byline"><strong>Yue Li</strong><br><span class="affil">Group 5 · Winter 2026</span><br><span class="affil">Saturday 2 January 2027 · 19:30 Beijing time</span></p>
+  </section>
+
+  <section>
+    <h2>Today</h2>
+    <ul class="agenda nine">
+      <li><span class="num">1</span><span class="t">One line, real data</span><span class="d">Life expectancy against income, the slope and $R^2$</span></li>
+      <li><span class="num">2</span><span class="t">How sure are we?</span><span class="d">Drag the points and watch the line, its interval and its p-value</span></li>
+      <li><span class="num">3</span><span class="t">More than one x</span><span class="d">Holding a variable fixed, categories, interactions and curves</span></li>
+      <li><span class="num">4</span><span class="t">Transforming y</span><span class="d">Yes or no outcomes and counts, with logistic and Poisson regression</span></li>
+      <li><span class="num">5</span><span class="t">Two traps</span><span class="d">Collinearity and overfitting</span></li>
+      <li><span class="num">6</span><span class="t">Assignment 3</span><span class="d">Fit a line from scratch</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Today's files</h2>
+    <table class="tbl files">
+      <tbody>
+        <tr><td><a href="section5.ipynb" download>section5.ipynb</a></td><td>Python for Parts 1 to 5. Every Python block on these slides is a cell in it, shown with its real output</td></tr>
+        <tr><td><a href="assignment3.ipynb" download>assignment3.ipynb</a></td><td>The starter notebook for Assignment 3, Part 6</td></tr>
+        <tr><td><a href="worldbank_section5.csv" download>worldbank_section5.csv</a></td><td>Our World Bank data, 217 countries from 2015 to 2024</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">Put the files in one folder. Open the notebooks in JupyterLab and run the cells from top to bottom with <kbd>Shift</kbd> + <kbd>Enter</kbd>.</p>
+  </section>
+</section>
+
+<!-- ===== PART 1: ONE LINE, REAL DATA ===== -->
+<section data-section="One line, real data">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 1</div><h2>One line, real data</h2></section>
+
+  <section>
+    <h2>Section 4 ended with two formulas</h2>
+    <p class="lead">The least squares line for any pairs $(x_i, y_i)$, in the shape textbooks use.</p>
+    <div class="formula big">$$\hat\beta_1 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} \qquad\qquad \hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x}$$</div>
+    <p class="note small mt">For the five points of Section 4, $\hat\beta_1 = 6/10 = 0.6$ and $\hat\beta_0 = 4 - 0.6 \times 3 = 2.2$.</p>
+  </section>
+
+  <section>
+    <h2>One line of Python fits the same line</h2>
+    <div class="cols">
+      <div style="flex:0 0 56%">
+        <p class="cmd-lab">section5.ipynb · 1.1 · the five points of Section 4</p>
+        <pre><code class="language-python" data-trim>x = np.array([1, 2, 3, 4, 5])
+y = np.array([2, 4, 5, 4, 5])
+b1, b0 = np.polyfit(x, y, 1)
+print("intercept:", round(b0, 2))
+print("slope:", round(b1, 2))</code></pre>
+      </div>
+      <div style="flex:1">
+        <pre class="out">intercept: 2.2
+slope: 0.6</pre>
+        <p class="note small">The same answer as by hand. <code>np.polyfit(x, y, 1)</code> finds the least squares line. The <code>1</code> asks for a straight line, and the slope comes back first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Today's data · 200 countries in 2024</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 1.2 · load</p>
+        <pre class="sm"><code class="language-python" data-trim>df = pd.read_csv("worldbank_section5.csv")
+d = df[df["year"] == 2024].dropna(subset=["life_exp", "gdp_pc"]).copy()
+print(len(d), "countries in 2024")</code></pre>
+        <pre class="out">200 countries in 2024</pre>
+        <pre class="sm"><code class="language-python" data-trim>d[["country", "life_exp", "gdp_pc", "urban"]].head()</code></pre>
+      </div>
+      <div style="flex:1">
+        <table class="df"><thead><tr><th></th><th class="txt">country</th><th>life_exp</th><th>gdp_pc</th><th>urban</th></tr></thead><tbody><tr><td class="idx">9</td><td class="txt">Afghanistan</td><td>66.289</td><td>416.871146</td><td>25.700735</td></tr><tr><td class="idx">19</td><td class="txt">Albania</td><td>79.776</td><td>11371.567331</td><td>58.546363</td></tr><tr><td class="idx">29</td><td class="txt">Algeria</td><td>76.475</td><td>5752.990767</td><td>75.279291</td></tr><tr><td class="idx">49</td><td class="txt">Andorra</td><td>84.188</td><td>49357.437070</td><td>88.885004</td></tr><tr><td class="idx">59</td><td class="txt">Angola</td><td>64.805</td><td>2720.819007</td><td>70.655138</td></tr></tbody></table>
+        <p class="small">Section 3's World Bank file, with three more indicators from the same API.</p>
+        <div class="rows fn">
+          <div class="row c-blue"><span class="lab">urban</span><span class="txt">Share of people living in cities, %</span></div>
+          <div class="row c-mag"><span class="lab">u5_deaths</span><span class="txt">Deaths of children under five</span></div>
+          <div class="row c-green"><span class="lab">u5_pop</span><span class="txt">Children aged 0 to 4</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A line on log GDP</h2>
+    <div class="cols">
+      <div style="flex:0 0 56%">
+        <p class="cmd-lab">section5.ipynb · 1.4 · fit</p>
+        <pre><code class="language-python" data-trim>d["log_gdp"] = np.log10(d["gdp_pc"])
+b1, b0 = np.polyfit(d["log_gdp"], d["life_exp"], 1)
+print("intercept:", round(b0, 2))
+print("slope:", round(b1, 2))</code></pre>
+        <pre class="out">intercept: 35.87
+slope: 9.63</pre>
+      </div>
+      <div style="flex:1">
+        <table class="tbl logs">
+          <thead><tr><th>GDP per person</th><th>log GDP</th></tr></thead>
+          <tbody>
+            <tr><td>1,000 dollars</td><td>3</td></tr>
+            <tr><td>10,000 dollars</td><td>4</td></tr>
+            <tr><td>100,000 dollars</td><td>5</td></tr>
+          </tbody>
+        </table>
+        <p class="note small">One step of log GDP is a tenfold rise in income. Section 3 plotted GDP on a log scale for the same reason.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The fitted line</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 1.5 · draw the line</p>
+        <pre class="sm"><code class="language-python" data-trim>grid = np.linspace(d["log_gdp"].min(), d["log_gdp"].max(), 100)
+plt.scatter(d["gdp_pc"], d["life_exp"], color="#0098B2", edgecolor="white")
+plt.plot(10 ** grid, b0 + b1 * grid, color="#B5123A", linewidth=3)
+plt.xscale("log")
+plt.xlabel("GDP per person, 2024 (US dollars, log scale)")
+plt.ylabel("Life expectancy (years)")
+plt.show()</code></pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-line.svg" alt="Life expectancy against GDP per person on a log scale, with the fitted straight line">
+        <div class="formula">$$\widehat{\text{life expectancy}} = 35.87 + 9.63 \times \log_{10} \text{GDP}$$</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reading the slope</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section5.ipynb · 1.6 · the line's guesses</p>
+        <pre><code class="language-python" data-trim>for g in [1000, 10000, 100000]:
+    guess = b0 + b1 * np.log10(g)
+    print(g, "dollars:", round(guess, 1), "years")</code></pre>
+        <pre class="out">1000 dollars: 64.8 years
+10000 dollars: 74.4 years
+100000 dollars: 84.0 years</pre>
+      </div>
+      <div style="flex:1">
+        <p class="bigq">+9.63 years<br>per tenfold income</p>
+        <p class="small">From 1,000 to 10,000 dollars, and again from 10,000 to 100,000, the guess rises by the slope.</p>
+        <p class="note xs">The intercept, 35.87, is the guess at log GDP = 0, an income of 1 dollar a year. No country is near it, so it only sets the line's height.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A residual is what the line misses</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <div class="formula">$$e_i = y_i - \hat{y}_i$$</div>
+        <p class="cmd-lab">section5.ipynb · 1.7 · residuals</p>
+        <pre class="sm"><code class="language-python" data-trim>d["guess"] = b0 + b1 * d["log_gdp"]
+d["resid"] = d["life_exp"] - d["guess"]
+plt.scatter(d["gdp_pc"], d["resid"], color="#0098B2", edgecolor="white")
+plt.axhline(0, color="#B5123A", linewidth=2)
+plt.xscale("log")
+plt.xlabel("GDP per person, 2024 (US dollars, log scale)")
+plt.ylabel("Residual (years)")
+plt.show()</code></pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-resid.svg" alt="Residuals of the log GDP line against GDP per person">
+        <p class="note xs">Below zero, a country lives shorter than its income predicts. Above zero, longer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who lives shortest for their income?</h2>
+    <p class="cmd-lab">section5.ipynb · 1.7 · the three largest misses</p>
+    <pre class="wide"><code class="language-python" data-trim>print(d.sort_values("resid")[["country", "life_exp", "resid"]].head(3).round(1))</code></pre>
+    <pre class="out wide">      country  life_exp  resid
+1379   Naoero      62.3  -13.5
+1449  Nigeria      54.6  -10.5
+389      Chad      55.2   -9.4</pre>
+    <p class="lead mt">Nigeria and Chad live about 10 years shorter than the line predicts for their income.</p>
+    <p class="note small">Naoero is Nauru, a small Pacific island. A residual asks what else shortens life there. The line cannot answer that.</p>
+  </section>
+
+  <section>
+    <h2>$R^2$ compares the line with the mean</h2>
+    <div class="cols">
+      <div style="flex:0 0 52%">
+        <div class="formula big">$$R^2 = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}$$</div>
+        <p class="small">Top, the line's squared misses. Bottom, the squared misses of the flat line at the mean, $\hat{y} = \bar{y}$.</p>
+      </div>
+      <div style="flex:1">
+        <div class="rows fn">
+          <div class="row c-green"><span class="lab">$R^2 = 1$</span><span class="txt">Every point on the line</span></div>
+          <div class="row c-grey"><span class="lab">$R^2 = 0$</span><span class="txt">No better than the flat line</span></div>
+        </div>
+        <p class="note small mt">Section 4's five points. Line A, $\hat{y} = 4 = \bar{y}$, scored $L = 6$, and line C scored $L = 2.4$. So $R^2 = 1 - 2.4/6 = 0.6$.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Income explains 74% of the spread</h2>
+    <div class="cols">
+      <div style="flex:0 0 58%">
+        <p class="cmd-lab">section5.ipynb · 1.8 · $R^2$</p>
+        <pre><code class="language-python" data-trim>ss_res = (d["resid"] ** 2).sum()
+ss_tot = ((d["life_exp"] - d["life_exp"].mean()) ** 2).sum()
+print("R squared:", round(1 - ss_res / ss_tot, 2))</code></pre>
+        <pre class="out">R squared: 0.74</pre>
+      </div>
+      <div style="flex:1">
+        <p class="bigq">$R^2 = 0.74$</p>
+        <p class="small">The line's squared misses are 26% of the flat line's. The rest, 74% of the spread in life expectancy across the 200 countries, goes with income.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A straight line in dollars misses the curve</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 1.9 · income in thousands of dollars</p>
+        <pre class="sm"><code class="language-python" data-trim>d["gdp_k"] = d["gdp_pc"] / 1000
+c1, c0 = np.polyfit(d["gdp_k"], d["life_exp"], 1)
+print("intercept:", round(c0, 2))
+print("slope:", round(c1, 2))
+resid_k = d["life_exp"] - (c0 + c1 * d["gdp_k"])
+print("R squared:", round(1 - (resid_k ** 2).sum() / ss_tot, 2))</code></pre>
+        <pre class="out">intercept: 71.14
+slope: 0.12
+R squared: 0.36</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-dollars-plot.svg" alt="Life expectancy against GDP per person in thousands of dollars, with a straight line">
+        <p class="note xs">$R^2$ falls from 0.74 to 0.36. Both lines guess the same $y$ for the same 200 countries, so their $R^2$ can be compared.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Two slopes, two meanings</h2>
+    <p class="cmd-lab">section5.ipynb · 1.10 · one more thousand dollars, on the log line and then on the dollar line</p>
+    <pre class="wide"><code class="language-python" data-trim>for g in [1000, 50000]:
+    log_gain = b1 * (np.log10(g + 1000) - np.log10(g))
+    print("from", g, "to", g + 1000, "dollars:", round(log_gain, 2), "and", round(c1, 2), "years")</code></pre>
+    <pre class="out wide">from 1000 to 2000 dollars: 2.9 and 0.12 years
+from 50000 to 51000 dollars: 0.08 and 0.12 years</pre>
+    <div class="grid g2 mt">
+      <div class="tile c-blue"><h4>Log line</h4><p>A tenfold rise always goes with 9.63 years. An extra 1,000 dollars means a lot to a poor country and little to a rich one.</p></div>
+      <div class="tile c-gold"><h4>Dollar line</h4><p>Every extra 1,000 dollars goes with the same 0.12 years, at any income.</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 2: HOW SURE ARE WE? ===== -->
+<section data-section="How sure are we?">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 2</div><h2>How sure are we?</h2></section>
+
+  <section>
+    <h2>The line follows the points</h2>
+    <div class="pg" data-prevent-swipe><div class="pg-main"><svg class="pg-plot" viewBox="0 0 560 430" role="img" aria-label="Five points and their least squares line. Drag a point and the line follows." xmlns="http://www.w3.org/2000/svg"></svg><p class="xs muted screen-only pg-hint">Drag a point. Click an empty spot to add one. Double-click a point to remove it.</p></div><div class="pg-side"><div class="pg-eq" data-k="eq"><i>ŷ</i> = 2.20 + 0.60<i>x</i></div><div class="rows fn"><div class="row c-crim"><span class="lab">$\hat\beta_0$</span><span class="txt"><b data-k="b0">2.20</b>, the height of the line at $x = 0$</span></div><div class="row c-mid"><span class="lab">$\hat\beta_1$</span><span class="txt"><b data-k="b1">0.60</b>, the rise for each step of 1 in $x$</span></div><div class="row c-green"><span class="lab">$R^2$</span><span class="txt"><b data-k="r2">0.60</b></span></div><div class="row c-grey"><span class="lab">$n$</span><span class="txt"><b data-k="n">5</b> points</span></div></div><p class="pg-msg" data-k="msg"></p><p class="note pg-note">Least squares picks the line again after every move. The dashes are the misses it squares and adds.</p><div class="pg-btns screen-only"><button type="button" data-act="reset">Reset</button></div></div><script>(function () {
+  var C = {"pts":[[1,2],[2,4],[3,5],[4,4],[5,5]],"x0":0,"x1":6,"y0":-2,"y1":8,"xt":[0,1,2,3,4,5,6],"yt":[-2,0,2,4,6,8],"W":560,"H":430,"mode":"line"};
+  var root = document.currentScript.parentNode;
+  var svg = root.querySelector('svg.pg-plot'), psvg = root.querySelector('svg.pg-p');
+  var W = C.W, H = C.H, L = 58, R = 18, T = 18, B = 52, MAX = 60;
+  var INK = '#1e2b38', MUTED = '#5b6b7a', GRID = '#dfe4ea', AXIS = '#9aa6b2', CRIM = '#B5123A', BLUE = '#4682B4';
+  var uid = 'pg' + Math.random().toString(36).slice(2, 8);
+  var pts, seed, drag = null, queued = false, last = { i: -1, t: 0 };
+
+  function reset() { pts = C.pts.map(function (p) { return p.slice(); }); seed = 7; }
+
+  /* ---- Student t distribution ---- */
+  function lgamma(z) {
+    var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+      -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+    z -= 1;
+    var x = c[0];
+    for (var i = 1; i < 9; i++) x += c[i] / (z + i);
+    var t = z + 7.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+  function betacf(a, b, x) {
+    var tiny = 1e-300, qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < tiny) d = tiny;
+    d = 1 / d;
+    var h = d;
+    for (var m = 1; m <= 300; m++) {
+      var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 3e-15) break;
+    }
+    return h;
+  }
+  function ibeta(x, a, b) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function twoSided(t, df) { return ibeta(df / (df + t * t), df / 2, 0.5); }
+  function tinv975(df) {
+    var lo = 0, hi = 1000;
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2;
+      if (twoSided(mid, df) > 0.05) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  function tpdf(t, df) {
+    return Math.exp(lgamma((df + 1) / 2) - lgamma(df / 2) - 0.5 * Math.log(df * Math.PI) -
+      (df + 1) / 2 * Math.log(1 + t * t / df));
+  }
+
+  /* ---- least squares, with its uncertainty ---- */
+  function fit(P) {
+    var n = P.length, f = { n: n, ok: false };
+    if (n < 2) { f.why = 'A line needs at least two points.'; return f; }
+    var sx = 0, sy = 0, i;
+    for (i = 0; i < n; i++) { sx += P[i][0]; sy += P[i][1]; }
+    var xb = sx / n, yb = sy / n, sxx = 0, sxy = 0, syy = 0;
+    for (i = 0; i < n; i++) {
+      var dx = P[i][0] - xb, dy = P[i][1] - yb;
+      sxx += dx * dx; sxy += dx * dy; syy += dy * dy;
+    }
+    if (sxx < 1e-9) { f.why = 'All the points share one x, so no single line fits them.'; return f; }
+    var b1 = sxy / sxx, b0 = yb - b1 * xb, sse = 0;
+    for (i = 0; i < n; i++) { var e = P[i][1] - b0 - b1 * P[i][0]; sse += e * e; }
+    f.ok = true; f.b0 = b0; f.b1 = b1; f.xb = xb; f.sxx = sxx; f.sse = sse;
+    f.r2 = syy > 1e-9 ? 1 - sse / syy : null;
+    f.df = n - 2;
+    if (f.df < 1) { f.why = 'With two points the line goes through both. Add a third to measure the scatter.'; return f; }
+    var s2 = sse / f.df;
+    f.s = Math.sqrt(s2);
+    f.se1 = Math.sqrt(s2 / sxx);
+    f.se0 = Math.sqrt(s2 * (1 / n + xb * xb / sxx));
+    f.tq = tinv975(f.df);
+    f.ci0 = [b0 - f.tq * f.se0, b0 + f.tq * f.se0];
+    f.ci1 = [b1 - f.tq * f.se1, b1 + f.tq * f.se1];
+    f.perfect = sse < 1e-12 * Math.max(1, syy);
+    f.p0 = f.perfect ? (Math.abs(b0) < 1e-9 ? 1 : 0) : twoSided(b0 / f.se0, f.df);
+    f.p1 = f.perfect ? (Math.abs(b1) < 1e-9 ? 1 : 0) : twoSided(b1 / f.se1, f.df);
+    if (f.perfect) f.why = 'Every point is on the line, so nothing is left to measure the scatter.';
+    return f;
+  }
+
+  /* ---- formatting ---- */
+  function num(v, d) {
+    var s = v.toFixed(d);
+    if (/^-0(\.0+)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '\u2212');
+  }
+  function f2(v) { return Math.abs(v) >= 1000 ? num(v, 0) : num(v, 2); }
+  function fp(p) { return p < 0.001 ? '< 0.001' : (p < 0.01 ? p.toFixed(3) : p.toFixed(2)); }
+  function tick(v) { return String(v).replace('-', '\u2212'); }
+
+  /* ---- drawing helpers ---- */
+  function X(v) { return L + (v - C.x0) / (C.x1 - C.x0) * (W - L - R); }
+  function Y(v) { return H - B - (v - C.y0) / (C.y1 - C.y0) * (H - T - B); }
+  function line(x1, y1, x2, y2, col, w, extra) {
+    return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' +
+      y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra || '') + '/>';
+  }
+  function text(x, y, s, anchor, size, col, extra) {
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" font-size="' + size +
+      '" fill="' + (col || INK) + '"' + (extra || '') + '>' + s + '</text>';
+  }
+  var HALO = ' stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"';
+  function bh(k, rest) {
+    return '<tspan font-style="italic">\u03b2\u0302</tspan><tspan dy="5" font-size="14">' + k +
+      '</tspan><tspan dy="-5">' + rest + '</tspan>';
+  }
+  function clampY(v) { return Math.max(C.y0, Math.min(C.y1, v)); }
+  function place(cands, w) {
+    var best = cands[0], bestD = -1e9;
+    for (var c = 0; c < cands.length; c++) {
+      var x = cands[c][0], y = cands[c][1], an = cands[c][2];
+      var x0 = an === 'start' ? x : (an === 'end' ? x - w : x - w / 2), x1 = x0 + w, y0 = y - 18, y1 = y + 5;
+      if (x0 < L - 30 || x1 > W - 4 || y0 < T - 10 || y1 > H - B + 2) continue;
+      var d = 1e9;
+      pts.forEach(function (p) {
+        var px = X(p[0]), py = Y(p[1]);
+        var dx = Math.max(x0 - px, 0, px - x1), dy = Math.max(y0 - py, 0, py - y1);
+        d = Math.min(d, Math.sqrt(dx * dx + dy * dy) - 9);
+      });
+      if (d > 4) return cands[c];
+      if (d > bestD) { bestD = d; best = cands[c]; }
+    }
+    return best;
+  }
+
+  function drawPlot(f) {
+    var o = [], clip = ' clip-path="url(#' + uid + ')"';
+    o.push('<defs><clipPath id="' + uid + '"><rect x="' + L + '" y="' + T + '" width="' + (W - L - R) +
+      '" height="' + (H - T - B) + '"/></clipPath></defs>');
+    C.xt.forEach(function (v) {
+      o.push(line(X(v), T, X(v), H - B, GRID, 1));
+      o.push(text(X(v), H - B + 22, tick(v), 'middle', 16, MUTED));
+    });
+    C.yt.forEach(function (v) {
+      o.push(line(L, Y(v), W - R, Y(v), v === 0 ? AXIS : GRID, v === 0 ? 1.5 : 1));
+      o.push(text(L - 10, Y(v) + 5, tick(v), 'end', 16, MUTED));
+    });
+    o.push(line(X(0), T, X(0), H - B, AXIS, 1.5));
+    o.push(text((L + W - R) / 2, H - 8, 'x', 'middle', 19, INK, ' font-style="italic"'));
+    o.push(text(L - 34, T + 6, 'y', 'middle', 19, INK, ' font-style="italic"'));
+
+    if (f.ok) {
+      var yA = function (x) { return f.b0 + f.b1 * x; };
+      if (C.mode === 'sure' && f.df >= 1) {
+        var up = [], dn = [];
+        for (var k = 0; k <= 80; k++) {
+          var x = C.x0 + (C.x1 - C.x0) * k / 80;
+          var h = f.tq * f.s * Math.sqrt(1 / f.n + (x - f.xb) * (x - f.xb) / f.sxx);
+          up.push(X(x).toFixed(1) + ',' + Y(yA(x) + h).toFixed(1));
+          dn.unshift(X(x).toFixed(1) + ',' + Y(yA(x) - h).toFixed(1));
+        }
+        o.push('<polygon points="' + up.concat(dn).join(' ') + '" fill="' + CRIM + '" fill-opacity="0.13"' + clip + '/>');
+      }
+      if (C.mode === 'line') {
+        pts.forEach(function (p) {
+          o.push(line(X(p[0]), Y(p[1]), X(p[0]), Y(yA(p[0])), CRIM, 1.6, ' stroke-dasharray="4 3" opacity="0.75"' + clip));
+        });
+      }
+      o.push(line(X(C.x0), Y(yA(C.x0)), X(C.x1), Y(yA(C.x1)), CRIM, 3, clip));
+
+      var a = Math.min(Math.max(f.xb - 0.5, C.x0 + 0.4), C.x1 - 1.6), ya = yA(a), yb = yA(a + 1);
+      o.push(line(X(a), Y(ya), X(a + 1), Y(ya), MUTED, 2, ' stroke-dasharray="5 4"' + clip));
+      o.push(line(X(a + 1), Y(ya), X(a + 1), Y(yb), MUTED, 2, ' stroke-dasharray="5 4"' + clip));
+      o.push(text(X(a + 0.5), Y(ya) + (f.b1 >= 0 ? 22 : -10), '1', 'middle', 17, INK, HALO));
+      var s1 = f2(f.b1), w1 = 11 * (5 + s1.length), vx = X(a + 1), up = f.b1 >= 0 ? 1 : -1;
+      var c1 = place([[vx + 10, (Y(ya) + Y(yb)) / 2 + 6, 'start'], [vx + 10, Y(ya) + 24 * up + (up < 0 ? 6 : 0), 'start'],
+        [X(a) - 8, Y(ya) + 24 * up + (up < 0 ? 6 : 0), 'end'], [vx + 10, Y(yb) - 12 * up, 'start'],
+        [X(a) - 8, Y(yb) - 12 * up, 'end'], [X(a + 0.5), Y(ya) + 46 * up, 'middle']], w1);
+      o.push(text(c1[0], c1[1], bh('1', ' = ' + s1), c1[2], 18, INK, ' font-weight="bold"' + HALO));
+
+      if (C.mode === 'sure' && f.df >= 1) {
+        var c0 = Y(clampY(f.ci0[0])), c1 = Y(clampY(f.ci0[1]));
+        o.push(line(X(0), c0, X(0), c1, CRIM, 6, ' opacity="0.55"'));
+      }
+      var cy = Y(clampY(f.b0)), off = f.b0 > C.y1 || f.b0 < C.y0;
+      o.push('<circle cx="' + X(0).toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7.5" fill="' + (off ? '#fff' : CRIM) +
+        '" stroke="' + (off ? CRIM : '#fff') + '" stroke-width="2.5"/>');
+      var s0 = f2(f.b0), w0 = 11 * (5 + s0.length), below = [[X(0) + 12, cy + 26, 'start'], [X(0) + 12, cy + 48, 'start']],
+        above = [[X(0) + 12, cy - 14, 'start'], [X(0) + 12, cy - 36, 'start']];
+      var c0p = place((f.b1 >= 0 ? below.concat(above) : above.concat(below)).concat([[X(0) + 64, cy + 26, 'start'],
+        [X(0) + 64, cy - 14, 'start']]), w0);
+      o.push(text(c0p[0], c0p[1], bh('0', ' = ' + s0), 'start', 18, INK, ' font-weight="bold"' + HALO));
+    }
+
+    pts.forEach(function (p) {
+      o.push('<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="8" fill="' + INK +
+        '" stroke="#fff" stroke-width="2.5" pointer-events="none"/>');
+    });
+    pts.forEach(function (p, i) {
+      o.push('<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) +
+        '" r="17" fill="transparent" data-i="' + i + '" style="cursor:grab"/>');
+    });
+    svg.innerHTML = o.join('');
+  }
+
+  function drawP(f) {
+    var w = 440, l = 22, r = 22, top = 56, axisY = 150, barY = 198, o = [];
+    o.push(text(l, 20, 'If the true slope were 0', 'start', 16, MUTED));
+    if (!f.ok || f.df < 1) { psvg.innerHTML = o.join('') + text(w / 2, 112, 'Needs 3 or more points', 'middle', 17, MUTED); return; }
+    if (f.perfect) { psvg.innerHTML = o.join('') + text(w / 2, 112, 'A perfect fit leaves no scatter', 'middle', 17, MUTED); return; }
+    var se = f.se1, b = f.b1, ab = Math.abs(b), half = f.tq * se;
+    var Rg = Math.max(ab + half, 3.5 * se) * 1.08;
+    var PX = function (v) { return l + (v + Rg) / (2 * Rg) * (w - l - r); };
+    var k = (axisY - top) / tpdf(0, f.df);
+    var Py = function (v) { return axisY - k * tpdf(v / se, f.df); };
+    function poly(a, c) {
+      if (c - a <= 1e-12) return '';
+      var p = [];
+      for (var i = 0; i <= 60; i++) { var v = a + (c - a) * i / 60; p.push(PX(v).toFixed(1) + ',' + Py(v).toFixed(1)); }
+      p.push(PX(c).toFixed(1) + ',' + axisY, PX(a).toFixed(1) + ',' + axisY);
+      return '<polygon points="' + p.join(' ') + '" fill="' + CRIM + '" fill-opacity="0.4"/>';
+    }
+    o.push(text(w - r, 20, 'shaded area: p = ' + fp(f.p1).replace('< ', '&lt; '), 'end', 16, CRIM, ' font-weight="bold"'));
+    o.push(poly(ab, Rg), poly(-Rg, -ab));
+    var c = [];
+    for (var i = 0; i <= 160; i++) { var v = -Rg + 2 * Rg * i / 160; c.push(PX(v).toFixed(1) + ',' + Py(v).toFixed(1)); }
+    o.push('<polyline points="' + c.join(' ') + '" fill="none" stroke="' + INK + '" stroke-width="2"/>');
+    o.push(line(l, axisY, w - r, axisY, AXIS, 1.5));
+    var raw = Rg / 2.5, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / mag;
+    var step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * mag;
+    for (var t = Math.ceil(-Rg / step) * step; t <= Rg + 1e-9; t += step) {
+      var tv = Math.abs(t) < step / 1e6 ? 0 : t;
+      o.push(line(PX(tv), axisY, PX(tv), axisY + 5, AXIS, 1.5));
+      o.push(text(PX(tv), axisY + 21, tick(+tv.toPrecision(6)), 'middle', 14, MUTED));
+    }
+    o.push(line(PX(0), top - 12, PX(0), barY + 10, MUTED, 1.5, ' stroke-dasharray="4 4"'));
+    o.push(line(PX(b), axisY, PX(b), top - 6, CRIM, 2.5));
+    var lx = PX(b), anchor = lx > w - 110 ? 'end' : (lx < 110 ? 'start' : 'middle');
+    o.push(text(lx, top - 12, bh('1', ' = ' + f2(b)), anchor, 17, INK, ' font-weight="bold"' + HALO));
+    o.push(line(PX(f.ci1[0]), barY, PX(f.ci1[1]), barY, BLUE, 4));
+    o.push(line(PX(f.ci1[0]), barY - 7, PX(f.ci1[0]), barY + 7, BLUE, 2.5));
+    o.push(line(PX(f.ci1[1]), barY - 7, PX(f.ci1[1]), barY + 7, BLUE, 2.5));
+    o.push('<circle cx="' + PX(b).toFixed(1) + '" cy="' + barY + '" r="5.5" fill="' + BLUE + '" stroke="#fff" stroke-width="2"/>');
+    var right = PX(f.ci1[1]) + 80 < w;
+    o.push(text(right ? PX(f.ci1[1]) + 10 : PX(f.ci1[0]) - 10, barY + 5, '95% CI', right ? 'start' : 'end', 15, BLUE,
+      ' font-weight="bold"'));
+    psvg.innerHTML = o.join('');
+  }
+
+  function set(k, s) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-k="' + k + '"]'), function (el) { el.innerHTML = s; });
+  }
+  function readout(f) {
+    set('n', String(f.n));
+    set('msg', f.why || '');
+    if (!f.ok) {
+      ['eq', 'b0', 'b1', 'r2', 'ci0', 'ci1', 'p0', 'p1'].forEach(function (k) { set(k, '\u2013'); });
+      return;
+    }
+    set('eq', '<i>\u0177</i> = ' + f2(f.b0) + (f.b1 < 0 ? ' \u2212 ' : ' + ') + f2(Math.abs(f.b1)) + '<i>x</i>');
+    set('b0', f2(f.b0));
+    set('b1', f2(f.b1));
+    set('r2', f.r2 === null ? '\u2013' : num(f.r2, 2));
+    if (f.df >= 1) {
+      set('ci0', f2(f.ci0[0]) + ' to ' + f2(f.ci0[1]));
+      set('ci1', f2(f.ci1[0]) + ' to ' + f2(f.ci1[1]));
+      set('p0', fp(f.p0).replace('< ', '&lt; '));
+      set('p1', fp(f.p1).replace('< ', '&lt; '));
+    } else {
+      ['ci0', 'ci1', 'p0', 'p1'].forEach(function (k) { set(k, '\u2013'); });
+    }
+  }
+  function draw() {
+    var f = fit(pts);
+    drawPlot(f);
+    readout(f);
+    if (psvg) drawP(f);
+    root.__pg = { pts: pts, fit: f };
+  }
+
+  /* ---- interaction ---- */
+  function toData(e) {
+    var r = svg.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H;
+    return [C.x0 + (px - L) / (W - L - R) * (C.x1 - C.x0), C.y0 + (H - B - py) / (H - T - B) * (C.y1 - C.y0)];
+  }
+  function snap(p) {
+    var x = Math.max(C.x0, Math.min(C.x1, p[0])), y = Math.max(C.y0, Math.min(C.y1, p[1]));
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; draw(); });
+  }
+  svg.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    var p = toData(e), hit = e.target.getAttribute && e.target.getAttribute('data-i'), now = Date.now(), i;
+    if (p[0] < C.x0 || p[0] > C.x1 || p[1] < C.y0 || p[1] > C.y1) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (hit !== null && hit !== undefined) {
+      i = +hit;
+      if (last.i === i && now - last.t < 400) {
+        pts.splice(i, 1);
+        last = { i: -1, t: 0 };
+        draw();
+        return;
+      }
+    } else {
+      if (pts.length >= MAX) return;
+      pts.push(snap(p));
+      i = pts.length - 1;
+      draw();
+    }
+    last = { i: i, t: now };
+    drag = i;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no live pointer */ }
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (drag === null) return;
+    e.stopPropagation();
+    var q = snap(toData(e));
+    if (q[0] === pts[drag][0] && q[1] === pts[drag][1]) return;
+    pts[drag] = q;
+    last = { i: -1, t: 0 };
+    queue();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { svg.addEventListener(t, function () { drag = null; }); });
+
+  function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+  function gauss() { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
+  Array.prototype.forEach.call(root.querySelectorAll('button[data-act]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var act = btn.getAttribute('data-act');
+      if (act === 'reset') reset();
+      if (act === 'add') {
+        var f = fit(pts), sd = f.ok && f.df >= 1 ? f.s : 0.8;
+        for (var j = 0; j < 10 && pts.length < MAX; j++) {
+          var x = C.x0 + 0.5 + (C.x1 - C.x0 - 1) * rnd();
+          var y = f.ok ? f.b0 + f.b1 * x + sd * gauss() : C.y0 + (C.y1 - C.y0) * rnd();
+          pts.push(snap([x, Math.max(C.y0 + 0.2, Math.min(C.y1 - 0.2, y))]));
+        }
+      }
+      btn.blur();
+      draw();
+    });
+  });
+  root.__pgSet = function (P) { pts = P.map(function (p) { return p.slice(); }); draw(); };
+  reset();
+  draw();
+})();
+</script></div>
+  </section>
+
+  <section>
+    <h2>How sure is the line?</h2>
+    <div class="pg" data-prevent-swipe><div class="pg-main"><svg class="pg-plot" viewBox="0 0 560 430" role="img" aria-label="Five points, their least squares line and its 95% confidence band. Drag a point and the line, the band and the numbers follow." xmlns="http://www.w3.org/2000/svg"></svg><p class="xs muted screen-only pg-hint">Drag a point. Click an empty spot to add one. Double-click a point to remove it.</p><p class="note pg-note">The shaded band is a 95% confidence band for the line. At $x = 0$ it is the interval of $\hat\beta_0$.</p></div><div class="pg-side"><table class="pg-tab"><thead><tr><th></th><th>Estimate</th><th>95% CI</th><th>p-value</th></tr></thead><tbody><tr><td>$\hat\beta_0$</td><td data-k="b0">2.20</td><td data-k="ci0">−0.79 to 5.19</td><td data-k="p0">0.10</td></tr><tr><td>$\hat\beta_1$</td><td data-k="b1">0.60</td><td data-k="ci1">−0.30 to 1.50</td><td data-k="p1">0.12</td></tr></tbody></table><p class="pg-n">$n$ = <span data-k="n">5</span> points</p><svg class="pg-p" viewBox="0 0 440 230" role="img" aria-label="The spread of slopes that chance would give if the true slope were 0, with the tails beyond the fitted slope shaded, and the 95% confidence interval of the slope below"></svg><p class="pg-msg" data-k="msg"></p><div class="pg-btns screen-only"><button type="button" class="alt" data-act="add">Add 10 points</button><button type="button" data-act="reset">Reset</button></div></div><script>(function () {
+  var C = {"pts":[[1,2],[2,4],[3,5],[4,4],[5,5]],"x0":0,"x1":6,"y0":-2,"y1":8,"xt":[0,1,2,3,4,5,6],"yt":[-2,0,2,4,6,8],"W":560,"H":430,"mode":"sure"};
+  var root = document.currentScript.parentNode;
+  var svg = root.querySelector('svg.pg-plot'), psvg = root.querySelector('svg.pg-p');
+  var W = C.W, H = C.H, L = 58, R = 18, T = 18, B = 52, MAX = 60;
+  var INK = '#1e2b38', MUTED = '#5b6b7a', GRID = '#dfe4ea', AXIS = '#9aa6b2', CRIM = '#B5123A', BLUE = '#4682B4';
+  var uid = 'pg' + Math.random().toString(36).slice(2, 8);
+  var pts, seed, drag = null, queued = false, last = { i: -1, t: 0 };
+
+  function reset() { pts = C.pts.map(function (p) { return p.slice(); }); seed = 7; }
+
+  /* ---- Student t distribution ---- */
+  function lgamma(z) {
+    var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+      -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+    z -= 1;
+    var x = c[0];
+    for (var i = 1; i < 9; i++) x += c[i] / (z + i);
+    var t = z + 7.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+  function betacf(a, b, x) {
+    var tiny = 1e-300, qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < tiny) d = tiny;
+    d = 1 / d;
+    var h = d;
+    for (var m = 1; m <= 300; m++) {
+      var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 3e-15) break;
+    }
+    return h;
+  }
+  function ibeta(x, a, b) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function twoSided(t, df) { return ibeta(df / (df + t * t), df / 2, 0.5); }
+  function tinv975(df) {
+    var lo = 0, hi = 1000;
+    for (var i = 0; i < 200; i++) {
+      var mid = (lo + hi) / 2;
+      if (twoSided(mid, df) > 0.05) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  function tpdf(t, df) {
+    return Math.exp(lgamma((df + 1) / 2) - lgamma(df / 2) - 0.5 * Math.log(df * Math.PI) -
+      (df + 1) / 2 * Math.log(1 + t * t / df));
+  }
+
+  /* ---- least squares, with its uncertainty ---- */
+  function fit(P) {
+    var n = P.length, f = { n: n, ok: false };
+    if (n < 2) { f.why = 'A line needs at least two points.'; return f; }
+    var sx = 0, sy = 0, i;
+    for (i = 0; i < n; i++) { sx += P[i][0]; sy += P[i][1]; }
+    var xb = sx / n, yb = sy / n, sxx = 0, sxy = 0, syy = 0;
+    for (i = 0; i < n; i++) {
+      var dx = P[i][0] - xb, dy = P[i][1] - yb;
+      sxx += dx * dx; sxy += dx * dy; syy += dy * dy;
+    }
+    if (sxx < 1e-9) { f.why = 'All the points share one x, so no single line fits them.'; return f; }
+    var b1 = sxy / sxx, b0 = yb - b1 * xb, sse = 0;
+    for (i = 0; i < n; i++) { var e = P[i][1] - b0 - b1 * P[i][0]; sse += e * e; }
+    f.ok = true; f.b0 = b0; f.b1 = b1; f.xb = xb; f.sxx = sxx; f.sse = sse;
+    f.r2 = syy > 1e-9 ? 1 - sse / syy : null;
+    f.df = n - 2;
+    if (f.df < 1) { f.why = 'With two points the line goes through both. Add a third to measure the scatter.'; return f; }
+    var s2 = sse / f.df;
+    f.s = Math.sqrt(s2);
+    f.se1 = Math.sqrt(s2 / sxx);
+    f.se0 = Math.sqrt(s2 * (1 / n + xb * xb / sxx));
+    f.tq = tinv975(f.df);
+    f.ci0 = [b0 - f.tq * f.se0, b0 + f.tq * f.se0];
+    f.ci1 = [b1 - f.tq * f.se1, b1 + f.tq * f.se1];
+    f.perfect = sse < 1e-12 * Math.max(1, syy);
+    f.p0 = f.perfect ? (Math.abs(b0) < 1e-9 ? 1 : 0) : twoSided(b0 / f.se0, f.df);
+    f.p1 = f.perfect ? (Math.abs(b1) < 1e-9 ? 1 : 0) : twoSided(b1 / f.se1, f.df);
+    if (f.perfect) f.why = 'Every point is on the line, so nothing is left to measure the scatter.';
+    return f;
+  }
+
+  /* ---- formatting ---- */
+  function num(v, d) {
+    var s = v.toFixed(d);
+    if (/^-0(\.0+)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '\u2212');
+  }
+  function f2(v) { return Math.abs(v) >= 1000 ? num(v, 0) : num(v, 2); }
+  function fp(p) { return p < 0.001 ? '< 0.001' : (p < 0.01 ? p.toFixed(3) : p.toFixed(2)); }
+  function tick(v) { return String(v).replace('-', '\u2212'); }
+
+  /* ---- drawing helpers ---- */
+  function X(v) { return L + (v - C.x0) / (C.x1 - C.x0) * (W - L - R); }
+  function Y(v) { return H - B - (v - C.y0) / (C.y1 - C.y0) * (H - T - B); }
+  function line(x1, y1, x2, y2, col, w, extra) {
+    return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' +
+      y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra || '') + '/>';
+  }
+  function text(x, y, s, anchor, size, col, extra) {
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" font-size="' + size +
+      '" fill="' + (col || INK) + '"' + (extra || '') + '>' + s + '</text>';
+  }
+  var HALO = ' stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"';
+  function bh(k, rest) {
+    return '<tspan font-style="italic">\u03b2\u0302</tspan><tspan dy="5" font-size="14">' + k +
+      '</tspan><tspan dy="-5">' + rest + '</tspan>';
+  }
+  function clampY(v) { return Math.max(C.y0, Math.min(C.y1, v)); }
+  function place(cands, w) {
+    var best = cands[0], bestD = -1e9;
+    for (var c = 0; c < cands.length; c++) {
+      var x = cands[c][0], y = cands[c][1], an = cands[c][2];
+      var x0 = an === 'start' ? x : (an === 'end' ? x - w : x - w / 2), x1 = x0 + w, y0 = y - 18, y1 = y + 5;
+      if (x0 < L - 30 || x1 > W - 4 || y0 < T - 10 || y1 > H - B + 2) continue;
+      var d = 1e9;
+      pts.forEach(function (p) {
+        var px = X(p[0]), py = Y(p[1]);
+        var dx = Math.max(x0 - px, 0, px - x1), dy = Math.max(y0 - py, 0, py - y1);
+        d = Math.min(d, Math.sqrt(dx * dx + dy * dy) - 9);
+      });
+      if (d > 4) return cands[c];
+      if (d > bestD) { bestD = d; best = cands[c]; }
+    }
+    return best;
+  }
+
+  function drawPlot(f) {
+    var o = [], clip = ' clip-path="url(#' + uid + ')"';
+    o.push('<defs><clipPath id="' + uid + '"><rect x="' + L + '" y="' + T + '" width="' + (W - L - R) +
+      '" height="' + (H - T - B) + '"/></clipPath></defs>');
+    C.xt.forEach(function (v) {
+      o.push(line(X(v), T, X(v), H - B, GRID, 1));
+      o.push(text(X(v), H - B + 22, tick(v), 'middle', 16, MUTED));
+    });
+    C.yt.forEach(function (v) {
+      o.push(line(L, Y(v), W - R, Y(v), v === 0 ? AXIS : GRID, v === 0 ? 1.5 : 1));
+      o.push(text(L - 10, Y(v) + 5, tick(v), 'end', 16, MUTED));
+    });
+    o.push(line(X(0), T, X(0), H - B, AXIS, 1.5));
+    o.push(text((L + W - R) / 2, H - 8, 'x', 'middle', 19, INK, ' font-style="italic"'));
+    o.push(text(L - 34, T + 6, 'y', 'middle', 19, INK, ' font-style="italic"'));
+
+    if (f.ok) {
+      var yA = function (x) { return f.b0 + f.b1 * x; };
+      if (C.mode === 'sure' && f.df >= 1) {
+        var up = [], dn = [];
+        for (var k = 0; k <= 80; k++) {
+          var x = C.x0 + (C.x1 - C.x0) * k / 80;
+          var h = f.tq * f.s * Math.sqrt(1 / f.n + (x - f.xb) * (x - f.xb) / f.sxx);
+          up.push(X(x).toFixed(1) + ',' + Y(yA(x) + h).toFixed(1));
+          dn.unshift(X(x).toFixed(1) + ',' + Y(yA(x) - h).toFixed(1));
+        }
+        o.push('<polygon points="' + up.concat(dn).join(' ') + '" fill="' + CRIM + '" fill-opacity="0.13"' + clip + '/>');
+      }
+      if (C.mode === 'line') {
+        pts.forEach(function (p) {
+          o.push(line(X(p[0]), Y(p[1]), X(p[0]), Y(yA(p[0])), CRIM, 1.6, ' stroke-dasharray="4 3" opacity="0.75"' + clip));
+        });
+      }
+      o.push(line(X(C.x0), Y(yA(C.x0)), X(C.x1), Y(yA(C.x1)), CRIM, 3, clip));
+
+      var a = Math.min(Math.max(f.xb - 0.5, C.x0 + 0.4), C.x1 - 1.6), ya = yA(a), yb = yA(a + 1);
+      o.push(line(X(a), Y(ya), X(a + 1), Y(ya), MUTED, 2, ' stroke-dasharray="5 4"' + clip));
+      o.push(line(X(a + 1), Y(ya), X(a + 1), Y(yb), MUTED, 2, ' stroke-dasharray="5 4"' + clip));
+      o.push(text(X(a + 0.5), Y(ya) + (f.b1 >= 0 ? 22 : -10), '1', 'middle', 17, INK, HALO));
+      var s1 = f2(f.b1), w1 = 11 * (5 + s1.length), vx = X(a + 1), up = f.b1 >= 0 ? 1 : -1;
+      var c1 = place([[vx + 10, (Y(ya) + Y(yb)) / 2 + 6, 'start'], [vx + 10, Y(ya) + 24 * up + (up < 0 ? 6 : 0), 'start'],
+        [X(a) - 8, Y(ya) + 24 * up + (up < 0 ? 6 : 0), 'end'], [vx + 10, Y(yb) - 12 * up, 'start'],
+        [X(a) - 8, Y(yb) - 12 * up, 'end'], [X(a + 0.5), Y(ya) + 46 * up, 'middle']], w1);
+      o.push(text(c1[0], c1[1], bh('1', ' = ' + s1), c1[2], 18, INK, ' font-weight="bold"' + HALO));
+
+      if (C.mode === 'sure' && f.df >= 1) {
+        var c0 = Y(clampY(f.ci0[0])), c1 = Y(clampY(f.ci0[1]));
+        o.push(line(X(0), c0, X(0), c1, CRIM, 6, ' opacity="0.55"'));
+      }
+      var cy = Y(clampY(f.b0)), off = f.b0 > C.y1 || f.b0 < C.y0;
+      o.push('<circle cx="' + X(0).toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7.5" fill="' + (off ? '#fff' : CRIM) +
+        '" stroke="' + (off ? CRIM : '#fff') + '" stroke-width="2.5"/>');
+      var s0 = f2(f.b0), w0 = 11 * (5 + s0.length), below = [[X(0) + 12, cy + 26, 'start'], [X(0) + 12, cy + 48, 'start']],
+        above = [[X(0) + 12, cy - 14, 'start'], [X(0) + 12, cy - 36, 'start']];
+      var c0p = place((f.b1 >= 0 ? below.concat(above) : above.concat(below)).concat([[X(0) + 64, cy + 26, 'start'],
+        [X(0) + 64, cy - 14, 'start']]), w0);
+      o.push(text(c0p[0], c0p[1], bh('0', ' = ' + s0), 'start', 18, INK, ' font-weight="bold"' + HALO));
+    }
+
+    pts.forEach(function (p) {
+      o.push('<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="8" fill="' + INK +
+        '" stroke="#fff" stroke-width="2.5" pointer-events="none"/>');
+    });
+    pts.forEach(function (p, i) {
+      o.push('<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) +
+        '" r="17" fill="transparent" data-i="' + i + '" style="cursor:grab"/>');
+    });
+    svg.innerHTML = o.join('');
+  }
+
+  function drawP(f) {
+    var w = 440, l = 22, r = 22, top = 56, axisY = 150, barY = 198, o = [];
+    o.push(text(l, 20, 'If the true slope were 0', 'start', 16, MUTED));
+    if (!f.ok || f.df < 1) { psvg.innerHTML = o.join('') + text(w / 2, 112, 'Needs 3 or more points', 'middle', 17, MUTED); return; }
+    if (f.perfect) { psvg.innerHTML = o.join('') + text(w / 2, 112, 'A perfect fit leaves no scatter', 'middle', 17, MUTED); return; }
+    var se = f.se1, b = f.b1, ab = Math.abs(b), half = f.tq * se;
+    var Rg = Math.max(ab + half, 3.5 * se) * 1.08;
+    var PX = function (v) { return l + (v + Rg) / (2 * Rg) * (w - l - r); };
+    var k = (axisY - top) / tpdf(0, f.df);
+    var Py = function (v) { return axisY - k * tpdf(v / se, f.df); };
+    function poly(a, c) {
+      if (c - a <= 1e-12) return '';
+      var p = [];
+      for (var i = 0; i <= 60; i++) { var v = a + (c - a) * i / 60; p.push(PX(v).toFixed(1) + ',' + Py(v).toFixed(1)); }
+      p.push(PX(c).toFixed(1) + ',' + axisY, PX(a).toFixed(1) + ',' + axisY);
+      return '<polygon points="' + p.join(' ') + '" fill="' + CRIM + '" fill-opacity="0.4"/>';
+    }
+    o.push(text(w - r, 20, 'shaded area: p = ' + fp(f.p1).replace('< ', '&lt; '), 'end', 16, CRIM, ' font-weight="bold"'));
+    o.push(poly(ab, Rg), poly(-Rg, -ab));
+    var c = [];
+    for (var i = 0; i <= 160; i++) { var v = -Rg + 2 * Rg * i / 160; c.push(PX(v).toFixed(1) + ',' + Py(v).toFixed(1)); }
+    o.push('<polyline points="' + c.join(' ') + '" fill="none" stroke="' + INK + '" stroke-width="2"/>');
+    o.push(line(l, axisY, w - r, axisY, AXIS, 1.5));
+    var raw = Rg / 2.5, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / mag;
+    var step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * mag;
+    for (var t = Math.ceil(-Rg / step) * step; t <= Rg + 1e-9; t += step) {
+      var tv = Math.abs(t) < step / 1e6 ? 0 : t;
+      o.push(line(PX(tv), axisY, PX(tv), axisY + 5, AXIS, 1.5));
+      o.push(text(PX(tv), axisY + 21, tick(+tv.toPrecision(6)), 'middle', 14, MUTED));
+    }
+    o.push(line(PX(0), top - 12, PX(0), barY + 10, MUTED, 1.5, ' stroke-dasharray="4 4"'));
+    o.push(line(PX(b), axisY, PX(b), top - 6, CRIM, 2.5));
+    var lx = PX(b), anchor = lx > w - 110 ? 'end' : (lx < 110 ? 'start' : 'middle');
+    o.push(text(lx, top - 12, bh('1', ' = ' + f2(b)), anchor, 17, INK, ' font-weight="bold"' + HALO));
+    o.push(line(PX(f.ci1[0]), barY, PX(f.ci1[1]), barY, BLUE, 4));
+    o.push(line(PX(f.ci1[0]), barY - 7, PX(f.ci1[0]), barY + 7, BLUE, 2.5));
+    o.push(line(PX(f.ci1[1]), barY - 7, PX(f.ci1[1]), barY + 7, BLUE, 2.5));
+    o.push('<circle cx="' + PX(b).toFixed(1) + '" cy="' + barY + '" r="5.5" fill="' + BLUE + '" stroke="#fff" stroke-width="2"/>');
+    var right = PX(f.ci1[1]) + 80 < w;
+    o.push(text(right ? PX(f.ci1[1]) + 10 : PX(f.ci1[0]) - 10, barY + 5, '95% CI', right ? 'start' : 'end', 15, BLUE,
+      ' font-weight="bold"'));
+    psvg.innerHTML = o.join('');
+  }
+
+  function set(k, s) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-k="' + k + '"]'), function (el) { el.innerHTML = s; });
+  }
+  function readout(f) {
+    set('n', String(f.n));
+    set('msg', f.why || '');
+    if (!f.ok) {
+      ['eq', 'b0', 'b1', 'r2', 'ci0', 'ci1', 'p0', 'p1'].forEach(function (k) { set(k, '\u2013'); });
+      return;
+    }
+    set('eq', '<i>\u0177</i> = ' + f2(f.b0) + (f.b1 < 0 ? ' \u2212 ' : ' + ') + f2(Math.abs(f.b1)) + '<i>x</i>');
+    set('b0', f2(f.b0));
+    set('b1', f2(f.b1));
+    set('r2', f.r2 === null ? '\u2013' : num(f.r2, 2));
+    if (f.df >= 1) {
+      set('ci0', f2(f.ci0[0]) + ' to ' + f2(f.ci0[1]));
+      set('ci1', f2(f.ci1[0]) + ' to ' + f2(f.ci1[1]));
+      set('p0', fp(f.p0).replace('< ', '&lt; '));
+      set('p1', fp(f.p1).replace('< ', '&lt; '));
+    } else {
+      ['ci0', 'ci1', 'p0', 'p1'].forEach(function (k) { set(k, '\u2013'); });
+    }
+  }
+  function draw() {
+    var f = fit(pts);
+    drawPlot(f);
+    readout(f);
+    if (psvg) drawP(f);
+    root.__pg = { pts: pts, fit: f };
+  }
+
+  /* ---- interaction ---- */
+  function toData(e) {
+    var r = svg.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H;
+    return [C.x0 + (px - L) / (W - L - R) * (C.x1 - C.x0), C.y0 + (H - B - py) / (H - T - B) * (C.y1 - C.y0)];
+  }
+  function snap(p) {
+    var x = Math.max(C.x0, Math.min(C.x1, p[0])), y = Math.max(C.y0, Math.min(C.y1, p[1]));
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; draw(); });
+  }
+  svg.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    var p = toData(e), hit = e.target.getAttribute && e.target.getAttribute('data-i'), now = Date.now(), i;
+    if (p[0] < C.x0 || p[0] > C.x1 || p[1] < C.y0 || p[1] > C.y1) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (hit !== null && hit !== undefined) {
+      i = +hit;
+      if (last.i === i && now - last.t < 400) {
+        pts.splice(i, 1);
+        last = { i: -1, t: 0 };
+        draw();
+        return;
+      }
+    } else {
+      if (pts.length >= MAX) return;
+      pts.push(snap(p));
+      i = pts.length - 1;
+      draw();
+    }
+    last = { i: i, t: now };
+    drag = i;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no live pointer */ }
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (drag === null) return;
+    e.stopPropagation();
+    var q = snap(toData(e));
+    if (q[0] === pts[drag][0] && q[1] === pts[drag][1]) return;
+    pts[drag] = q;
+    last = { i: -1, t: 0 };
+    queue();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { svg.addEventListener(t, function () { drag = null; }); });
+
+  function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+  function gauss() { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
+  Array.prototype.forEach.call(root.querySelectorAll('button[data-act]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var act = btn.getAttribute('data-act');
+      if (act === 'reset') reset();
+      if (act === 'add') {
+        var f = fit(pts), sd = f.ok && f.df >= 1 ? f.s : 0.8;
+        for (var j = 0; j < 10 && pts.length < MAX; j++) {
+          var x = C.x0 + 0.5 + (C.x1 - C.x0 - 1) * rnd();
+          var y = f.ok ? f.b0 + f.b1 * x + sd * gauss() : C.y0 + (C.y1 - C.y0) * rnd();
+          pts.push(snap([x, Math.max(C.y0 + 0.2, Math.min(C.y1 - 0.2, y))]));
+        }
+      }
+      btn.blur();
+      draw();
+    });
+  });
+  root.__pgSet = function (P) { pts = P.map(function (p) { return p.slice(); }); draw(); };
+  reset();
+  draw();
+})();
+</script></div>
+  </section>
+
+  <section>
+    <h2>A 95% confidence interval</h2>
+    <p class="bigq">A range for the true slope,<br>made so that it is right 95 times out of 100.</p>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Built from</span><span class="txt">The slope, how far the points scatter around the line, and how many points there are</span></div>
+      <div class="row c-green"><span class="lab">95%</span><span class="txt">Repeat the study many times, and 95 of every 100 intervals made this way hold the true slope</span></div>
+      <div class="row c-mag"><span class="lab">Narrower</span><span class="txt">With more points, or with points closer to the line</span></div>
+    </div>
+    <p class="note small mt">The shaded band does the same for the whole line. It shows where the true line could run. It is not a range for single points, which scatter much further.</p>
+  </section>
+
+  <section>
+    <h2>A p-value</h2>
+    <p class="bigq">If the true slope were 0, how often would chance<br>give a slope this far from 0?</p>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Small p</span><span class="txt">Chance alone rarely gives a slope this big. The data speak against a true slope of 0</span></div>
+      <div class="row c-gold"><span class="lab">Large p</span><span class="txt">Chance alone could give this slope. The data cannot rule out a true slope of 0</span></div>
+      <div class="row c-mag"><span class="lab">It is not</span><span class="txt">The chance that the true slope is 0</span></div>
+    </div>
+    <p class="note small mt">$p &lt; 0.05$ exactly when the 95% interval leaves out 0. Papers call this <em>statistically significant</em>. Section 7 shows where these numbers come from.</p>
+  </section>
+
+  <section>
+    <h2>Our real slope, with its interval</h2>
+    <div class="cols">
+      <div style="flex:0 0 58%">
+        <p class="cmd-lab">section5.ipynb · 2.1 · the same line, fitted with statsmodels</p>
+        <pre><code class="language-python" data-trim>fit = smf.ols("life_exp ~ log_gdp", data=d).fit()
+ci = fit.conf_int()
+print("slope:", round(fit.params["log_gdp"], 2))
+print("95% CI:", round(ci.loc["log_gdp", 0], 2), "to", round(ci.loc["log_gdp", 1], 2))
+print("p-value:", fit.pvalues["log_gdp"])</code></pre>
+        <pre class="out">slope: 9.63
+95% CI: 8.82 to 10.44
+p-value: 2.764020864531754e-59</pre>
+      </div>
+      <div style="flex:1">
+        <div class="rows fn">
+          <div class="row c-crim"><span class="lab">Slope</span><span class="txt">9.63 years per tenfold income</span></div>
+          <div class="row c-blue"><span class="lab">95% CI</span><span class="txt">8.82 to 10.44 years</span></div>
+          <div class="row c-green"><span class="lab">p-value</span><span class="txt">$p &lt; 0.001$</span></div>
+        </div>
+        <p class="note xs mt">Python writes 2.76e-59 for $2.76 \times 10^{-59}$, a decimal point followed by 58 zeros. With 200 countries, chance alone almost never gives a slope this far from 0.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 3: MORE THAN ONE X ===== -->
+<section data-section="More than one x">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 3</div><h2>More than one x</h2></section>
+
+  <section>
+    <h2>Urban share alone</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 3.1 · one x, the urban share</p>
+        <pre class="sm"><code class="language-python" data-trim>alone = smf.ols("life_exp ~ urban", data=d).fit()
+print(alone.params.round(2))
+print("R squared:", round(alone.rsquared, 2))</code></pre>
+        <pre class="out">Intercept    62.85
+urban         0.18
+dtype: float64
+R squared: 0.32</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-urban-plot.svg" alt="Life expectancy against the share of people living in cities">
+        <p class="note xs">A country 10 points more urban has a life expectancy 1.8 years higher on average. $R^2 = 0.32$.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Multiple regression, one slope for each x</h2>
+    <div class="formula big">$$\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_p x_p$$</div>
+    <p class="bigq sm">$\beta_j$ is the change in the mean of $y$ for a one-unit rise in $x_j$,<br>when all the other $x$ are held constant.</p>
+    <div class="grid g2">
+      <div class="tile c-blue"><h4>Fit</h4><p>Least squares again. Minimise $$\sum_{i=1}^{n} (y_i - \beta_0 - \beta_1 x_{1i} - \beta_2 x_{2i})^2$$</p></div>
+      <div class="tile c-green"><h4>Solve</h4><p>Set the slope of the loss along each $\beta$ to zero. Three unknowns give three equations, as two gave two in Section 4.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Income and urban share together</h2>
+    <div class="cols">
+      <div style="flex:0 0 56%">
+        <p class="cmd-lab">section5.ipynb · 3.2 · two x at once</p>
+        <pre><code class="language-python" data-trim>both = smf.ols("life_exp ~ log_gdp + urban", data=d).fit()
+print(both.params.round(2))
+print("R squared:", round(both.rsquared, 2))</code></pre>
+        <pre class="out">Intercept    36.22
+log_gdp       9.34
+urban         0.01
+dtype: float64
+R squared: 0.74</pre>
+      </div>
+      <div style="flex:1">
+        <p class="small">One fit gives both slopes. $R^2 = 0.74$, the same as for income alone.</p>
+      </div>
+    </div>
+    <div class="formula">$$\hat{y} = 36.22 + 9.34 \, \text{log GDP} + 0.01 \, \text{urban}$$</div>
+  </section>
+
+  <section>
+    <h2>Holding income fixed, urban share adds little</h2>
+    <table class="tbl ctrl">
+      <thead><tr><th>Model</th><th>Slope of urban share</th><th>10 points more urban</th></tr></thead>
+      <tbody>
+        <tr><td>Urban share alone</td><td>0.18</td><td>1.8 more years</td></tr>
+        <tr><td>With log GDP</td><td>0.01</td><td>0.1 more years, at the same income</td></tr>
+      </tbody>
+    </table>
+    <p class="lead mt">Richer countries are more urban. Alone, urban share takes the credit for income. With income held fixed, it adds almost nothing.</p>
+    <p class="note small">This is what <em>controlling for</em> a variable means. Each slope is read with the other $x$ held constant.</p>
+  </section>
+
+  <section>
+    <h2>A category becomes a 0/1 column</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section5.ipynb · 3.3 · a dummy variable</p>
+        <pre class="sm"><code class="language-python" data-trim>d["africa"] = (d["region"] == "Sub-Saharan Africa").astype(int)
+d[d["iso3"].isin(["CHN", "DEU", "KEN", "NGA", "BRA"])][["country", "region", "africa"]]</code></pre>
+      </div>
+      <div style="flex:1"><table class="df"><thead><tr><th></th><th class="txt">country</th><th class="txt">region</th><th>africa</th></tr></thead><tbody><tr><td class="idx">269</td><td class="txt">Brazil</td><td class="txt">Latin America &amp; Caribbean</td><td>0</td></tr><tr><td class="idx">419</td><td class="txt">China</td><td class="txt">East Asia &amp; Pacific</td><td>0</td></tr><tr><td class="idx">739</td><td class="txt">Germany</td><td class="txt">Europe &amp; Central Asia</td><td>0</td></tr><tr><td class="idx">1019</td><td class="txt">Kenya</td><td class="txt">Sub-Saharan Africa</td><td>1</td></tr><tr><td class="idx">1449</td><td class="txt">Nigeria</td><td class="txt">Sub-Saharan Africa</td><td>1</td></tr></tbody></table></div>
+    </div>
+    <p class="note small mt">If a predictor takes only two values, we create an indicator, or dummy, variable, 1 for one value and 0 for the other. A category with $k$ values needs $k - 1$ dummies. Seven regions need six, and the region left out is the reference.</p>
+  </section>
+
+  <section>
+    <h2>A dummy shifts the whole line</h2>
+    <div class="cols">
+      <div style="flex:0 0 46%">
+        <p class="cmd-lab">section5.ipynb · 3.3 · fit with the dummy</p>
+        <pre class="sm"><code class="language-python" data-trim>fit_af = smf.ols("life_exp ~ log_gdp + africa", data=d).fit()
+print(fit_af.params.round(2))</code></pre>
+        <pre class="out">Intercept    44.22
+log_gdp       7.78
+africa       -4.55
+dtype: float64</pre>
+        <p class="small">At the same income, life expectancy in Sub-Saharan Africa is 4.55 years lower on average.</p>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-dummy-plot.svg" alt="Two parallel lines, for Sub-Saharan Africa and for other regions">
+        <p class="note xs">Same slope, two heights. The lines are parallel, 4.55 years apart.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>An interaction lets the slopes differ</h2>
+    <div class="formula big">$$\hat{y} = \beta_0 + \beta_1 x + \beta_2 d + \beta_3 \, x d$$</div>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">$d = 0$</span><span class="txt">$\hat{y} = \beta_0 + \beta_1 x$, with slope $\beta_1$</span></div>
+      <div class="row c-crim"><span class="lab">$d = 1$</span><span class="txt">$\hat{y} = (\beta_0 + \beta_2) + (\beta_1 + \beta_3) x$, with slope $\beta_1 + \beta_3$</span></div>
+    </div>
+    <p class="note small mt">The effect of one $x$ depends on another. In marketing this is called synergy, when TV and radio adverts together sell more than the two apart.</p>
+  </section>
+
+  <section>
+    <h2>Does income buy the same years everywhere?</h2>
+    <div class="cols">
+      <div style="flex:0 0 48%">
+        <p class="cmd-lab">section5.ipynb · 3.4 · an interaction</p>
+        <pre class="sm"><code class="language-python" data-trim>fit_int = smf.ols("life_exp ~ log_gdp * africa", data=d).fit()
+print(fit_int.params.round(2))
+ci = fit_int.conf_int().loc["log_gdp:africa"]
+print("95% CI of log_gdp:africa:", round(ci[0], 2), "to", round(ci[1], 2))</code></pre>
+        <pre class="out">Intercept         43.31
+log_gdp            8.00
+africa             0.58
+log_gdp:africa    -1.52
+dtype: float64
+95% CI of log_gdp:africa: -4.17 to 1.12</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-inter-plot.svg" alt="Two lines with their own slopes, for Sub-Saharan Africa and for other regions">
+        <p class="note xs">Slope 8.00 elsewhere and 6.48 in Sub-Saharan Africa. The 95% interval for the gap, −4.17 to 1.12, includes 0, so these data cannot tell the two slopes apart.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Difference-in-differences is an interaction</h2>
+    <p class="lead">It is usually fitted as an interaction between a time dummy and a group dummy.</p>
+    <div class="formula">$$Y = \beta_0 + \beta_1 \, \text{Time} + \beta_2 \, \text{Group} + \beta_3 \, (\text{Time} \times \text{Group}) + \varepsilon$$</div>
+    <table class="tbl did">
+      <thead><tr><th>Coefficient</th><th>Meaning</th><th>On the next plot</th></tr></thead>
+      <tbody>
+        <tr><td>$\beta_0$</td><td>Baseline average</td><td>A</td></tr>
+        <tr><td>$\beta_1$</td><td>Time trend in the control group</td><td>B − A</td></tr>
+        <tr><td>$\beta_2$</td><td>Difference between the two groups before</td><td>C − A</td></tr>
+        <tr><td>$\beta_3$</td><td>Difference in the changes over time</td><td>(D − C) − (B − A)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>COVID-19 cut life expectancy more in Latin America</h2>
+    <div class="cols">
+      <div style="flex:0 0 48%">
+        <p class="cmd-lab">section5.ipynb · 3.5 · 2019 and 2021, 217 countries</p>
+        <pre class="sm"><code class="language-python" data-trim>did = smf.ols("life_exp ~ post + latam + post:latam", data=p).fit()
+print(did.params.round(2))</code></pre>
+        <pre class="out">Intercept     72.61
+post          -0.99
+latam          2.13
+post:latam    -1.23
+dtype: float64</pre>
+        <p class="small">Other countries lost 0.99 years. Latin America and the Caribbean lost 2.22. So $\beta_3 = −1.23$ years.</p>
+      </div>
+      <div style="flex:1"><img class="fig" src="assets/fig-did-plot.svg" alt="Mean life expectancy in 2019 and 2021 for Latin America and the Caribbean and for other countries, points A to D"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>When is $\beta_3$ an effect?</h2>
+    <p class="bigq">Only if, without the event, both groups<br>would have changed by the same amount.</p>
+    <div class="grid g2">
+      <div class="tile c-green"><h4>Parallel trends</h4><p>The dashed line assumes Latin America would have followed the others' change. Difference-in-differences rests on that assumption.</p></div>
+      <div class="tile c-gold"><h4>Our example</h4><p>COVID-19 reached every country, so no group escaped it. Our $\beta_3$ describes how much more Latin America lost. It is not the effect of a policy.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A polynomial bends the line</h2>
+    <div class="formula">$$y = b_0 + b_1 x \quad\longrightarrow\quad y = b_0 + b_1 x + b_2 x^2$$</div>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 3.6 · add income squared</p>
+        <pre class="sm"><code class="language-python" data-trim>poly = smf.ols("life_exp ~ gdp_k + I(gdp_k ** 2)", data=d).fit()
+print(poly.params.round(4))
+print("R squared:", round(poly.rsquared, 2))
+b = poly.params
+print("highest point at", round(-b["gdp_k"] / (2 * b["I(gdp_k ** 2)"])), "thousand dollars")</code></pre>
+        <pre class="out">Intercept        69.1905
+gdp_k             0.2748
+I(gdp_k ** 2)    -0.0009
+dtype: float64
+R squared: 0.54
+highest point at 160 thousand dollars</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-poly-plot.svg" alt="A parabola through life expectancy against GDP per person in thousands of dollars">
+        <p class="note xs">$R^2$ rises from 0.36 to 0.54. But a parabola must turn. It peaks at 160 thousand dollars and then falls, although the only two richer countries, Monaco and Liechtenstein, do not live shorter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A spline bends the line at a knot</h2>
+    <div class="formula">$$\hat{y} = \beta_0 + \beta_1 x + \beta_2 \max(0,\, x - 10)$$</div>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 3.7 · a knot at 10 thousand dollars</p>
+        <pre class="sm"><code class="language-python" data-trim>d["hinge"] = np.maximum(0, d["gdp_k"] - 10)
+spl = smf.ols("life_exp ~ gdp_k + hinge", data=d).fit()
+print(spl.params.round(2))
+print("R squared:", round(spl.rsquared, 2))</code></pre>
+        <pre class="out">Intercept    63.83
+gdp_k         1.38
+hinge        -1.33
+dtype: float64
+R squared: 0.7</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-spline-plot.svg" alt="Two straight pieces joined at 10 thousand dollars, through life expectancy against GDP per person">
+        <p class="note xs">Below the knot each extra thousand dollars goes with 1.38 years, above it with 0.05. $R^2 = 0.70$, and nothing turns down.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every model so far is least squares</h2>
+    <p class="lead">Each one adds or changes a column of $x$. The fit stays the same least squares.</p>
+    <table class="tbl tricks">
+      <thead><tr><th>Model</th><th>Column of $x$</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Log</td><td>$\log_{10} x$</td><td>Equal steps for equal ratios, such as tenfold</td></tr>
+        <tr><td>Second $x$</td><td>$x_2$</td><td>Holds $x_2$ fixed while we read the slope of $x_1$</td></tr>
+        <tr><td>Dummy</td><td>0 or 1</td><td>Shifts the line for one group</td></tr>
+        <tr><td>Interaction</td><td>$x \times d$</td><td>Changes the slope for one group</td></tr>
+        <tr><td>Polynomial</td><td>$x^2$</td><td>Bends the line into a parabola</td></tr>
+        <tr><td>Spline</td><td>$\max(0,\, x - k)$</td><td>Bends the line at a knot $k$</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<!-- ===== PART 4: TRANSFORMING Y ===== -->
+<section data-section="Transforming y">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 4</div><h2>Transforming y</h2></section>
+
+  <section>
+    <h2>Logistic and Poisson transform y, not x</h2>
+    <p class="lead">Part 3 changed the columns of $x$. These two models change what the straight line predicts.</p>
+    <table class="tbl glm">
+      <thead><tr><th>Model</th><th>Outcome $y$</th><th>The straight line predicts</th></tr></thead>
+      <tbody>
+        <tr><td>Linear</td><td>A number</td><td>$\hat{y} = \beta_0 + \beta_1 x$</td></tr>
+        <tr><td>Logistic</td><td>Yes or no</td><td>$\ln \dfrac{p}{1 - p} = \beta_0 + \beta_1 x$</td></tr>
+        <tr><td>Poisson</td><td>A count</td><td>$\ln (\text{mean count}) = \beta_0 + \beta_1 x$</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">$\ln$ is the natural log, and <code>np.exp()</code> undoes it. These models are fitted by maximum likelihood instead of least squares. Section 7 explains how.</p>
+  </section>
+
+  <section>
+    <h2>A yes or no outcome</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 4.1 · life expectancy of 75 or more</p>
+        <pre><code class="language-python" data-trim>d["long_life"] = (d["life_exp"] &gt;= 75).astype(int)
+print(d["long_life"].value_counts())</code></pre>
+        <pre class="out">long_life
+0    104
+1     96
+Name: count, dtype: int64</pre>
+      </div>
+      <div style="flex:1">
+        <p class="small">A straight line through 0s and 1s would predict chances below 0 and above 1.</p>
+        <div class="rows fn">
+          <div class="row c-blue"><span class="lab">Chance</span><span class="txt">$p$, between 0 and 1</span></div>
+          <div class="row c-green"><span class="lab">Odds</span><span class="txt">$p / (1 - p)$. A chance of 0.8 is odds of 4 to 1</span></div>
+          <div class="row c-crim"><span class="lab">Log odds</span><span class="txt">$\ln$ of the odds, any number at all. The straight line predicts this</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Logistic regression fits an S-shaped curve</h2>
+    <div class="cols">
+      <div style="flex:0 0 46%">
+        <p class="cmd-lab">section5.ipynb · 4.2 · fit</p>
+        <pre class="sm"><code class="language-python" data-trim>logit = smf.logit("long_life ~ log_gdp", data=d).fit(disp=0)
+print(logit.params.round(2))</code></pre>
+        <pre class="out">Intercept   -19.36
+log_gdp       4.86
+dtype: float64</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-logit-plot.svg" alt="The chance of a life expectancy of 75 or more against GDP per person, an S-shaped curve">
+        <p class="note xs">Straight for the log odds, the line becomes an S-shaped curve for the chance. It stays between 0 and 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reading a logistic slope</h2>
+    <div class="cols">
+      <div style="flex:0 0 56%">
+        <p class="cmd-lab">section5.ipynb · 4.2 · odds ratio and chances</p>
+        <pre class="sm"><code class="language-python" data-trim>print("odds ratio per tenfold income:", round(np.exp(logit.params["log_gdp"]), 2))
+for g in [1000, 10000, 100000]:
+    new = pd.DataFrame({"log_gdp": [np.log10(g)]})
+    print(g, "dollars: chance", round(logit.predict(new)[0], 2))</code></pre>
+        <pre class="out">odds ratio per tenfold income: 128.46
+1000 dollars: chance 0.01
+10000 dollars: chance 0.52
+100000 dollars: chance 0.99</pre>
+      </div>
+      <div style="flex:1">
+        <p class="small">$e^{\hat\beta_1} = 128.46$. Each tenfold rise in income multiplies the odds of a life expectancy of 75 or more by 128.46.</p>
+        <table class="tbl ch">
+          <thead><tr><th>GDP per person</th><th>Chance of 75+</th></tr></thead>
+          <tbody>
+            <tr><td>1,000 dollars</td><td>0.01</td></tr>
+            <tr><td>10,000 dollars</td><td>0.52</td></tr>
+            <tr><td>100,000 dollars</td><td>0.99</td></tr>
+          </tbody>
+        </table>
+        <p class="note xs">An odds ratio this large is hard to feel. The chances show what it means, so report both.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A count outcome, as a rate</h2>
+    <div class="cols">
+      <div style="flex:0 0 54%">
+        <p class="cmd-lab">section5.ipynb · 4.3 · deaths of children under five, 2024</p>
+        <pre class="sm"><code class="language-python" data-trim>c = d.dropna(subset=["u5_deaths"]).copy()
+c["rate"] = c["u5_deaths"] / c["u5_pop"] * 1000
+print(len(c), "countries")
+print(c[["country", "u5_deaths", "u5_pop", "rate"]].head(3).round(1))</code></pre>
+        <pre class="out">188 countries
+        country  u5_deaths     u5_pop  rate
+9   Afghanistan    77768.0  6778383.0  11.5
+19      Albania      264.0   120726.0   2.2
+29      Algeria    19422.0  4632996.0   4.2</pre>
+      </div>
+      <div style="flex:1">
+        <p class="small">A count is a whole number, 0 or more. A big country has more deaths because it has more children, so we model the rate.</p>
+        <div class="formula sm">$$\ln (\text{mean deaths}) = \ln (\text{children}) + \beta_0 + \beta_1 x$$</div>
+        <p class="note xs">$\ln (\text{children})$ is the offset. Move it to the left, and the line predicts the log of deaths per child. The UN's under-five mortality rate counts deaths per 1,000 births instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Poisson regression fits a falling curve</h2>
+    <div class="cols">
+      <div style="flex:0 0 50%">
+        <p class="cmd-lab">section5.ipynb · 4.4 · fit</p>
+        <pre class="sm"><code class="language-python" data-trim>pois = smf.glm("u5_deaths ~ log_gdp", data=c, family=sm.families.Poisson(),
+               offset=np.log(c["u5_pop"])).fit()
+print(pois.params.round(2))</code></pre>
+        <pre class="out">Intercept    0.67
+log_gdp     -1.65
+dtype: float64</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-pois-plot.svg" alt="Deaths per 1,000 children under five against GDP per person, a falling curve">
+        <p class="note xs">Straight for the log of the rate, the line becomes a curve that falls fast and then flattens. It never goes below 0.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reading a Poisson slope</h2>
+    <div class="cols">
+      <div style="flex:0 0 58%">
+        <p class="cmd-lab">section5.ipynb · 4.4 · rate ratio and rates</p>
+        <pre class="sm"><code class="language-python" data-trim>print("rate ratio per tenfold income:", round(np.exp(pois.params["log_gdp"]), 2))
+for g in [1000, 10000, 100000]:
+    rate = np.exp(pois.params["Intercept"] + pois.params["log_gdp"] * np.log10(g)) * 1000
+    print(g, "dollars:", round(rate, 1), "deaths per 1,000 children")</code></pre>
+        <pre class="out">rate ratio per tenfold income: 0.19
+1000 dollars: 13.7 deaths per 1,000 children
+10000 dollars: 2.6 deaths per 1,000 children
+100000 dollars: 0.5 deaths per 1,000 children</pre>
+      </div>
+      <div style="flex:1">
+        <p class="small">$e^{\hat\beta_1} = 0.19$. Each tenfold rise in income multiplies the death rate of young children by 0.19, a fall of about four fifths.</p>
+        <p class="note xs">From 13.7 to 2.6 deaths per 1,000 children a year, between 1,000 and 10,000 dollars.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PART 5: TWO TRAPS ===== -->
+<section data-section="Two traps">
+  <section class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 5</div><h2>Two traps</h2></section>
+
+  <section>
+    <h2>Two columns that say the same thing</h2>
+    <div class="cols">
+      <div style="flex:0 0 52%">
+        <p class="cmd-lab">section5.ipynb · 5.1 · log GDP in 2023 and in 2024</p>
+        <pre class="sm"><code class="language-python" data-trim>g23 = df[df["year"] == 2023][["iso3", "gdp_pc"]].rename(columns={"gdp_pc": "gdp_2023"})
+k = pd.merge(d, g23, on="iso3").dropna(subset=["gdp_2023"])
+k["log_gdp_2023"] = np.log10(k["gdp_2023"])
+print(len(k), "countries")</code></pre>
+        <pre class="out">200 countries</pre>
+      </div>
+      <div style="flex:1">
+        <img class="fig" src="assets/fig-col-plot.svg" alt="Log GDP per person in 2024 against 2023, almost a straight line">
+        <p class="note xs">A country's income barely changes in a year, so the two columns carry almost the same information. This is collinearity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Collinear columns split the slope</h2>
+    <p class="cmd-lab">section5.ipynb · 5.2 · one column, then both</p>
+    <pre class="wide"><code class="language-python" data-trim>one = smf.ols("life_exp ~ log_gdp", data=k).fit()
+two = smf.ols("life_exp ~ log_gdp + log_gdp_2023", data=k).fit()
+print("one column:", one.params.round(2).to_dict(), "| R squared:", round(one.rsquared, 3))
+print("two columns:", two.params.round(2).to_dict(), "| R squared:", round(two.rsquared, 3))</code></pre>
+    <pre class="out wide">one column: {'Intercept': 35.87, 'log_gdp': 9.63} | R squared: 0.737
+two columns: {'Intercept': 35.85, 'log_gdp': 13.21, 'log_gdp_2023': -3.59} | R squared: 0.737</pre>
+    <p class="lead mt">Alone, log GDP has slope 9.63. Together, the two columns split it into 13.21 and −3.59, which still add up to 9.62. $R^2$ does not move.</p>
+  </section>
+
+  <section>
+    <h2>Two random halves, two different splits</h2>
+    <p class="cmd-lab">section5.ipynb · 5.2 · the same fit on two random halves</p>
+    <pre class="wide"><code class="language-python" data-trim>half = k.sample(frac=0.5, random_state=1)
+rest = k.drop(half.index)
+for part in [half, rest]:
+    f = smf.ols("life_exp ~ log_gdp + log_gdp_2023", data=part).fit()
+    print(f.params.round(2).to_dict())</code></pre>
+    <pre class="out wide">{'Intercept': 35.37, 'log_gdp': 6.4, 'log_gdp_2023': 3.29}
+{'Intercept': 36.93, 'log_gdp': 16.54, 'log_gdp_2023': -7.12}</pre>
+    <p class="lead mt">The model cannot tell the two columns apart, so it splits the slope almost at random. The sums, 9.69 and 9.42, stay close.</p>
+    <p class="note small">Section 7 measures how far such slopes swing, with their standard errors.</p>
+  </section>
+
+  <section>
+    <h2>A wiggly curve learns the noise</h2>
+    <p class="cmd-lab">section5.ipynb · 5.3 · fit 20 countries, test on 167 others</p>
+    <img class="fig" src="assets/fig-over-plot.svg" alt="Curves of degree 1, 3 and 12 fitted to 20 countries, with the test countries in grey">
+    <p class="note small">Blue, the 20 countries each curve is fitted to. Grey, the countries it is tested on, all inside the same income range. The curve of degree 12 passes near every blue point and far from the grey ones.</p>
+  </section>
+
+  <section>
+    <h2>Better fit, worse test</h2>
+    <p class="cmd-lab">section5.ipynb · 5.3 · fit $R^2$ and test $R^2$ for each degree</p>
+    <pre class="wide"><code class="language-python" data-trim>def r_squared(y, guess):
+    return 1 - ((y - guess) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+
+for degree in [1, 3, 6, 9, 12]:
+    curve = np.polynomial.Polynomial.fit(train["log_gdp"], train["life_exp"], degree)
+    fit_r2 = r_squared(train["life_exp"], curve(train["log_gdp"]))
+    test_r2 = r_squared(test["life_exp"], curve(test["log_gdp"]))
+    print("degree", degree, "| fit R2", round(fit_r2, 2), "| test R2", round(test_r2, 2))</code></pre>
+    <pre class="out wide">degree 1 | fit R2 0.73 | test R2 0.72
+degree 3 | fit R2 0.73 | test R2 0.72
+degree 6 | fit R2 0.77 | test R2 0.69
+degree 9 | fit R2 0.85 | test R2 -0.08
+degree 12 | fit R2 0.93 | test R2 -922.24</pre>
+    <p class="lead mt">As the degree rises, the curve fits its 20 countries better and guesses the others worse.</p>
+    <p class="note small">A test $R^2$ below 0 means the curve guesses worse than the flat line at the mean.</p>
+  </section>
+
+  <section>
+    <h2>Two hundred random splits agree</h2>
+    <p class="cmd-lab">section5.ipynb · 5.4 · 200 random splits, median $R^2$</p>
+    <pre class="wide"><code class="language-python" data-trim>rows = []
+for seed in range(200):
+    tr = d.sample(20, random_state=seed)
+    rest = d.drop(tr.index)
+    low, high = tr["log_gdp"].min(), tr["log_gdp"].max()
+    te = rest[(rest["log_gdp"] &gt;= low) &amp; (rest["log_gdp"] &lt;= high)]
+    for degree in [1, 3, 6, 9, 12]:
+        curve = np.polynomial.Polynomial.fit(tr["log_gdp"], tr["life_exp"], degree)
+        fit_r2 = r_squared(tr["life_exp"], curve(tr["log_gdp"]))
+        test_r2 = r_squared(te["life_exp"], curve(te["log_gdp"]))
+        rows.append([degree, fit_r2, test_r2])
+res = pd.DataFrame(rows, columns=["degree", "fit R2", "test R2"])
+print(res.groupby("degree").median().round(2))</code></pre>
+    <pre class="out wide">        fit R2  test R2
+degree                 
+1         0.74     0.68
+3         0.77     0.66
+6         0.82     0.58
+9         0.86     0.26
+12        0.90   -21.74</pre>
+    <p class="lead mt">One split could be luck. Over 200 splits the pattern holds.</p>
+    <p class="note small">Judge a model on data it has not seen. Section 8, machine learning, builds on this idea.</p>
+  </section>
+</section>
+
+<!-- ===== PART 6: ASSIGNMENT 3 ===== -->
+<section data-section="Assignment 3">
+  <section id="assignment3" class="section-divider" data-background-image="assets/cover.jpg" data-background-color="#520517"><div class="kicker">Part 6</div><h2>Assignment 3</h2></section>
+
+  <section>
+    <h2>Assignment 3 · Fit a line from scratch</h2>
+    <p class="bigq">Write a function that returns the least squares line<br>and its $R^2$, for any two lists of numbers.</p>
+    <div class="grid g3">
+      <div class="tile c-blue"><span class="tag">Input</span><h4>Two lists</h4><p><code>x</code> and <code>y</code>, of the same length</p></div>
+      <div class="tile c-green"><span class="tag">Tool</span><h4><code>for</code>, <code>if</code> and <code>def</code></h4><p>No <code>import</code>. You build every sum yourself.</p></div>
+      <div class="tile c-mag"><span class="tag">Output</span><h4>Three numbers</h4><p>$\hat\beta_0$, $\hat\beta_1$ and $R^2$</p></div>
+    </div>
+    <p class="ok small mt">Start from <a href="assignment3.ipynb" download>assignment3.ipynb</a> and submit it on ClassIn. Due Sat 9 Jan 2027, 19:30 Beijing time, before Section 7.</p>
+  </section>
+
+  <section>
+    <h2>The three formulas</h2>
+    <div class="formula">$$\hat\beta_1 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} \qquad\qquad \hat\beta_0 = \bar{y} - \hat\beta_1 \bar{x}$$</div>
+    <div class="formula">$$R^2 = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}, \qquad \text{with } \hat{y}_i = \hat\beta_0 + \hat\beta_1 x_i$$</div>
+    <p class="note small mt">The lists hold at least two different values of $x$, and their values of $y$ are not all equal.</p>
+  </section>
+
+  <section>
+    <h2>Two examples</h2>
+    <table class="tbl cases">
+      <thead><tr><th>Call</th><th>Returns, rounded to two decimals</th></tr></thead>
+      <tbody>
+        <tr><td><code>ols([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])</code></td><td><code>2.2, 0.6, 0.6</code>, the five points of Section 4</td></tr>
+        <tr><td><code>ols([1, 2, 3], [2, 4, 6])</code></td><td><code>0.0, 2.0, 1.0</code>, a perfect fit</td></tr>
+      </tbody>
+    </table>
+    <p class="note small mt">Your function should work for any such lists, not only these two.</p>
+  </section>
+
+  <section>
+    <h2>Tools you may use</h2>
+    <div class="grid g2">
+      <div class="tile c-green"><span class="tag">Allowed</span><h4>The Python you know</h4>
+        <ul>
+          <li>variables, and numbers with <code>+ - * /</code> and <code>**</code></li>
+          <li>lists, with <code>[ ]</code>, <code>x[0]</code>, <code>len()</code> and <code>.append()</code></li>
+          <li><code>for</code>, over a list or a <code>range()</code></li>
+          <li><code>if</code> and <code>else</code></li>
+          <li><code>def</code> and <code>return</code>, and <code>print()</code> and <code>round()</code> to show results</li>
+        </ul></div>
+      <div class="tile c-mag"><span class="tag">Not allowed</span><h4>Anything that does the sums for you</h4>
+        <ul>
+          <li><code>import</code>, so no NumPy, pandas or statsmodels</li>
+          <li><code>sum()</code></li>
+          <li><code>np.polyfit()</code> and any other fitting function</li>
+        </ul></div>
+    </div>
+    <p class="note small mt">The point is to turn each formula into loops yourself.</p>
+  </section>
+
+  <section>
+    <h2>What to hand in</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">Notebook</span><span class="txt">assignment3.ipynb, with your function and its check on the two examples. It runs from top to bottom</span></div>
+      <div class="row c-mag"><span class="lab">Method</span><span class="txt">Three to five sentences in the last cell on how your function works</span></div>
+    </div>
+    <p class="ok small mt">On ClassIn. Due Sat 9 Jan 2027, 19:30 Beijing time, before Section 7. Marks are completeness 4, correctness 4 and clarity 2.</p>
+  </section>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section>
+  <section>
+    <h2>Tomorrow, your midterm presentation</h2>
+    <div class="rows big">
+      <div class="row c-blue"><span class="lab">When</span><span class="txt">Section 6, Sun 3 Jan 2027, 19:30 Beijing time</span></div>
+      <div class="row c-mag"><span class="lab">Talk</span><span class="txt">In English. I stop each talk at 8 minutes</span></div>
+      <div class="row c-mid"><span class="lab">Questions</span><span class="txt">One question from each classmate</span></div>
+    </div>
+    <p class="note small mt">What the talk must cover is in Section 4, Part 6.</p>
+  </section>
+
+  <section class="title-slide plain cover" data-background-image="assets/cover.jpg" data-background-color="#520517">
+    <span class="title-box"><h1>Questions?</h1></span>
+    <p class="subtitle">Ask now, or any time on ClassIn</p>
+    <div class="chans">
+      <div class="fact c-green"><b>Group chat</b>Questions about the course</div>
+      <div class="fact c-blue"><b>Your individual chat</b>Your own project and plans</div>
+    </div>
+  </section>
+</section>
+
+  </div>
+</div>
+
+<!-- Beamer chrome (populated by talk.js) -->
+<div id="headline"><div class="sec"></div><div class="prog"></div></div>
+<div id="footline"><div class="cell a"></div><div class="cell t"></div><div class="cell d"></div></div>
+
+<!-- floating controls -->
+<a id="dlPdf" class="floating-btn" href="slides.pdf" download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Download PDF
+</a>
+
+<!-- map view (grid of all slides, pan/zoom) -->
+<button id="mapBtn" aria-label="Map view (Esc)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+<div id="mapOverlay" class="reveal"><div id="mapCanvas"></div></div>
+<button id="mapClose">&#10005;&nbsp; Close</button>
+<div id="mapZoom"><button id="mapZoomIn" aria-label="Zoom in">+</button><button id="mapZoomOut" aria-label="Zoom out">&minus;</button></div>
+<div id="mapHint">drag to pan &nbsp;·&nbsp; scroll / pinch to zoom &nbsp;·&nbsp; click a slide</div>
+
+<script src="dist/reveal.js"></script>
+<script src="dist/plugin/notes.js"></script>
+<script src="dist/plugin/highlight.js"></script>
+<script src="dist/plugin/zoom.js"></script>
+<script src="plugin/chalkboard/plugin.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/talk.js"></script>
+</body>
+</html>
